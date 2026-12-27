@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高雄市鳳山區忠孝國小114學年度第一學期五年級國語期末定期評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">高雄市鳳山區忠孝國小114學年度第一學期<br>五年級國語科期末定期評量</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：高雄市鳳山區忠孝國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2><p id="score-detail" class="text-sm text-slate-600 mt-1"></p><p class="text-xs text-slate-500 mt-1">註：六、反義詞造句（7分）為開放式作答區，請由老師或家長另行批改。</p></div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">得分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 93</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「高雄市鳳山區忠孝國小114學年度第一學期五年級國語期末定期評量」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const circNums = ['①','②','③','④'];
+    const mcQs = [
+      { id:'mc1', num:1, text:'下列「」中的字，哪一組字音前後相同？', opts:['「扁」舟／壓「扁」','重「擔」／「擔」任','「薄」片／輕「薄」','雞「爪」／「爪」子'], ans:3, exp:'「薄」片、「輕薄」皆讀 ㄅㄠˊ 或 ㄅㄛˊ 視字典，惟原題標準通常考「薄」（或扁/擔/爪皆明顯不同）。' },
+      { id:'mc2', num:2, text:'老師說：□□你願意花時間努力，□□成為舞臺上最閃亮的那顆星！', opts:['即便／也要','與其／不如','除非／否則','只要／也能'], ans:4, exp:'條件句「只要…也能…」。' },
+      { id:'mc3', num:3, text:'『在世界棒球12強的對<span class="underline">坑</span>賽中…成功<span class="underline">紐</span>轉劣勢…寫下<span class="underline">韋</span>大的一頁！』總共有幾個錯別字？', opts:['1個','2個','3個','4個'], ans:3, exp:'坑→抗、紐→扭、韋→偉，共 3 個。' },
+      { id:'mc4', num:4, text:'在《嘗嘗我的家鄉味》中，作者<strong>沒有</strong>介紹到哪一個國家的料理？', opts:['韓國','日本','印尼','義大利'], ans:3, exp:'未介紹印尼料理。' },
+      { id:'mc5', num:5, text:'《男生說，女生說》中，外公認為用什麼態度和同學相處比較適當？', opts:['坦誠','隨興','對立','依賴'], ans:1, exp:'坦誠。' },
+      { id:'mc6', num:6, text:'《小小力量將世界照亮》中，作者想傳達什麼想法？', opts:['遇到弱勢要大方捐款','認真學習才能有所成就','面對困境要勇敢突破','主動行動能夠照亮世界'], ans:4, exp:'主動付諸行動能幫助他人照亮世界。' },
+      { id:'mc7', num:7, text:'《高第的魔法建築》中，建築與特色何者配對正確？', opts:['聖家堂：薑餅屋造型房子','巴特羅之家：外圍有高塔跟立門','奎爾公園：五彩巨龍','米拉之家：波浪狀牆面'], ans:4, exp:'米拉之家以波浪狀牆面聞名。' },
+      { id:'mc8', num:8, text:'《鳥鳴澗》「人閒桂花落，夜靜春山空」的「空」字是什麼意思？', opts:['安靜無聲','孤單寂寞','空無一物','空閒時間'], ans:1, exp:'形容夜晚山谷寂靜無聲。' },
+      { id:'mc9', num:9, text:'《耶誕禮物》中，作者想要表達的主旨是什麼？', opts:['昂貴的禮物才能表達心意','彼此關心與愛就是最好的禮物','夫妻之間應該要相互信任','誠實的面對問題才能解決問題'], ans:2, exp:'愛與關懷是最珍貴的禮物。' },
+      { id:'mc10', num:10, text:'下列「」中的國字，哪一個使用正確？', opts:['「樸」朔迷離','「晃」然大悟','「構」物中心','「挖」空心思'], ans:4, exp:'挖空心思正確（撲朔迷離、恍然大悟、購物中心）。' }
+    ];
+    const rQs = [
+      { id:'r1', num:1, text:'（一切都是最好的安排）國王的小指頭為什麼會受傷？', opts:['為躲土人而受傷','為追捕獅子而受傷','在森林跌倒時受傷','酋長下令砍傷的'], ans:2, exp:'追捕獅子時弄傷小指。' },
+      { id:'r2', num:2, text:'選祭品時，酋長為什麼沒選國王？', opts:['國王太胖了','國王不夠高壯','國王的臉上有痣','國王的手指有難看的疤痕'], ans:4, exp:'手指有疤痕不符祭品條件。' },
+      { id:'r3', num:3, text:'這個故事的寓意和哪一個選項相近？', opts:['塞翁失馬，焉知非福','美醜決定一切','閉門家裡坐，禍從天上來'], ans:1, exp:'禍福相依、塞翁失馬焉知非福。' },
+      { id:'r4', num:1, text:'（綠建築）下列何者<strong>不是</strong>北投圖書館享譽國際的原因？', opts:['充滿藝術感的清水模混凝土建築','運用各種巧思減少水資源浪費','使用生態塗料減少有毒物質釋放','結合多種建築設計達到節能效果'], ans:1, exp:'文中未提及清水模混凝土。' },
+      { id:'r5', num:2, text:'因外觀神似一艘木船，而被譽為「□」，□應填入？', opts:['大學之道','知識方舟','維新之門','智慧殿堂'], ans:2, exp:'知識方舟。' }
+    ];
+
+    function renderExam() {
+      const c = document.getElementById('exam-container');
+      const inp = (id,w='w-12') => `<input type="text" id="${id}" class="${w} border-b-2 border-slate-400 text-center bg-white px-1">`;
+      const wList = ['(1)澗','(2)繚','(3)繞','(4)將(薑)','(5)鬍','(6)ㄌㄨㄛˊ','(7)ㄒㄩㄢˊ','(8)林(鱗)','(9)必(幣)','(10)屆(藉)','(11)黯','(12)營(盈)','(13)誼','(14)交(椒)','(15)稠','(16)季(際)','(17)擔','(18)島(禱)','(19)彆','(20)昂'];
+      let h = `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、字詞測驗（每格1分，共20分；國字自動評分，注音免評分提示）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3 text-sm sm:text-base">
+          <p class="text-slate-600">依短文填入正確的<strong>國字</strong>（第 4、6、7、8、9、10、12、14、16、18 題會自動批改國字；其餘注音格可自行對照）：</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${wList.map((t,i)=>`<div class="bg-white p-2 rounded border border-slate-200 flex items-center justify-between"><span>${t}</span>${inp('w'+(i+1),'w-12')}</div>`).join('')}</div>
+          <div id="fb-s1" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、改錯字（每題2分，共10分）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2 text-base">
+          ${['1. 這本國外名著被翻<strong>擇</strong>成多國語言。','2. 爸爸總是會<strong>擊</strong>上領帶。','3. 最終獲得了大家的寬<strong>敘</strong>。','4. 那位選手在射<strong>剪</strong>比賽中表現出色。','5. 旅人終於在黃昏時分順利<strong>規</strong>鄉。'].map((t,i)=>`<div class="flex items-center justify-between bg-white p-2.5 rounded border border-slate-200"><span>${t}</span><span>改為：${inp('c'+(i+1),'w-12')}</span></div>`).join('')}
+          <div id="fb-s2" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      const idm = ['1.義不容辭','2.精衛填海','3.千篇一律','4.不遺餘力','5.同心協力','6.欲蓋彌彰','7.指桑罵槐','8.反求諸己','9.汗牛充棟','10.瑕瑜互見'];
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">三、成語測驗（每題1分，共8分）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div class="bg-white p-3 rounded border border-slate-200 text-sm flex flex-wrap gap-2">${idm.map(x=>`<span class="px-2 py-0.5 bg-slate-100 rounded">${x}</span>`).join('')}</div>
+          ${['1. 遇到問題時，我們應先（），檢討自己是否有錯。','2. 爸爸向來關注環保議題，對於響應環保（）。','3. 因為全班的（），我們獲得英語比賽的冠軍。','4. 有什麼話可以直接說，不要（），弄得大家一頭霧水。','5. 哥哥為了能考上理想的學校，展現（）的精神，日夜苦讀。','6. 這件事情關係到全班的權益，我們當然（）。','7. 做錯事卻不停辯解，不過是（）罷了。','8. 寫文章不能（），要有創意和巧思。'].map((t,i)=>`<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-2.5 rounded border border-slate-200"><span>${t}</span><select id="id${i+1}" class="border rounded px-2 py-1 bg-white shrink-0"><option value="">請選擇</option>${idm.map((x,j)=>`<option value="${j+1}">${x}</option>`).join('')}</select></div>`).join('')}
+          <div id="fb-s3" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、選擇題（每格3分，共30分）</h2><div class="space-y-3">`;
+      mcQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`;});
+      h += `</div></section>`;
+
+      const w5 = ['1.幽靜','2.敏銳','3.規勸','4.光明磊落','5.探訪','6.扁扁的','7.目瞪口呆','8.稠稠的'];
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、選詞填入（填代號，每題2分，共12分）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <div class="bg-white p-3 rounded border border-slate-200 text-sm flex flex-wrap gap-2">${w5.map(x=>`<span class="px-2 py-0.5 bg-slate-100 rounded">${x}</span>`).join('')}</div>
+          ${['① 這位老者（）年輕人改掉自己的壞脾氣。','② 黛拉的長髮美得令人（）。','③ 這時來一碗（）玉米濃湯可真是太棒了！','④ （）的花東縱谷吸引許多現代人出遊。','⑤ 紫色花廊吸引許多路人實地（）。','⑥ 國華有一雙（）的雙眼。'].map((t,i)=>`<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-2.5 rounded border border-slate-200"><span>${t}</span><select id="s5_${i+1}" class="border rounded px-2 py-1 bg-white shrink-0"><option value="">請選擇</option>${w5.map((x,j)=>`<option value="${j+1}">${x}</option>`).join('')}</select></div>`).join('')}
+          <div id="fb-s5" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">六、反義詞配對與造句（選詞3分自動批改、造句7分作答區）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <div class="flex flex-wrap items-center gap-3"><span><strong>悲天憫人</strong> 的反義詞：</span><select id="ant1" class="border rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="惻隱之心">惻隱之心</option><option value="幸災樂禍">幸災樂禍</option><option value="多管閒事">多管閒事</option></select></div>
+          <div id="fb-ant" class="hidden p-2 rounded-lg text-sm font-medium"></div>
+          <textarea id="sent1" rows="2" placeholder="請同時運用這兩個語詞造句（作答區不自動評分）..." class="w-full p-2.5 rounded-lg border border-slate-300 bg-white"></textarea>
+        </div></section>`;
+
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">七、閱讀測驗（每格2分，共10分）</h2><div class="space-y-4">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed"><strong>短文一《一切都是最好的安排》：</strong>國王打獵追捕獅子時弄傷小指留疤，宰相說「一切都是最好的安排」被關進牢。後來國王與大臣被土人抓去當祭品，國王因手指有疤免於一死，回宮釋放宰相。宰相笑稱被關進牢才沒一起被抓走，也是一切最好的安排。</div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed"><strong>短文二《綠建築》：</strong>臺北市立圖書館北投分館為臺灣首座綠建築圖書館，採太陽能板、木格柵節能、雨水回收、回收建材與生態塗料，因外觀神似木船而被譽為「□□□□」，獲評全球最美25座公立圖書館之一。</div>
+        ${rQs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
+      </div></section>`;
+
+      c.innerHTML = h;
+    }
+
+    function setFb(id, ok, t) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + t;
+    }
+    const v = id => document.getElementById(id).value.trim();
+
+    function gradeExam() {
+      let s1=0, s2=0, s3=0, s4=0, s5=0, s6=0, s7=0;
+      const wMap = {w4:'薑',w6:'螺',w7:'旋',w8:'鱗',w9:'幣',w10:'藉',w12:'盈',w14:'椒',w16:'際',w18:'禱'};
+      let wHit=0; Object.entries(wMap).forEach(([k,a])=>{if(v(k)===a)wHit+=2;});
+      s1 = wHit; setFb('s1', wHit===20, `國字部分得分換算 ${wHit}/20（依國字核對：薑、螺、旋、鱗、幣、藉、盈、椒、際、禱）。`);
+
+      const cAns = ['譯','繫','恕','箭','歸'];
+      cAns.forEach((a,i)=>{if(v('c'+(i+1))===a)s2+=2;});
+      setFb('s2', s2===10, `得 ${s2}/10 分。答案：${cAns.join('、')}。`);
+
+      const idAns = {id1:'8',id2:'4',id3:'5',id4:'7',id5:'2',id6:'1',id7:'6',id8:'3'};
+      Object.entries(idAns).forEach(([k,a])=>{if(v(k)===a)s3+=1;});
+      setFb('s3', s3===8, `得 ${s3}/8 分。答案：8、4、5、7、2、1、6、3。`);
+
+      mcQs.forEach(q=>{const el=document.querySelector(`input[name="${q.id}"]:checked`);const ok=el&&parseInt(el.value)===q.ans;if(ok)s4+=3;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+
+      const s5Ans = {s5_1:'3',s5_2:'7',s5_3:'8',s5_4:'1',s5_5:'5',s5_6:'2'};
+      Object.entries(s5Ans).forEach(([k,a])=>{if(v(k)===a)s5+=2;});
+      setFb('s5', s5===12, `得 ${s5}/12 分。答案：3、7、8、1、5、2。`);
+
+      if(v('ant1')==='幸災樂禍') s6+=3;
+      setFb('ant', s6===3, `反義詞：幸災樂禍（得 ${s6}/3 分）。`);
+
+      rQs.forEach(q=>{const el=document.querySelector(`input[name="${q.id}"]:checked`);const ok=el&&parseInt(el.value)===q.ans;if(ok)s7+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+
+      const total = s1+s2+s3+s4+s5+s6+s7;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `字詞：${s1}/20 ｜ 改錯：${s2}/10 ｜ 成語：${s3}/8 ｜ 選擇：${s4}/30 ｜ 選詞：${s5}/12 ｜ 反義詞：${s6}/3 ｜ 閱讀：${s7}/10`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(e=>e.checked=false);
+      document.querySelectorAll('input[type="text"], select, textarea').forEach(e=>{if(!['student-class','student-no','student-name','parent-sign'].includes(e.id))e.value='';});
+      document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

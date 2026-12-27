@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺中市南屯區大墩國民小學114學年度第一學期第二次定期評量五年級社會試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">臺中市南屯區大墩國民小學114學年度第一學期<br>第二次定期評量五年級社會領域試卷</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：臺中市南屯區大墩國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h2 class="text-lg font-bold text-slate-800">評量結果</h2><p id="score-detail" class="text-sm text-slate-600 mt-1"></p></div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">總分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 100</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「臺中市南屯區大墩國民小學114學年度第一學期第二次定期評量五年級社會領域試卷」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    function imgTag(src, alt, maxW='max-w-md'){
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+    const tfQs = [
+      { id:'tf1', num:1, text:'臺灣東部海岸線因為地形限制，無法興建公路或鐵路，因此東部地區與西部地區交流不易。', ans:'X', exp:'東部仍建有蘇花改、南迴、花東鐵路與北迴鐵路等交通建設。' },
+      { id:'tf2', num:2, text:'西元1885年巴克禮創立的臺灣教會公報社發行了臺灣第一份報紙，同年，清帝國宣布臺灣建省，由劉銘傳擔任第一任巡撫。', ans:'O', exp:'敘述正確。' },
+      { id:'tf3', num:3, text:'沈葆楨有感於牡丹社事件時臺灣南部海防薄弱，因此在恆春海邊設立了二鯤鯓炮臺。', ans:'X', exp:'二鯤鯓炮臺（億載金城）位於「臺南安平」，非恆春。' },
+      { id:'tf4', num:4, text:'近年政府常在沿海地區設置自然保護區，目的是為了減少土石流發生。', ans:'X', exp:'沿海自然保護區主要是保護溼地與海岸生態。' },
+      { id:'tf5', num:5, text:'家庭汙水及工廠廢水，會造成河川汙染，也會影響海洋生態。', ans:'O', exp:'敘述正確。' },
+      { id:'tf6', num:6, text:'大川開車從桃園南下到新竹科學園區拜訪客戶，沿途會經過桃園台地和竹東丘陵。', ans:'O', exp:'敘述正確。' },
+      { id:'tf7', num:7, text:'清代住在臺灣的小君若要去較遠的地方，他可以沿著水圳搭船，如此可以在短時間內到達目的地。', ans:'X', exp:'水圳主要用於農業「灌溉」，並非航運水道。' },
+      { id:'tf8', num:8, text:'西元2025年臺灣燈會於桃園盛大登場，以「光聚千塘串桃園」為主題是因為桃園曾經有很多埤塘。', ans:'O', exp:'敘述正確。' },
+      { id:'tf9', num:9, text:'聯合國希望改善全球性汙染及魚類資源過度消耗的問題，將 6 月 9 日訂為世界海洋日。', ans:'X', exp:'世界海洋日是「6 月 8 日」。' },
+      { id:'tf10', num:10, text:'生在清帝國時期平埔族群的小敏手寫漢字、朗讀漢文，是為了要到學校教導漢人，傳承平埔族群的文化。', ans:'X', exp:'是受到漢化與政策影響而學習漢文化。' },
+      { id:'tf11', num:11, text:'如果不當開發山坡地影響水土保持，又因臺灣地震頻繁使得土石鬆動，可能在颱風時引發山崩或土石流。', ans:'O', exp:'敘述正確。' }
+    ];
+    const mcQs = [
+      { id:'mc1', num:1, text:'臺灣西南沿海有許多地方曾發生地層下陷，是什麼原因造成的呢？', opts:['不當開發山坡地','發展養殖漁業而超抽地下水','當地常發生地震使地層變得脆弱','因常海水倒灌而掏空地層'], ans:2, exp:'超抽地下水導致地層下陷。' },
+      { id:'mc2', num:2, text:'清帝國統治初期來臺移民在開墾過程中必須克服哪些困難？（甲渡海危險、乙爭奪土地和水源、丙糧食過剩、丁與原住民土地問題）', opts:['甲乙丙','乙丙丁','甲乙丁','甲丙丁'], ans:3, exp:'丙（糧食過剩）不是困難。' },
+      { id:'mc3', num:3, text:'關於開港通商後的臺灣，下列敘述何者正確？', opts:['糖、鹿皮為主要外銷產品','外國人只能在臺灣進行傳教','西方文化逐漸融入臺灣社會','外國人傳教過程十分順利'], ans:3, exp:'西方文化、醫療、教育逐漸融入臺灣社會。' },
+      { id:'mc4', num:4, text:'關於臺灣的地形與景觀，哪些敘述正確？（A中央與東部只有山地、B平原大多在下游、C丘陵比山地高聳、D盆地四周高而中間低平、E台地地勢高起頂部平坦）', opts:['ABC','ADE','BCD','BDE'], ans:4, exp:'B、D、E 正確。' },
+      { id:'mc5', num:5, text:'安琪體驗採茶、到宜蘭森林遊樂區了解早期林場、還去參加熱帶農業博覽品嘗蓮霧。她<strong>沒有</strong>前往哪個地方？', opts:['太平山','臺北盆地','新竹縣北埔','屏東平原'], ans:2, exp:'採茶（北埔丘陵）、林場（宜蘭太平山）、蓮霧（屏東平原）。' },
+      { id:'mc6', num:6, text:'卡特是 1860 年代外國商人，想將臺灣蔗糖外銷到世界，可能在何處出口？', opts:['鹿港','淡水','雞籠','打狗'], ans:4, exp:'蔗糖主要由南部的安平與打狗出口。' },
+      { id:'mc7', num:7, text:'「清帝國時期的大稻埕，可看到許多婦女正在揀茶」與下列何者有關？', opts:['大稻埕是茶葉的產地','臺灣北部是茶葉主要產地','馬偕創立淡水女學堂','英國在打狗設立領事館'], ans:2, exp:'北部丘陵盛產茶葉，集中到大稻埕加工與轉運。' },
+      { id:'mc8', num:8, text:'清帝國對臺灣的治理政策，為什麼到後期才轉趨積極，並推動各項現代化建設？', opts:['外國出兵臺灣','民變頻繁','械鬥規模變大','天災造成死傷嚴重'], ans:1, exp:'牡丹社事件與清法戰爭等外患刺激清廷積極治臺。' },
+      { id:'mc9', num:9, text:'從花蓮沿臺九線花東縱谷平原向南行駛到臺東，車上左、右邊的山脈分別是？', opts:['雪山山脈、中央山脈','中央山脈、海岸山脈','玉山山脈、海岸山脈','海岸山脈、中央山脈'], ans:4, exp:'向南行駛時，左（東）為海岸山脈，右（西）為中央山脈。' },
+      { id:'mc10', num:10, text:'清帝國時期發生械鬥的兩方大多是什麼關係？', opts:['擁有不同國籍的人民','來自不同地區的原住民','來自不同地方的移民群體','來自不同省分的政府官員'], ans:3, exp:'如漳泉械鬥、閩粵械鬥。' },
+      { id:'mc11', num:11, text:'臺灣有哪些房子是就地取材、順應自然環境的設計呢？', opts:['澎湖花宅聚落','魯凱族石板屋','泰雅族竹屋','以上皆是'], ans:4, exp:'以上皆是。' },
+      { id:'mc12', num:12, text:'清帝國時期漢人和山區原住民族居住地的界線，下列哪一項敘述正確？', opts:['界線不斷向山區移動','界線不斷向沿海一帶移動','界線沒有任何變化','界線有效抵擋漢人越界開墾'], ans:1, exp:'隨著漢人拓墾擴張，界線不斷向山區推移。' },
+      { id:'mc13', num:13, text:'下列哪一種動物曾是斯文豪在臺灣的研究對象？', opts:['水稻','鳥類','鯨魚','河川'], ans:2, exp:'斯文豪研究大量臺灣鳥類與動物。' },
+      { id:'mc14', num:14, text:'搭遊覽車欣賞沿海風景，沿途大多是沙灘、沙洲，行程最<strong>不可能</strong>是下列何者？', opts:['新北到基隆','新竹到臺中','彰化到嘉義','臺南到高雄'], ans:1, exp:'新北到基隆屬於北部岬灣海岸。' },
+      { id:'mc15', num:15, text:'新北市萬金石馬拉松參賽選手在跑步過程中常見何種海岸景觀？', opts:['陡峭壯闊的斷崖','多岬角與海灣','海岸有大片的沙灘或沙洲','綿延不絕的珊瑚礁海岸'], ans:2, exp:'北海岸多岬角與海灣。' },
+      { id:'mc16', num:16, text:'劉銘傳治理臺灣期間推動各項現代化建設，但<strong>不包含</strong>哪一項？', opts:['興建區間鐵路','進口騰雲號火車頭','購置新式輪船航行雞籠到打狗','架設電報系統'], ans:3, exp:'新式輪船主要航行臺灣與中國沿海（福建／上海），非僅雞籠到打狗。' }
+    ];
+    const readQs = [
+      { id:'r5_1', num:1, text:'志宏所生活的鹿港有什麼著名的街道？', opts:['剝皮寮老街','五條港','五福街（有不見天街之稱）','芝麻街'], ans:3, exp:'鹿港五福街因防風避雨搭蓋棚架稱為不見天街。' },
+      { id:'r5_2', num:2, text:'下列何者可能是當時臺灣出口的貨品？', opts:['稻米','建材','布匹','藥材'], ans:1, exp:'當時出口稻米、蔗糖。' },
+      { id:'r5_3', num:3, text:'從文中可知志宏能在鹿港討生活，是因為鹿港發展狀況如何？', opts:['種植大量稻米','港口貿易興盛，帶動市街的發展','政府機關進駐','鹿港古蹟眾多'], ans:2, exp:'港口貿易繁榮帶來碼頭與貨物管理工作機會。' },
+      { id:'r5_4', num:4, text:'除了鹿港之外，還有哪些港口獲得允許可以和中國互相貿易？（甲府城、乙雞籠、丙打狗、丁艋舺）', opts:['甲乙','乙丙','甲丁','丙丁'], ans:3, exp:'一府（甲）二鹿三艋舺（丁）。' },
+      { id:'r5_5', num:5, text:'李大壯想從中國銷售貨物到臺灣，選擇何種產品比較可能賺錢？', opts:['稻米','蔗糖','鹿皮','布匹'], ans:4, exp:'臺灣從中國進口布匹、藥材、建材。' }
+    ];
+
+    function renderExam() {
+      const c = document.getElementById('exam-container');
+      let h = `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每題2分，共22分）</h2><div class="space-y-3">`;
+      tfQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p class="text-base font-medium"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="flex gap-3 shrink-0"><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="O" class="hidden"> ○</label><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="X" class="hidden"> X</label></div></div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;});
+      h += `</div></section><section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、選擇題（每題2分，共32分）</h2><div class="space-y-4">`;
+      mcQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><p class="text-base font-medium mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;});
+      h += `</div></section>`;
+
+      // 三、填一填 (3分)
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">三、填一填（每格1分，共3分）</h2><div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+        <p>請將歷史事件依發生<strong>先後順序</strong>排列（甲、臺灣建省 ／ 乙、清帝國被迫開放臺灣港口 ／ 丙、林爽文事件）：</p>
+        <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-lg border border-slate-200 font-bold">
+          <select id="s3_1" class="border border-slate-300 rounded px-2 py-1"><option value="">選代號</option><option>甲</option><option>乙</option><option>丙</option></select> →
+          <select id="s3_2" class="border border-slate-300 rounded px-2 py-1"><option value="">選代號</option><option>甲</option><option>乙</option><option>丙</option></select> →
+          <select id="s3_3" class="border border-slate-300 rounded px-2 py-1"><option value="">選代號</option><option>甲</option><option>乙</option><option>丙</option></select>
+        </div><div id="fb-s3" class="hidden p-2.5 rounded-lg text-sm font-medium"></div></div></section>`;
+
+      // 四、綜合題 (33分)
+      const selQ = (id, text, opts) => `<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2 font-medium text-sm sm:text-base">${text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer text-sm"><input type="radio" name="${id}" value="${i+1}" class="mt-0.5 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div></div>`;
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、綜合題（每格1分，共33分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">1. 三大水圳（A 八堡圳、B 曹公圳、C 瑠公圳）：</p>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2 text-sm sm:text-base">(1) 由<strong>南至北</strong>安排次序（3分）：</p><div class="flex flex-wrap items-center gap-2"><select id="g4_1_1" class="border rounded px-2 py-1"><option value="">選</option><option>A</option><option>B</option><option>C</option></select>→<select id="g4_1_2" class="border rounded px-2 py-1"><option value="">選</option><option>A</option><option>B</option><option>C</option></select>→<select id="g4_1_3" class="border rounded px-2 py-1"><option value="">選</option><option>A</option><option>B</option><option>C</option></select></div></div>
+          ${selQ('g4_1_4','(2) 三大水圳灌溉的地區主要位於哪種地形？',['平原或盆地','平原或丘陵','平原或山地','平原或台地'])}
+          ${selQ('g4_1_5','(3) 施世榜開發八堡圳最可能引入哪條河流的水？',['淡水河','濁水溪','高屏溪','秀姑巒溪'])}
+          <div id="fb-g4_1" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">2. 原住民小倩在漢人移入後：</p>
+          ${selQ('g4_2_1','(1) 哪些是小倩可能遭遇的事情？（A與漢人衝突、B山地被占被迫住平地、C僅存土地賣給漢人、D好朋友與漢人結婚）',['ABC','ABD','ACD','BCD'])}
+          ${selQ('g4_2_2','(2) 清廷用什麼方式讓原住民族快速融入漢文化？',['設立學校','協助移民至其他地區','鼓勵出國讀書','提供土地耕作'])}
+          ${selQ('g4_2_3','(3) 改名為陳小倩屬於哪一項政策？',['閱讀漢文','使用漢姓','禁止漢原通婚','設立神像'])}
+          <div id="fb-g4_2" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">3. 「鴨母王」朱一貴事件：</p>
+          ${selQ('g4_3_1','(1) 攻破岡山、府城的主要原因是什麼？',['族群衝突','官府腐敗','權力爭奪','水源缺乏'])}
+          ${selQ('g4_3_2','(2) 與哪一項事件發生的原因較類似？',['清法戰爭','牡丹社事件','戴潮春事件','漳泉械鬥'])}
+          ${selQ('g4_3_3','(3) 哪個敘述符合朱一貴生活的年代？',['傳教士深入部落治病','茶葉大量外銷','鐵路郵政現代化建設','派駐臺灣官員無法有效維持社會秩序'])}
+          <div id="fb-g4_3" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-bold">4. 阿土住在淡水港附近，開港通商後哪些是他可能遇到的？（打√，8分）</p>
+          ${[
+            ['a4_1','(1) 在港口時常看到外國人往來。'],
+            ['a4_2','(2) 看到馬雅各創立了理學堂大書院。'],
+            ['a4_3','(3) 表妹決定到淡水女學堂讀書。'],
+            ['a4_4','(4) 就近到臺灣第一座西式醫館看病。'],
+            ['a4_5','(5) 嬸嬸牙痛，去找馬偕牧師拔牙。'],
+            ['a4_6','(6) 巴克禮在臺灣北部用台語傳教。'],
+            ['a4_7','(7) 德國商人在淡水設立東興洋行，外銷茶葉、樟腦。'],
+            ['a4_8','(8) 1884年清法戰爭波及淡水，馬偕教堂被民眾燒毀。']
+          ].map(([id,l])=>`<label class="option-card flex items-center gap-2 p-2.5 bg-white rounded-lg border border-slate-200 cursor-pointer text-sm sm:text-base"><input type="checkbox" id="${id}" class="accent-blue-600 w-4 h-4"><span>${l}</span></label>`).join('')}
+          <div id="fb-g4_4" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">5. 挑選適合的海岸觀察地點（4分）：</p>
+          ${selQ('g4_5_1','(1) 芸恩想觀察清水斷崖曲折的海岸線：',['東部','西部','南部','北部'])}
+          ${selQ('g4_5_2','(2) 楚君想探訪牡丹社事件珊瑚礁海岸：',['東部','西部','南部','北部'])}
+          ${selQ('g4_5_3','(3) 曉娜想看雪白鹽田景色：',['東部','西部','南部','北部'])}
+          ${selQ('g4_5_4','(4) 佳華想觀察岬角海灣與深澳漁港：',['東部','西部','南部','北部'])}
+          <div id="fb-g4_5" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">6. 「海上探險隊」環繞臺灣四周海域（3分）：</p>
+          ${selQ('g4_6_1','(1) 航行在太平洋上往臺灣望去以什麼景觀為主？',['沙洲','潟湖','斷崖','岬角'])}
+          ${selQ('g4_6_2','(2) 見到豐濱鄉居民在抬升土地開墾梯田，位在臺灣哪裡？',['東部','西部','南部','北部'])}
+          ${selQ('g4_6_3','(3) 航行到西部海岸，<strong>不會</strong>出現哪種景觀？',['七股黑面琵鷺保護區','女王頭','井仔腳瓦盤鹽田','蚵棚'])}
+          <div id="fb-g4_6" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">7. 臺灣島形成板塊示意圖（5分）：</p>
+          ${imgTag('114台中大墩五上社會期末評量01.jpeg','板塊推擠示意圖','max-w-md')}
+          ${selQ('g4_7_1','(1) 圖中 A、B 分別是哪一個板塊？',['菲律賓海板塊、歐亞板塊','印澳板塊、太平洋板塊','菲律賓海板塊、太平洋板塊','歐亞板塊、菲律賓海板塊'])}
+          ${selQ('g4_7_2','(2) A、B 板塊推擠導致海岸山脈每年往哪個方向移動？',['往東','往西','往南','往北'])}
+          ${selQ('g4_7_3','(3) 玉富自行車道位於哪個縣市？',['宜蘭','臺東','花蓮','屏東'])}
+          <div class="p-3 bg-white rounded-lg border border-slate-200 space-y-2"><p class="font-medium text-sm sm:text-base">(4) A、B 板塊長期推擠會造成的主要影響（打√，2分）：</p>
+            <div class="grid grid-cols-2 gap-2">${[['p7_1','①形成颱風'],['p7_2','②發生地震'],['p7_3','③引發豪雨'],['p7_4','④造成地面隆起']].map(([id,l])=>`<label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="checkbox" id="${id}" class="accent-blue-600 w-4 h-4"><span>${l}</span></label>`).join('')}</div>
+          </div><div id="fb-g4_7" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+      </div></section>`;
+
+      // 五、閱讀 (10分)
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、請閱讀文章並回答問題（每題2分，共10分）</h2>
+        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-relaxed mb-4"><strong>阿爸阿母平安（約西元1785年）：</strong>我目前在鹿港討生活，這裡很熱鬧，有很多臺灣的物產和中國來的貨品在港口邊買賣，我和同鄉在碼頭邊找到搬貨的工作……</div>
+        <div class="space-y-3">${readQs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div></section>`;
+
+      c.innerHTML = h;
+    }
+
+    function setFb(id, ok, t) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + t;
+    }
+    const rVal = n => { const el=document.querySelector(`input[name="${n}"]:checked`); return el?el.value:''; };
+
+    function gradeExam() {
+      let sTF=0, sMC=0, s3=0, s4=0, s5=0;
+      tfQs.forEach(q=>{const ok=rVal(q.id)===q.ans;if(ok)sTF+=2;setFb(q.id,ok,`正確答案：<strong>${q.ans==='O'?'○':'X'}</strong>。${q.exp}`);});
+      mcQs.forEach(q=>{const ok=parseInt(rVal(q.id))===q.ans;if(ok)sMC+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+
+      if(document.getElementById('s3_1').value==='丙') s3++;
+      if(document.getElementById('s3_2').value==='乙') s3++;
+      if(document.getElementById('s3_3').value==='甲') s3++;
+      setFb('s3', s3===3, `得 ${s3}/3 分。正確順序：丙（林爽文1786）→乙（開港1860）→甲（建省1885）。`);
+
+      let g1=0; if(document.getElementById('g4_1_1').value==='B')g1++; if(document.getElementById('g4_1_2').value==='A')g1++; if(document.getElementById('g4_1_3').value==='C')g1++; if(rVal('g4_1_4')==='1')g1++; if(rVal('g4_1_5')==='2')g1++;
+      s4+=g1; setFb('g4_1',g1===5,`得 ${g1}/5 分。南至北 B→A→C；地形①平原或盆地；河流②濁水溪。`);
+
+      let g2=0; if(rVal('g4_2_1')==='3')g2++; if(rVal('g4_2_2')==='1')g2++; if(rVal('g4_2_3')==='2')g2++;
+      s4+=g2; setFb('g4_2',g2===3,`得 ${g2}/3 分。答案：(1)③ACD (2)①設立學校 (3)②使用漢姓。`);
+
+      let g3=0; if(rVal('g4_3_1')==='2')g3++; if(rVal('g4_3_2')==='3')g3++; if(rVal('g4_3_3')==='4')g3++;
+      s4+=g3; setFb('g4_3',g3===3,`得 ${g3}/3 分。答案：(1)②官府腐敗 (2)③戴潮春事件 (3)④官員無法維持治安。`);
+
+      const a4Ans={a4_1:true,a4_2:false,a4_3:true,a4_4:false,a4_5:true,a4_6:false,a4_7:false,a4_8:true};
+      let g4=0; Object.entries(a4Ans).forEach(([k,v])=>{if(document.getElementById(k).checked===v)g4++;});
+      s4+=g4; setFb('g4_4',g4===8,`得 ${g4}/8 分。應勾選：(1)、(3)、(5)、(8)。（馬雅各、第一座西式醫館、巴克禮、東興洋行都在臺南／南部。）`);
+
+      let g5=0; if(rVal('g4_5_1')==='1')g5++; if(rVal('g4_5_2')==='3')g5++; if(rVal('g4_5_3')==='2')g5++; if(rVal('g4_5_4')==='4')g5++;
+      s4+=g5; setFb('g4_5',g5===4,`得 ${g5}/4 分。答案：(1)①東部 (2)③南部 (3)②西部 (4)④北部。`);
+
+      let g6=0; if(rVal('g4_6_1')==='3')g6++; if(rVal('g4_6_2')==='1')g6++; if(rVal('g4_6_3')==='2')g6++;
+      s4+=g6; setFb('g4_6',g6===3,`得 ${g6}/3 分。答案：(1)③斷崖 (2)①東部 (3)②女王頭。`);
+
+      let g7=0; if(rVal('g4_7_1')==='4')g7++; if(rVal('g4_7_2')==='2')g7++; if(rVal('g4_7_3')==='3')g7++;
+      if(document.getElementById('p7_2').checked && document.getElementById('p7_4').checked && !document.getElementById('p7_1').checked && !document.getElementById('p7_3').checked) g7+=2;
+      else { if(document.getElementById('p7_2').checked) g7+=1; if(document.getElementById('p7_4').checked) g7+=1; }
+      s4+=g7; setFb('g4_7',g7===5,`得 ${g7}/5 分。答案：(1)④歐亞板塊、菲律賓海板塊 (2)②往西 (3)③花蓮 (4)勾選②發生地震、④造成地面隆起。`);
+
+      readQs.forEach(q=>{const ok=parseInt(rVal(q.id))===q.ans;if(ok)s5+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+
+      const total = sTF+sMC+s3+s4+s5;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `是非：${sTF}/22 ｜ 選擇：${sMC}/32 ｜ 排序：${s3}/3 ｜ 綜合：${s4}/33 ｜ 閱讀：${s5}/10`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(e=>e.checked=false);
+      document.querySelectorAll('select').forEach(e=>e.value='');
+      document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

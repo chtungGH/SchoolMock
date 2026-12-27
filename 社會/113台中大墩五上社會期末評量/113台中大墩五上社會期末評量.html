@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺中市南屯區大墩國民小學113學年度第一學期第二次定期評量五年級社會試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺中市南屯區大墩國民小學113學年度第一學期<br>第二次定期評量五年級社會領域試卷
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：臺中市南屯區大墩國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">總分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「臺中市南屯區大墩國民小學113學年度第一學期第二次定期評量五年級社會領域試卷」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+
+    const mc1 = [
+      { id: 'mc1', num: 1, text: '國科會研發的「超集約養殖系統」可減少 90%以上水產養殖用水，此系統若推廣成功，可減緩臺灣西部的哪一災害？', opts: ['乾旱', '土石流', '地層下陷', '溫室效應。'], ans: 3, exp: '減少超抽地下水可減緩地層下陷。' },
+      { id: 'mc2', num: 2, text: '附圖為臺灣某地的廣告，當地因長年超抽地下水，常在強降水事件發生後淹水，需要業者幫自家住宅墊高。下列哪個縣市看到此廣告的機會最高？', img: '113台中大墩五上社會期末評量01.PNG', opts: ['桃園市', '臺中市', '雲林縣', '花蓮縣。'], ans: 3, exp: '雲林縣沿海地層下陷問題最為顯著。' },
+      { id: 'mc3', num: 3, text: '某建設公司想要在山坡地上興建度假飯店，環境影響評估被評為不適合開發，原因較可能是什麼？', opts: ['山坡地交通不便，對收入沒有幫助', '山坡地建造建築物，可能導致地層下陷', '所有山坡地都要被劃歸自然保護區，不能開發', '影響山坡地水土保持，形成水土流失而引發災害。'], ans: 4, exp: '山坡地不當開發易引發水土流失與土石流。' },
+      { id: 'mc4', num: 4, text: '小墩第一天看到珊瑚礁，第二天欣賞金黃色沙灘，第三天見到曲折的岬角與海灣，請問三天依序前往哪個地區？', opts: ['北部、西部、南部', '南部、西部、北部', '南部、西部、東部', '西部、北部、東部'], ans: 2, exp: '珊瑚礁（南）→沙灘（西）→岬灣（北）。' },
+      { id: 'mc5', num: 5, text: '史前文化遺址出土文物：甲（陶器碎片和磨製石器）、乙（打製石器和骨製魚叉）、丙（玻璃飾品和熔化鐵渣）。依文化層觀念（上新下舊）判斷排序何者正確？', opts: ['甲→丙→乙（上→下）', '乙→丙→甲（上→下）', '丙→乙→甲（上→下）', '丙→甲→乙（上→下）'], ans: 4, exp: '最上層最新為金屬器（丙），中層新石器（甲），最底層最古老為舊石器（乙）。' },
+      { id: 'mc6', num: 6, text: '圖(一)為航空照片，可見國道公路及大型灌溉渠道，最可能位於圖(二)中的何處？', img: '113台中大墩五上社會期末評量02.PNG', opts: ['甲', '乙', '丙', '丁。'], ans: 3, exp: '西部平原（丙，嘉南平原）地勢平坦、農田廣闊且有大型灌溉渠道與國道。' },
+      { id: 'mc7', num: 7, text: '關於臺灣的山地，哪一項敘述是<strong>錯誤</strong>的？', opts: ['是河川的發源地', '和丘陵加起來約占臺灣總土地面積的三分之一', '大多分布在本島中央與東部地區', '為臺灣島的主體。'], ans: 2, exp: '山地和丘陵合計約占臺灣土地面積的「三分之二」。' },
+      { id: 'mc8', num: 8, text: '附圖是校外教學學習單的主題（臺東、陶器、石板棺、陪葬玉器），介紹的最可能是哪一史前文化遺址？', img: '113台中大墩五上社會期末評量03.PNG', opts: ['卑南文化', '圓山文化', '長濱文化', '十三行文化。'], ans: 1, exp: '臺東卑南遺址以大型聚落、石板棺與玉器聞名。' },
+      { id: 'mc9', num: 9, text: '小墩想去蘭嶼參觀飛魚季，卻發現飛魚季已過，且當地原住民族也不能吃飛魚，請問可能是在哪一個季節去蘭嶼？', opts: ['春', '夏', '秋', '冬。'], ans: 4, exp: '達悟族冬季禁捕並禁食飛魚（中秋後停止捕撈，冬季完全禁食）。' },
+      { id: 'mc10', num: 10, text: '下列哪一項<strong>並非</strong>霧峰林家的事蹟呢？', opts: ['祖先從中國漳州渡海到臺灣中部地區開墾', '曾奉命招募訓練鄉民，協助清帝國平定地方動亂，更參與清法戰爭擊退日軍', '因為戰功顯赫而受封官位，並建造林家宮保第園區', '林獻堂也是林家子弟，是後來臺灣民主運動的領導者。'], ans: 2, exp: '清法戰爭交戰對象是「法國」（法軍），而非日軍。' },
+      { id: 'mc11', num: 11, text: '根據短文介紹，「剝皮寮」的名稱由來，應該與什麼較<strong>無關</strong>？', opts: ['殺牲製革', '剝去樹皮', '建築方式', '以上皆無關。'], ans: 3, exp: '文獻提及殺牲製革與剝去樹皮兩種說法，與建築方式無關。' },
+      { id: 'mc12', num: 12, text: '明華園以彰化母親河「□□□」開鑿故事改編紀念大戲，紀念林先生、施世榜、黃仕卿三位有功人士。缺空處應填入何者？', opts: ['瑠公圳', '八堡圳', '曹公圳', '貓霧捒圳。'], ans: 2, exp: '彰化著名的清代水圳為八堡圳。' },
+      { id: 'mc13', num: 13, text: '臺灣某處有曲曲折折、岬角與海灣相間的海岸線，如下圖所示，請問這是哪裡？', img: '113台中大墩五上社會期末評量04.PNG', opts: ['南部海岸', '北部海岸', '西部海岸', '東部海岸'], ans: 2, exp: '北部海岸多岬角與海灣。' },
+      { id: 'mc14', num: 14, text: '小墩到高雄參觀鳳儀書院，導覽說明<strong>不會</strong>有下列哪一項內容呢？', opts: ['鳳儀書院是由早期當地大家族的族長興建的', '早期孩童會在鳳儀書院讀書學習', '鳳儀書院是臺灣規模最大的書院', '現在的鳳儀書院具有古蹟和文化保存的價值。'], ans: 1, exp: '鳳儀書院由地方官員與仕紳共同籌建。' },
+      { id: 'mc15', num: 15, text: '小墩的筆記本裡<strong>不會</strong>出現下列哪一項臺灣河流紀錄？', opts: ['臺灣河川大多發源於高山地區', '淡水河、濁水溪和高屏溪是臺灣主要的河川', '臺灣的地形造成河川有坡度大的特色', '臺灣由於地形狹長，造就河川的長度較長，順著地勢往大海方向流動。'], ans: 4, exp: '地形狹長使臺灣河川長度「較短」。' },
+      { id: 'mc16', num: 16, text: '根據附圖臺灣水利署資料，臺灣被稱為「水資源的過路財神」，與下列哪一因素最相關？', img: '113台中大墩五上社會期末評量05.PNG', opts: ['降水空間分布均勻', '多雨而乾季不明顯', '河川短且水流湍急', '地勢平坦不易蓄積'], ans: 3, exp: '坡陡流急、河川短，雨水很快流入大海不易蓄留。' },
+      { id: 'mc17', num: 17, text: '小墩在中元節到基隆參加民俗活動，請問他<strong>不會</strong>體驗到什麼？', opts: ['參觀因為共同祭祀死者而建造的老大公廟', '參訪每年由陳姓家族舉辦的中元節祭典', '欣賞精彩的陣頭比賽', '在祭壇參加普渡活動。'], ans: 2, exp: '基隆中元祭由十五個姓氏（宗親會）「輪流」主辦，並非每年都是陳姓家族。' }
+    ];
+
+    const groups = [
+      { title: '（一）史前生活大探索', intro: '考古學家在宜蘭縣發現漢本遺址（距今約1,000～2,000年前），出土完整聚落、房舍、石板地面、田地、金箔、瑪瑙、琉璃珠、青銅器、開元通寶，並有煉鐵爐與鐵器。', img: '113台中大墩五上社會期末評量06.PNG', imgAlt: '臺灣史前遺址分布圖', qs: [
+        { id: 'g1_1', num: 1, text: '由漢本遺址出土文物判斷，與附圖中哪一史前遺跡挖掘出的文物相類似？', opts: ['甲', '乙', '丙', '丁。'], ans: 2, exp: '漢本遺址與十三行遺址皆屬金屬器時代（圖中乙位於淡水河口八里附近）。' },
+        { id: 'g1_2', num: 2, text: '由漢本遺址出土的文物，最可能推得下列何種論點？', opts: ['臺灣本島內的族群之間往來密切平凡', '來自中國大陸的漢人將文化移植臺灣', '當時先民與島外地區有密切的貿易往來', '當時已擁有精湛鑄銅的技術。'], ans: 3, exp: '出土開元通寶、琉璃珠、瑪瑙等外來文物，顯示已有對外貿易往來。' },
+        { id: 'g1_3', num: 3, text: '學者專家們將歷史分為「史前時代」和「歷史時期」兩大段落的依據為何？', opts: ['是否留下文字紀錄', '是否畜養家畜', '是否開始貿易', '是否種植農作物'], ans: 1, exp: '以是否出現「文字紀錄」作為分界。' }
+      ]},
+      { title: '（二）我們不是番！我們是臺灣原住民', intro: '臺灣原住民族各具特色圖騰與祭典：泰雅族菱形圖騰象徵「祖靈的眼睛」；排灣族與魯凱族以百步蛇為守護神；布農族有祈禱小米豐收的「八部合音」；阿美族豐年祭、卑南族猴祭、達悟族飛魚祭、賽夏族矮靈祭等。', qs: [
+        { id: 'g2_1', num: '1', text: '關於臺灣原住民族敘述，哪些正確？（甲、西部原住民族較早接觸漢人與外國人；乙、史前時代尚未有原住民族居住痕跡；丙、目前認定共十六族；丁、都分布在臺灣本島各地）', opts: ['甲乙', '甲丙', '丙丁', '乙丁'], ans: 2, exp: '甲、丙正確；達悟族位於蘭嶼（離島），並非全在本島。' },
+        { id: 'g2_2_1', num: '2(1)', text: '哪一族的圖騰與「祖靈的眼睛」有關？', opts: ['阿美族', '雅美族（達悟族）', '泰雅族', '賽夏族。'], ans: 3, exp: '泰雅族菱形圖騰象徵祖靈的眼睛。' },
+        { id: 'g2_2_2', num: '2(2)', text: '在排灣族與魯凱族人眼中，為何百步蛇會變成他們的重要圖騰？', opts: ['百步蛇的性格和他們頭目的形象很相似', '因為頭目會和百步蛇共同生活在禁區中', '因為族人以獵捕百步蛇為生', '以上皆是。'], ans: 1, exp: '百步蛇獨立、安定、和平的形象與頭目相似。' },
+        { id: 'g2_2_3', num: '2(3)', text: '關於「八部合音」的說明，哪一項正確？', opts: ['是布農族的祭典儀式名稱', '是祈禱小米豐收的傳統祭典音樂', '只有當年最聖潔的男子與女子才能加入', '參加人數規定要8個人。'], ans: 2, exp: '八部合音是布農族祈禱小米豐收的傳統音樂（男子合唱，8～12人不等）。' },
+        { id: 'g2_2_4', num: '2(4)', text: '關於臺灣原住民族祭典配對的說明，何者正確？', opts: ['雅美族（達悟族）的特色祭典是猴祭', '卑南族每年舉辦要唱歌跳舞的豐年祭', '阿美族著名的祭典是飛魚祭', '賽夏族每兩年舉辦一次矮靈祭'], ans: 4, exp: '賽夏族每兩年舉行一次矮靈祭（十年一大祭）。' },
+        { id: 'g2_2_5', num: '2(5)', text: '我們為什麼要尊重原住民族文化呢？', opts: ['讓臺灣擁有豐富的多元文化', '原住民族文化比漢人文化來得優秀', '原住民族的文化已經都消失了很可惜', '建立原住民族的單一文化使國力更強盛。'], ans: 1, exp: '尊重各族群文化能保存臺灣豐富多元文化。' },
+        { id: 'g2_3_1', num: '3(1)', text: '小利和小如決定探究「魯凱族的神話傳說與禁忌」，下列哪一選項較<strong>不適合</strong>放入小書目次內？', opts: ['認識魯凱族禁忌', '臺灣百步蛇生態的研究', '魯凱族的分布位置', '小組的感想。'], ans: 2, exp: '主題為神話傳說與禁忌，純生物學的「百步蛇生態研究」較偏離主題。' },
+        { id: 'g2_3_2', num: '3(2)', text: '在各自分工完畢後，該如何進行下一步？', opts: ['各自安排假期度假', '複習以前學習的內容', '安排工作進度與完成時間', '直接進行小書製作。'], ans: 3, exp: '分工後應先規劃進度與完成時間。' }
+      ]},
+      { title: '（三）臺灣山海環境及地理位置', intro: '2024年花蓮0403地震規模7.2，顯示臺灣板塊運動頻繁。另臺南安平一帶流傳「鯤鯓」傳說，形容露出水面的沙洲像大魚的背部，圍成平靜內海。', qs: [
+        { id: 'g3_1_1', num: '1(1)', text: '板塊運動<strong>不會</strong>造成下列何者情形發生？', opts: ['颱風', '地震', '火山爆發', '山脈隆起'], ans: 1, exp: '颱風是氣象災害，與板塊運動無關。' },
+        { id: 'g3_1_2', num: '1(2)', text: '此次0403地震是因為哪兩個板塊擠壓而產生的？', opts: ['歐亞板塊、印澳板塊', '北美板塊、澳洲板塊', '北美板塊、阿拉伯板塊', '歐亞板塊、菲律賓海板塊'], ans: 4, exp: '臺灣位處歐亞板塊與菲律賓海板塊交界。' },
+        { id: 'g3_1_3', num: '1(3)', text: '臺灣島板塊持續推擠，但最高峰僅三千多公尺，原因可能與何者有關？', opts: ['極端氣候異常', '地震頻繁', '侵蝕作用強烈', '人為破壞嚴重。'], ans: 3, exp: '風雨等侵蝕作用強烈，抑制山脈無限增高。' },
+        { id: 'g3_1_4', num: '1(4)', text: '下列哪一項可能是學者的發現？', opts: ['臺灣是由冰層組成的', '臺灣的山脈每年都會降低一些', '海岸山脈持續往中央山脈靠攏', '臺灣地勢低緩，侵蝕作用不強烈。'], ans: 3, exp: '菲律賓海板塊向西北擠壓，使海岸山脈持續靠近中央山脈。' },
+        { id: 'g3_1_5', num: '1(5)', text: '下列哪一項關於地形的描述是正確的？', opts: ['山地是指地勢低緩的地形', '丘陵是指頂部平坦的地形', '盆地是由河川沖積而形成', '丘陵是坡度和緩的地形。'], ans: 4, exp: '丘陵海拔較低且坡度和緩。' },
+        { id: 'g3_3_1', num: '3(1)', text: '從文章中判斷，「鯤鯓」可能是什麼地形？', opts: ['珊瑚礁', '懸崖', '岬角', '沙洲。'], ans: 4, exp: '鯤鯓是指西南沿海的沙洲地形。' },
+        { id: 'g3_3_2', num: '3(2)', text: '鯤鯓改變河道走向，事實上可能的原因是什麼？', opts: ['地震改變地形', '板塊擠壓', '泥沙堆積導致', '火山爆發。'], ans: 3, exp: '沙洲由河川與海浪帶來的泥沙堆積形成。' },
+        { id: 'g3_3_3', num: '3(3)', text: '鯤鯓是當地居民經濟寶地，推測當地傳統上以什麼維生？', opts: ['成立科學園區', '發展觀光', '進出口貿易', '養殖漁業。'], ans: 4, exp: '沙洲與潟湖地形適合從事養殖漁業（如養蚵）。' }
+      ]},
+      { title: '（四）唐山過臺灣', intro: '郭錫瑠興建瑠公圳灌溉臺北盆地，曾因警戒設「鼓亭」（今古亭）。水田增加促成「一府二鹿三艋舺」貿易港口興起。', qs: [
+        { id: 'g4_1', num: 1, text: '港口貿易與水圳的開鑿為何有密切關係？', opts: ['水圳開通便於船隻運送貨物', '稻米收穫增加銷往中國販賣', '港口興建需要臺灣農民協助', '港口建成方便中國人口'], ans: 2, exp: '水圳使稻米等農產增加，進而促進對外貿易。' },
+        { id: 'g4_2', num: 2, text: '三大水圳所灌溉的地區，主要位於下列何種地形？', opts: ['平原或盆地', '平原或丘陵', '平原或山地', '平原或台地'], ans: 1, exp: '盆地（臺北）與平原（彰化、高雄）。' },
+        { id: 'g4_3', num: 3, text: '哪一個捷運站名稱與三大水圳的開發歷史有關？', opts: ['臺北捷運：新店', '臺北捷運：古亭', '高雄捷運：鳳山', '高雄捷運：鼓山。'], ans: 2, exp: '古亭原名「鼓亭」，與興建瑠公圳有關。' }
+      ]},
+      { title: '（五）海洋是我們的母親', intro: '我國公布《海洋基本法》，定每年6月8日為國家海洋日。臺灣團隊研發電力驅動的海洋垃圾清潔船「湛鬥機」。', qs: [
+        { id: 'g5_1', num: 1, text: '「世界海洋日」的設立在提醒人們什麼？', opts: ['海洋的旅遊價值', '海洋對地球生態的重要性', '海洋生物的種類', '海洋的經濟利益。'], ans: 2, exp: '提醒大眾重視海洋生態。' },
+        { id: 'g5_2', num: 2, text: '「世界海洋日」訂在每年幾月幾日？', opts: ['6月6日', '6月7日', '6月8日', '6月9日。'], ans: 3, exp: '每年 6 月 8 日。' },
+        { id: 'g5_3', num: 3, text: '愛護海洋的行動中，下列哪一選項<strong>錯誤</strong>？', opts: ['參與淨灘活動', '落實減塑行動', '使用環保餐具', '隨處丟棄廢棄物。'], ans: 4, exp: '隨處丟棄垃圾會汙染海洋。' },
+        { id: 'g5_4', num: 4, text: '關於「湛鬥機」，哪一項敘述正確？', opts: ['由荷蘭人史萊特協助設計', '以洋流力量攔截海上垃圾', '使用電力為動力', '目前只研發了第一代，計畫就擱置了。'], ans: 3, exp: '湛鬥機由臺灣團隊設計，使用電力驅動。' },
+        { id: 'g5_5', num: 5, text: '要減少海洋廢棄物最有效的辦法是什麼？', opts: ['提升海洋吸塵器效能', '設立保護海洋的組織', '禁止大家進入海洋', '減少陸地上的垃圾。'], ans: 4, exp: '源頭減量、減少陸地垃圾最有效。' }
+      ]}
+    ];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">一、選擇題（每題2分，共34分）</h2><div class="space-y-4">`;
+      mc1.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="text-base sm:text-lg font-medium mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          ${q.img ? imgTag(q.img, `第${q.num}題附圖`, 'max-w-sm') : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div>
+          <div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">二、題組（共66分：選擇每答2分；勾選每答1分）</h2><div class="space-y-8">`;
+      groups.forEach((g, gi) => {
+        html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">${g.title}</h3>
+          <p class="text-sm sm:text-base bg-white p-4 rounded-lg border border-slate-200 leading-relaxed">${g.intro}</p>
+          ${g.img ? imgTag(g.img, g.imgAlt, 'max-w-[160px]') : ''}
+          <div class="space-y-3">`;
+        g.qs.forEach(q => {
+          html += `<div id="card-${q.id}" class="p-3 bg-white rounded-lg border border-slate-200">
+            <p class="font-medium text-base mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div>
+            <div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>`;
+        });
+        if (gi === 1) {
+          html += `<div class="p-4 bg-white rounded-lg border border-blue-200 space-y-2">
+            <p class="font-medium text-base">◎ 如果小利和小如想要查詢魯凱族神話傳說與禁忌的相關資料，可以建議他們用什麼方式？請打√（每答1分，共4分）：</p>
+            ${[['chk_1','(3) 查詢實體書籍'],['chk_2','(4) 查詢新聞或報紙'],['chk_3','(5) 實地到魯凱族禁地踏查'],['chk_4','(6) 上網查找']].map(([id,l])=>`<label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="checkbox" id="${id}" class="accent-blue-600 w-4 h-4"><span>${l}</span></label>`).join('')}
+            <div id="fb-chk" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>`;
+        }
+        if (gi === 2) {
+          html += `<div class="p-4 bg-white rounded-lg border border-blue-200 space-y-3">
+            <p class="font-medium text-base">2. 安安從<strong>高雄出發，逆時針繞臺灣島一圈</strong>，請依拍攝的先後順序填入 1～4（每答2分，共8分）：</p>
+            ${imgTag('113台中大墩五上社會期末評量07.PNG', '四種海岸地形照片', 'max-w-lg')}
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${[['ord_1','①沙洲與潟湖'],['ord_2','②清水斷崖'],['ord_3','③珊瑚礁海岸'],['ord_4','④野柳女王頭']].map(([id,l])=>`<div class="flex flex-col items-center gap-1 p-2 rounded border border-slate-200"><span class="text-sm font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">順序</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>`).join('')}
+            </div>
+            <div id="fb-ord" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>`;
+        }
+        html += `</div></div>`;
+      });
+      html += `</div></section>`;
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, ok, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + text;
+    }
+
+    function gradeExam() {
+      let s1 = 0, s2 = 0;
+      mc1.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) s1 += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);
+      });
+      groups.forEach(g => g.qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) s2 += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);
+      }));
+
+      // 勾選 (4分)
+      const cAns = { chk_1: true, chk_2: true, chk_3: false, chk_4: true };
+      let cHit = 0;
+      Object.entries(cAns).forEach(([id, exp]) => { if (document.getElementById(id).checked === exp) cHit += 1; });
+      s2 += cHit;
+      setFeedback('chk', cHit === 4, `得 ${cHit}/4 分。應勾選：(3)實體書籍、(4)新聞報紙、(6)上網查找；不應貿然闖入「禁地」。`);
+
+      // 排序 (8分)
+      const oAns = { ord_1: '4', ord_2: '2', ord_3: '1', ord_4: '3' };
+      let oHit = 0;
+      Object.entries(oAns).forEach(([id, exp]) => { if (document.getElementById(id).value === exp) oHit += 2; });
+      s2 += oHit;
+      setFeedback('ord', oHit === 8, `得 ${oHit}/8 分。高雄出發逆時針：1.③珊瑚礁海岸(南) → 2.②清水斷崖(東) → 3.④野柳女王頭(北) → 4.①沙洲與潟湖(西)。`);
+
+      const total = s1 + s2;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `一、選擇題：${s1}/34 ｜ 二、題組：${s2}/66`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(e => e.checked = false);
+      document.querySelectorAll('select').forEach(e => e.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(e => e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

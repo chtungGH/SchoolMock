@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高雄市鳳山區忠孝國民小學112學年度第一學期五年級社會科期末定期評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">高雄市鳳山區忠孝國民小學112學年度第一學期<br>五年級社會科期末定期評量</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：高雄市鳳山區忠孝國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h2 class="text-lg font-bold text-slate-800">評量結果</h2><p id="score-detail" class="text-sm text-slate-600 mt-1"></p></div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">總分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 100</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「高雄市鳳山區忠孝國民小學112學年度第一學期五年級社會科期末定期評量」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const circNums = ['①','②','③','④'];
+    function imgTag(src, alt, maxW='max-w-md'){
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+    const mcQs = [
+      { id:'mc1', num:1, text:'人類發展分為「史前時代」和「歷史時期」，劃分的依據是什麼？', opts:['是否有對外貿易','是否有貨幣','是否留下文字紀錄','是否種植農作物'], ans:3, exp:'以是否留下文字紀錄為分界。' },
+      { id:'mc2', num:2, text:'哪一個組合完全符合「史前時代」與「歷史時代」的順序？', opts:['舊石器時代與金屬器時代','大航海時代與清帝國時期','新石器時代與大航海時代','鄭氏政權與金屬器時代'], ans:3, exp:'新石器時代屬史前，大航海時代屬歷史。' },
+      { id:'mc3', num:3, text:'宥辰在清代做了某件事，促使開墾範圍擴大、水源穩定並吸引人口聚集形成市街。是哪件事？', opts:['與農人每天一起下田耕種','把盛產的農作物拿去和中國貿易','和原住民族簽訂契約承租土地','興建水圳，提供灌溉用水給農戶'], ans:4, exp:'興建水圳。' },
+      { id:'mc4', num:4, text:'臺灣史前時代玉器出現在東南亞，十三行遺址也發現東南亞琉璃珠。臺灣最早與外國貿易是在哪個時期？', opts:['新石器時代','金屬器時代','大航海時代','民國時期'], ans:1, exp:'臺灣玉器早在新石器時代（卑南等）已出現在東南亞遺跡中。' },
+      { id:'mc5', num:5, text:'「臺灣島的形成原因」哪位學生回答正確？', opts:['丞熏：「菲律賓海板塊與歐亞板塊互相堆疊」','云璟：「太平洋板塊與歐亞板塊互相堆疊」','彥妤：「菲律賓海板塊與歐亞板塊互相擠壓」','詠翔：「太平洋板塊與歐亞板塊互相擠壓」'], ans:3, exp:'菲律賓海板塊與歐亞板塊互相擠壓。' },
+      { id:'mc6', num:6, text:'墾丁龍坑生態保護區管制人數，主要是保護哪一種特殊海岸地形？', opts:['岬角','珊瑚礁海岸','潟湖','斷崖'], ans:2, exp:'珊瑚礁海岸。' },
+      { id:'mc7', num:7, text:'平埔族群逐漸漢化的原因<strong>不包含</strong>哪一項？', opts:['與漢人通婚','住在深山','共同農耕','讀寫漢文'], ans:2, exp:'住在深山較不易與漢人接觸。' },
+      { id:'mc8', num:8, text:'維護海洋資源的做法哪一項<strong>錯誤</strong>？', opts:['自發性參與淨灘活動','配合政府海岸永續規畫','日常生活中落實減塑行動','大量舉辦海洋觀光活動'], ans:4, exp:'大量觀光活動可能增加垃圾與生態負荷。' },
+      { id:'mc9', num:9, text:'爺爺家附近有許多茶園和果園，坡度較緩、排水良好。最可能是哪裡？', opts:['嘉南平原','苗栗丘陵','埔里盆地','雪山山脈'], ans:2, exp:'丘陵地形適合種茶與果樹。' },
+      { id:'mc10', num:10, text:'由上往下挖：先挖到金屬器時代，再挖到新石器時代，最後到舊石器時代。物品先後順序可能是？', opts:['鐮刀→磨製石器→陶器','鐮刀→陶器→打製石器','打製石器→陶器→鐮刀','陶器→鐮刀→磨製石器'], ans:2, exp:'鐵製鐮刀(金屬)→陶器(新石器)→打製石器(舊石器)。' },
+      { id:'mc11', num:11, text:'哪一項原住民族的傳統文化<strong>並非</strong>與自然共存的智慧？', opts:['組成共食團體','有狩獵期間的限制','禁止獵殺幼小的動物','捕捉飛魚時不趕盡殺絕'], ans:1, exp:'共食團體主要展現族群互助共享，而非生態保育。' },
+      { id:'mc12', num:12, text:'關於臺灣山林的資料，下列哪一項是<strong>錯誤</strong>的？', opts:['早期原住民族大規模的開採改變山林環境','是臺灣大多數河川的發源地','山林資源需要共同維護','早期原住民族的生活區域'], ans:1, exp:'早期原住民族順應自然，並非大規模開採。' },
+      { id:'mc13', num:13, text:'讓土地永續發展的行為哪一項<strong>錯誤</strong>？', opts:['採取低汙染耕作方式','大量抽取地下水','設置自然保護區','減少浪費資源'], ans:2, exp:'超抽地下水會導致地層下陷。' },
+      { id:'mc14', num:14, text:'雅美族（達悟族）規定固定季節才能捕魚，主要目的是什麼？', opts:['讓族人休息','避開風浪大的季節','吸引觀光客','維持海洋生態平衡'], ans:4, exp:'維持海洋生態平衡。' },
+      { id:'mc15', num:15, text:'關於「金廣福公館」哪一項敘述是<strong>錯誤</strong>的？', opts:['設置在新竹','以陣頭比賽代替流血衝突','象徵不同族群共同開墾','廣和福分別代表客家和閩南族群'], ans:2, exp:'以陣頭比賽代替流血衝突是「基隆老大公廟／中元祭」。' },
+      { id:'mc16', num:16, text:'關於這張風景照的說明，哪一項<strong>並不適合</strong>？', img:'112高雄忠孝五上社會期末評量01.PNG', imgW:'max-w-[160px]', opts:['有適合停靠的潟湖地形','可以看得到岬角和海灣','有許多天然良港','當地的海岸線較曲折'], ans:1, exp:'圖為北部岬灣海岸，不是潟湖地形。' },
+      { id:'mc17', num:17, text:'從「一府二鹿三艋舺」推測，清帝國時期臺灣的發展方向為何？', opts:['由西往東','由東往西','由南往北','由北往南'], ans:3, exp:'臺南(府)→彰化(鹿)→臺北(艋舺)，由南往北。' },
+      { id:'mc18', num:18, text:'第一天看到壯麗斷崖，第二天珊瑚礁，第三天金黃沙灘，依序是哪個地區？', opts:['北部、西部、南部','東部、南部、西部','南部、西部、北部','西部、北部、東部'], ans:2, exp:'東部→南部→西部。' },
+      { id:'mc19', num:19, text:'原住民族會透過什麼方式傳承傳統文化呢？', opts:['神話傳說','文字記錄','陶板','以上皆是'], ans:4, exp:'以上皆是。' },
+      { id:'mc20', num:20, text:'哪項行為對環境保護<strong>沒有幫助</strong>？', opts:['多使用免洗餐具來省水','自發性參加淨灘活動','攜帶環保杯買手搖飲','做好垃圾分類及資源回收'], ans:1, exp:'免洗餐具會增加垃圾汙染。' }
+    ];
+    const r1Qs = [
+      { id:'r1_1', num:1, text:'下列哪一項<strong>不是</strong>海洋的功能？', opts:['孕育生命','提供氧氣','分解塑膠微粒','提供生態多樣性'], ans:3, exp:'海洋無法自然迅速分解塑膠微粒。' },
+      { id:'r1_2', num:2, text:'下列哪一項<strong>錯誤</strong>？', opts:['所有海洋廢棄物的源頭都是漁民','海洋廢棄物會對生物造成危害','塑膠微粒會經由循環回到人類體內','未來可能面臨無魚可吃的狀況'], ans:1, exp:'陸地垃圾也是主要來源。' },
+      { id:'r1_3', num:3, text:'目前海洋環境<strong>沒有</strong>遇到什麼問題？', opts:['藻類過多，其他生物難以存續','廢棄物汙染嚴重','超抽海水，導致海岸線後退','水質惡化'], ans:3, exp:'文中未提及超抽海水。' },
+      { id:'r1_4', num:4, text:'有關世界海洋日的敘述哪一項<strong>錯誤</strong>？', opts:['為6月8日','希望大眾從日常生活愛護海洋','每年訂定一項主題','目的是呼籲大眾多品嘗海鮮菜餚'], ans:4, exp:'目的在於愛護海洋。' },
+      { id:'r1_5', num:5, text:'想要減少海洋廢棄物，可以怎麼做？', opts:['避免親近海洋','生活中減少使用塑膠製品','等待海面廢棄物分解後再傾倒垃圾','放生更多海洋生物'], ans:2, exp:'減塑行動。' }
+    ];
+    const r2Qs = [
+      { id:'r2_1', num:1, text:'八煙聚落（陽明山北側海拔320公尺）位於哪一種地形上？', opts:['平原','高山','丘陵','盆地'], ans:3, exp:'海拔320公尺多屬丘陵／山坡地。' },
+      { id:'r2_2', num:2, text:'聚落的名稱是怎麼來的呢？', opts:['原住民族傳說','最早有八戶人家定居','硫磺氣的煙霧瀰漫在聚落中','早期聚落的汙染嚴重'], ans:3, exp:'附近八個硫磺氣孔遠望如八道白煙。' },
+      { id:'r2_3', num:3, text:'早期聚落沒落的主要原因是什麼？', opts:['火山噴發','農耕繁重','網路爆紅','地處偏僻'], ans:4, exp:'位處偏鄉、人口流失。' },
+      { id:'r2_4', num:4, text:'聚落居民決定封村的原因有哪些？', opts:['「水中央」水田的水被放流','素質不佳的遊客破壞環境','地處偏鄉人口流失','以上皆是'], ans:2, exp:'大量遊客破壞田埂環境、製造垃圾噪音。' },
+      { id:'r2_5', num:5, text:'哪一項敘述較符合文章的主旨？', opts:['貪得無饜破壞環境的人類','媒體炒作的網美景點不堪檢驗','生態復育失敗的原因','生態環境與觀光發展平衡'], ans:4, exp:'三生一體、兼顧觀光與生態維護。' }
+    ];
+
+    function renderExam(){
+      const c=document.getElementById('exam-container');
+      let h=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、選擇題（每題2分，共40分）</h2><div class="space-y-3">`;
+      mcQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><p class="font-medium mb-2">${q.num}. ${q.text}</p>${q.img?imgTag(q.img,`第${q.num}題附圖`,q.imgW||'max-w-sm'):''}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`;});
+      h+=`</div></section>`;
+
+      const chkGrp=(id,title,items)=>`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-bold">${title}</p>${items.map(([cid,l])=>`<label class="option-card flex items-center gap-2 p-2 bg-white rounded border border-slate-200 cursor-pointer"><input type="checkbox" id="${cid}" class="accent-blue-600 w-4 h-4"><span>${l}</span></label>`).join('')}<div id="fb-${id}" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>`;
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、勾選題（每格1分，共20分）</h2><div class="space-y-4">
+        ${chkGrp('c1','1. 關於原住民族的敘述，對的請打√：',[['c1_1','(1) 原住民族祖先很可能是在大航海時代來到臺灣。'],['c1_2','(2) 可以透過神話傳說了解原住民族的起源。'],['c1_3','(3) 原住民族透過共享及互助文化凝聚族群意識。'],['c1_4','(4) 目前政府認定的原住民族群共有 12 個。'],['c1_5','(5) 很多原住民族都有與自然共存的生活智慧。']])}
+        ${chkGrp('c2','2. 下列哪些階段屬於臺灣的史前時代？',[['c2_1','(1) 荷蘭人與西班牙人占領時期。'],['c2_2','(2) 十三行遺址時期。'],['c2_3','(3) 鄭氏政權時期。'],['c2_4','(4) 長濱遺址時期。'],['c2_5','(5) 卑南遺址時期。']])}
+        ${chkGrp('c3','3. 有關臺灣島的敘述，正確的打√：',[['c3_1','(1) 臺灣島位於菲律賓海板塊和印澳板塊的交界處。'],['c3_2','(2) 由於受到板塊的擠壓，形成臺灣的陸地與山脈。'],['c3_3','(3) 由於受到強烈的侵蝕作用，臺灣山脈才沒有明顯升高。'],['c3_4','(4) 板塊運動造就臺灣豐富地形，有平原、丘陵、高原等。'],['c3_5','(5) 臺灣山林的面積占總土地的 1/2。']])}
+        ${chkGrp('c4','4. 土地利用方式適當的請打√：',[['c4_1','(1) A財團未經過環評就在山坡地蓋高爾夫球場。'],['c4_2','(2) B公司想在地質脆弱的山坡地興建五星級飯店。'],['c4_3','(3) 政府預計在水源地上游設立自然保護區。'],['c4_4','(4) 以最小限度開發山坡地，盡量保持原始林樣態。'],['c4_5','(5) C業者私自將廢棄物偷運到山坡地掩埋。']])}
+      </div></section>`;
+
+      const opts=['A.東','B.西','C.南','D.北','E.府城','F.府縣','G.鹿港','H.沙鹿','I.淡水','J.萬華','K.瑠公圳','L.曹公圳','M.八堡圳','N.岬灣','O.沙洲','P.斷崖','Q.珊瑚礁','R.長','S.短','T.土石流','U.海水汙染','V.地層下陷','W.魚塭','X.海運','Y.觀光浮潛','Z.製鹽'];
+      const sel=(id,arr=opts)=>`<select id="${id}" class="border rounded px-1.5 py-0.5 bg-white text-sm"><option value="">選</option>${arr.map(x=>`<option value="${x.split('.')[0]}">${x}</option>`).join('')}</select>`;
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">三、填代號（每格1分，共20分）</h2><div class="space-y-4">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-bold">1. 環境問題配對（A 土石流、B 地層下陷、C 水源汙染）：</p>
+          ${[['e1','(1) 山坡地濫墾濫伐'],['e2','(2) 過度噴灑農藥與化學肥料'],['e3','(3) 工廠廢水未經處理就排放'],['e4','(4) 過度抽取地下水'],['e5','(5) 不當開發山坡地']].map(([id,l])=>`<div class="flex items-center justify-between bg-white p-2 rounded border border-slate-200"><span>${l}</span>${sel(id,['A.土石流','B.地層下陷','C.水源汙染'])}</div>`).join('')}
+          <div id="fb-e1" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">2. 請根據臺灣島地形圖填入代號（15分）：</p>
+          ${imgTag('112高雄忠孝五上社會期末評量02.PNG','臺灣島地形圖','max-w-[200px]')}
+          <div class="bg-white p-4 rounded-lg border border-slate-200 text-sm sm:text-base leading-loose space-y-2">
+            <p>(1) 臺灣的山脈是 ${sel('t1')} ${sel('t2')} 走向，河川則多為 ${sel('t3')} ${sel('t4')} 走向，且河川坡度大和長度 ${sel('t5')}。</p>
+            <p>(2) 甲海岸線曲折，可以看到 ${sel('t6')} 地形，適合發展 ${sel('t7')} 產業；乙容易形成 ${sel('t8')} 地形，適合 ${sel('t9')} 產業，但也產生 ${sel('t10')} 問題；丙形成獨特的 ${sel('t11')} 海岸；丁產生 ${sel('t12')} 地形。</p>
+            <p>(3) 己地區施世榜興建了 ${sel('t13')}。「一府二鹿三艋舺」中，「府」代表 ${sel('t14')}，「艋舺」是現在的 ${sel('t15')}。</p>
+          </div><div id="fb-t" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+      </div></section>`;
+
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、閱讀素養題（每格2分，共20分）</h2><div class="space-y-4">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed"><strong>短文 1：</strong>地球百分之七十是海洋，提供半數氧氣，但面臨過度捕撈、酸化、廢水與塑膠微粒汙染。西元2009年聯合國指定6月8日為世界海洋日。</div>
+        ${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed"><strong>短文 2《八煙聚落》：</strong>位於陽明山北側海拔320公尺，因八個硫磺氣孔如白煙得名。曾因偏鄉人口流失沒落，復育水梯田「水中央」爆紅後，遊客破壞環境與垃圾噪音造成困擾而封村，後成立協會以預約制兼顧觀光與生態。</div>
+        ${r2Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
+      </div></section>`;
+      c.innerHTML=h;
+    }
+
+    function setFb(id,ok,t){const fb=document.getElementById(`fb-${id}`);fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');fb.classList.add('border',ok?'bg-emerald-50':'bg-rose-50',ok?'text-emerald-800':'text-rose-800',ok?'border-emerald-200':'border-rose-200');fb.innerHTML=(ok?'✓ 答對了！ ':'✗ 再檢查一下。 ')+t;}
+    function gradeExam(){
+      let s1=0,s2=0,s3=0,s5=0;
+      mcQs.forEach(q=>{const el=document.querySelector(`input[name="${q.id}"]:checked`);const ok=el&&parseInt(el.value)===q.ans;if(ok)s1+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      const chk=(fid,map)=>{let h=0;Object.entries(map).forEach(([k,v])=>{if(document.getElementById(k).checked===v)h++;});s2+=h;setFb(fid,h===5,`得 ${h}/5 分。`);};
+      chk('c1',{c1_1:false,c1_2:true,c1_3:true,c1_4:false,c1_5:true});
+      chk('c2',{c2_1:false,c2_2:true,c2_3:false,c2_4:true,c2_5:true});
+      chk('c3',{c3_1:false,c3_2:true,c3_3:true,c3_4:false,c3_5:false});
+      chk('c4',{c4_1:false,c4_2:false,c4_3:true,c4_4:true,c4_5:false});
+      let se=0; Object.entries({e1:'A',e2:'C',e3:'C',e4:'B',e5:'A'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)se++;}); s3+=se; setFb('e1',se===5,`得 ${se}/5 分。答案：A、C、C、B、A。`);
+      const gv=id=>document.getElementById(id).value;
+      let st=0;
+      if((gv('t1')==='C'&&gv('t2')==='D')||(gv('t1')==='D'&&gv('t2')==='C')) st+=2; else {if(gv('t1')==='C'||gv('t1')==='D')st++;if(gv('t2')==='C'||gv('t2')==='D')st++;}
+      if((gv('t3')==='A'&&gv('t4')==='B')||(gv('t3')==='B'&&gv('t4')==='A')) st+=2; else {if(gv('t3')==='A'||gv('t3')==='B')st++;if(gv('t4')==='A'||gv('t4')==='B')st++;}
+      Object.entries({t5:'S',t6:'N',t7:'X',t8:'O',t9:'W',t10:'V',t11:'Q',t12:'P',t13:'M',t14:'E',t15:'J'}).forEach(([k,v])=>{if(gv(k)===v)st++;});
+      s3+=st; setFb('t',st===15,`得 ${st}/15 分。參考：南北(C/D)、東西(A/B)、S短、N岬灣、X海運、O沙洲、W魚塭、V地層下陷、Q珊瑚礁、P斷崖、M八堡圳、E府城、J萬華。`);
+      [...r1Qs,...r2Qs].forEach(q=>{const el=document.querySelector(`input[name="${q.id}"]:checked`);const ok=el&&parseInt(el.value)===q.ans;if(ok)s5+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      const total=s1+s2+s3+s5;
+      document.getElementById('total-score').textContent=total;
+      document.getElementById('score-detail').textContent=`選擇：${s1}/40 ｜ 勾選：${s2}/20 ｜ 填代號：${s3}/20 ｜ 閱讀：${s5}/20`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function resetExam(){if(!confirm('確定要清除所有作答內容並重新開始嗎？'))return;document.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(e=>e.checked=false);document.querySelectorAll('select').forEach(e=>e.value='');document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('score-board').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+    renderExam();
+  </script>
+</body>
+</html>

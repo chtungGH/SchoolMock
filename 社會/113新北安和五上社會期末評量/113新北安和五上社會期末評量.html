@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新北市土城區安和國民小學113學年度第一學期第二次定期考查五年級社會試題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        新北市土城區安和國民小學113學年度第一學期<br>第二次定期考查五年級社會科試題
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：新北市土城區安和國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">總分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「新北市土城區安和國民小學113學年度第一學期第二次定期考查五年級社會試題」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+
+    const tfQs = [
+      { id: 'tf1', num: 1, text: '沒有留下文字紀錄的古老時代，稱為「歷史時代」。', ans: 'X', exp: '沒有文字紀錄的年代稱為「史前時代」。' },
+      { id: 'tf2', num: 2, text: '地層底下埋藏的遺跡，都是同一個時代的人類所遺留下來的。', ans: 'X', exp: '不同深度的文化層代表不同時代的人類遺留。' },
+      { id: 'tf3', num: 3, text: '侵蝕作用是指大自然的風、雨水、海浪及地震對地表產生的破壞作用。', ans: 'X', exp: '地震屬於地殼板塊運動，不是外營力的侵蝕作用。' },
+      { id: 'tf4', num: 4, text: '部落是早期原住民族生活的中心，通常由許多家族所組成。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf5', num: 5, text: '八仙洞遺址位在臺東縣，是新石器時代卑南遺址最具代表性的地方。', ans: 'X', exp: '八仙洞遺址代表舊石器時代的「長濱文化」。' },
+      { id: 'tf6', num: 6, text: '卑南遺址所出土的石板棺群，被推測可能已有足夠的航海技術進行跨海貿易。', ans: 'X', exp: '跨海貿易遺物（琉璃珠等）主要是金屬器時代「十三行遺址」的特色。' },
+      { id: 'tf7', num: 7, text: '西元 2016 年，世界建築文物守護計畫將屏東好茶舊社石板屋聚落列入全球 50 處世界級文化聚落之一。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf8', num: 8, text: '臺灣沿岸的海岸地形中，在海岸的尖端是岬角，凹進去的地方就是海灣。這樣的地形可以躲避風雨，利於發展成港口。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf9', num: 9, text: '新竹縣北埔鄉「金廣福公館」，匾額中的金代表好彩頭或官方，廣代表粵籍客家族群、福代表閩南族群。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf10', num: 10, text: '臺灣位處的板塊至今仍持續推擠、碰撞，造成中央山脈、海岸山脈常發生土石流和山崩，高度不斷下降。', ans: 'X', exp: '板塊擠壓會讓山脈緩慢隆起增高（侵蝕與隆起大致平衡）。' }
+    ];
+
+    const mcQs = [
+      { id: 'mc1', num: 1, text: '八通關古道位於臺灣哪一座山脈，是清帝國時期沈葆楨建造？', opts: ['中央山脈', '海岸山脈', '玉山山脈', '雪山山脈'], ans: 3, exp: '八通關古道位於玉山山脈。' },
+      { id: 'mc2', num: 2, text: '政府設置「自然生態保留區」維持自然生態的目的是什麼？', opts: ['為了禁止人們進入參觀', '為了防止發生地震', '為了減緩溼地陸地化', '為了防止地層下陷'], ans: 3, exp: '主要是保育自然生態與減緩溼地陸地化。' },
+      { id: 'mc3', num: 3, text: '早期中國民眾渡海來臺謀生時，他們在臺南上岸後所見到的地形可能為何？', opts: ['高山', '丘陵', '盆地', '平原'], ans: 4, exp: '臺南位於嘉南平原。' },
+      { id: 'mc4', num: 4, text: '政府推行無痕山林政策，下列哪一項做法是「<strong>錯</strong>」的？', opts: ['進入山林不要製造垃圾，要把垃圾攜帶下山', '進入山林可以隨意生火、煮食或烤肉，只要注意安全就好', '進入山林不可隨意破壞環境，盡可能保持原有風貌', '尊重當地風俗文化'], ans: 2, exp: '不可隨意在山林生火。' },
+      { id: 'mc5', num: 5, text: '宜蘭縣「蘭陽平原開發史」介紹手冊中，應該會出現下列哪一個人？', opts: ['吳沙', '施世榜', '郭錫瑠', '鄭成功'], ans: 1, exp: '吳沙開墾蘭陽平原，被稱為「開蘭第一人」。' },
+      { id: 'mc6', num: 6, text: '「臺灣島位於歐亞大陸板塊與菲律賓海板塊的接觸帶上」，造成臺灣何項特徵？', opts: ['地勢起伏較小', '獨特的珊瑚礁海岸', '平原面積廣大', '多地震活動'], ans: 4, exp: '板塊交界帶地震頻繁。' },
+      { id: 'mc7', num: 7, text: '原住民部落的重要事務，<strong>不會</strong>經由下列哪一個選項做決定？', opts: ['原住民頭目', '原住民祭司', '原住民部落會議', '原住民全部成員投票決定'], ans: 4, exp: '早期部落事務非採全體投票。' },
+      { id: 'mc8', num: 8, text: '下列哪一項對於「世界海洋日」的敘述是「<strong>錯</strong>」的？', opts: ['世界衛生組織訂定', '6月8日是世界海洋日', '訂定的目的是向海洋致敬', '改善全球性汙染和魚類資源過度消耗問題'], ans: 1, exp: '世界海洋日是由「聯合國」指定，而非世界衛生組織。' },
+      { id: 'mc9', num: 9, text: '下列哪一項對於臺灣原住民族的敘述是「<strong>錯</strong>」的？', opts: ['目前共有十六個族群', '泰雅族只在11月到4月間狩獵，讓動物有繁殖生長的時間', '透過傳說、歌謠、祭典傳承文化', '魯凱族的石板屋又被稱為會呼吸的房子'], ans: 2, exp: '布農／泰雅等族是在春夏季動物繁殖期休獵，冬季才是主要狩獵季，但題意敘述若指休獵時間錯誤，答案為②。' },
+      { id: 'mc10', num: 10, text: '臺灣從史前時代進入到歷史時代，是因為哪一項文明的出現？', opts: ['知道用火', '陶器', '鐵器', '文字'], ans: 4, exp: '以文字紀錄出現為分界。' },
+      { id: 'mc11', num: 11, text: '哪一個選項關於臺灣三大史前文化的敘述是「<strong>錯</strong>」的？', opts: ['卑南文化→新石器時代', '十三行文化→金屬器時代', '長濱文化→舊石器時代', '在卑南遺址中發現來自東南亞的琉璃珠，見證了臺灣與世界的交流'], ans: 4, exp: '來自東南亞的琉璃珠主要出土於金屬器時代的「十三行遺址」。' },
+      { id: 'mc12', num: 12, text: '下列哪一項對於澎湖花宅聚落的敘述是「<strong>錯</strong>」的？', opts: ['地處澎湖望安島', '利用珊瑚礁岩、玄武岩、泥沙建造而成', '利用咾咕石建菜宅擋風', '曾家古厝融入客家人文化元素來建築設計'], ans: 4, exp: '曾家古厝主要是閩南式建築特色（融入洋樓等），非客家元素。' },
+      { id: 'mc13', num: 13, text: '臺灣野柳女王頭景觀的形成，與下列何者關係密切？', opts: ['風浪侵蝕', '地震作用', '火山地形', '珊瑚礁石'], ans: 1, exp: '女王頭是海蝕與風化差異侵蝕形成。' },
+      { id: 'mc14', num: 14, text: '清代三大水圳：(A)曹公圳 (B)八堡圳 (C)瑠公圳，由<strong>北而南</strong>依序排列為？', opts: ['A→B→C', 'B→C→A', 'C→B→A', 'B→A→C'], ans: 3, exp: '臺北瑠公圳(C) → 彰化八堡圳(B) → 高雄曹公圳(A)。' },
+      { id: 'mc15', num: 15, text: '下列哪一項因素是造成平埔族群在<strong>教育方面</strong>受到漢人文化的影響？', opts: ['與漢人通婚', '將土地租給漢人耕作', '將信奉的神明「老太祖」刻出具體外貌', '讀漢文'], ans: 4, exp: '讀漢文屬於教育文化面向的影響。' }
+    ];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、是非
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每題2分，共20分）</h2><div class="space-y-3">`;
+      tfQs.forEach(q => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-base font-medium"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="O" class="hidden"> ○</label>
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="X" class="hidden"> X</label>
+            </div>
+          </div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、選擇
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">二、選擇題（每題2分，共30分）</h2><div class="space-y-4">`;
+      mcQs.forEach(q => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="text-base font-medium mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div>
+          <div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、配合題
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">三、配合題（每格2分，共20分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium text-base">1. 清帝國文化資產配對（ㄅ宮保第園、ㄆ官方設立或民間經營之文風指標、ㄇ各族群合葬輪流辦陣頭、ㄈ民間家族設立教基本讀寫）：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${[['m1_1','(1) 霧峰林家花園'],['m1_2','(2) 書院'],['m1_3','(3) 基隆老大公廟'],['m1_4','(4) 私塾']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span class="font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="ㄅ">ㄅ</option><option value="ㄆ">ㄆ</option><option value="ㄇ">ㄇ</option><option value="ㄈ">ㄈ</option></select></div>`).join('')}</div>
+          <div id="fb-m1" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium text-base">2. 開發行為與影響配對（ㄅ過度抽取地下水、ㄆ不當開發山坡地、ㄇ工廠排放廢水、ㄈ海岸人工化）：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${[['m2_1','(1) 地層下陷'],['m2_2','(2) 汙染河川'],['m2_3','(3) 水土流失'],['m2_4','(4) 沿海生態環境破壞']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span class="font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="ㄅ">ㄅ</option><option value="ㄆ">ㄆ</option><option value="ㄇ">ㄇ</option><option value="ㄈ">ㄈ</option></select></div>`).join('')}</div>
+          <div id="fb-m2" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium text-base">3. 清代臺灣與中國貿易商品分類（可複選，ㄅ稻米、ㄆ藥材、ㄇ建材、ㄈ甘蔗、ㄉ布匹）：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">(1) 屬於臺灣<strong>進口</strong>商品</p><div class="flex flex-wrap gap-2">${['ㄅ','ㄆ','ㄇ','ㄈ','ㄉ'].map(k=>`<label class="option-card flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 cursor-pointer"><input type="checkbox" name="m3_1" value="${k}" class="accent-blue-600">${k}</label>`).join('')}</div></div>
+            <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">(2) 屬於臺灣<strong>出口</strong>商品</p><div class="flex flex-wrap gap-2">${['ㄅ','ㄆ','ㄇ','ㄈ','ㄉ'].map(k=>`<label class="option-card flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 cursor-pointer"><input type="checkbox" name="m3_2" value="${k}" class="accent-blue-600">${k}</label>`).join('')}</div></div>
+          </div>
+          <div id="fb-m3" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+      </div></section>`;
+
+      // 四、看圖回答問題 (18分)
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">四、看圖回答問題（每格1分，共18分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium">1. 臺灣海岸分段圖（4分）：</p>
+          ${imgTag('113新北安和五上社會期末評量01.PNG', '臺灣海岸分段圖', 'max-w-[200px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${[['p4_1_1','(1) 斷層海岸、岩壁陡峭'],['p4_1_2','(2) 岬角與海灣相間'],['p4_1_3','(3) 珊瑚礁與熱帶魚群'],['p4_1_4','(4) 鹽田風光及養蚵漁業']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span>${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>`).join('')}</div>
+          <div id="fb-p4_1" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium">2. 清代三大貿易港口（4分）：</p>
+          ${imgTag('113新北安和五上社會期末評量02.PNG', '三大貿易港口圖', 'max-w-[180px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${[['p4_2_1','①鹿港'],['p4_2_2','②艋舺'],['p4_2_3','③府城']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span>${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>`).join('')}</div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2">(2) 剝皮寮老街主要是靠近哪一個港口而發展？</p><div class="flex flex-wrap gap-3">${['府城','艋舺','鹿港','基隆'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="p4_2_q" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div></div>
+          <div id="fb-p4_2" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium">3. 臺灣五大地形示意圖（6分）：</p>
+          ${imgTag('113新北安和五上社會期末評量03.PNG', '臺灣地形示意圖', 'max-w-lg')}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${[
+            ['p4_3_1','(1) D地（埤塘儲水）的地形',['山地','台地','盆地','丘陵']],
+            ['p4_3_2','(2) A地（山地圍繞平坦）的地形',['山地','台地','盆地','丘陵']],
+            ['p4_3_3','(3) B地（坡度較緩種茶）的地形',['丘陵','盆地','台地','平原']],
+            ['p4_3_4','(4) 哪一種地形是臺灣的主體？',['B','C','D','E']],
+            ['p4_3_5','(5) 哪兩種地形約占總面積2/3？',['A和B','B和E','C和D','D和E']],
+            ['p4_3_6','(6) 九份階梯房屋依哪種地形建？',['A','B','C','D']]
+          ].map(([id,l,opts])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between gap-2"><span class="text-sm font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white text-sm"><option value="">請選擇</option>${opts.map((o,i)=>`<option value="${i+1}">${circNums[i]}${o}</option>`).join('')}</select></div>`).join('')}</div>
+          <div id="fb-p4_3" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium">4. 臺灣主要三大河川（4分）：</p>
+          ${imgTag('113新北安和五上社會期末評量04.PNG', '臺灣三大河川圖', 'max-w-[180px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${[['p4_4_1','①高屏溪'],['p4_4_2','②淡水河'],['p4_4_3','③濁水溪']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span>${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>`).join('')}</div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2">(2) 哪一項對臺灣河川的敘述是「錯」的？</p><div class="flex flex-wrap gap-3">${['河川資源易於儲存','河川坡度大','河川長度短','河川源自於高山'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="p4_4_q" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div></div>
+          <div id="fb-p4_4" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>
+      </div></section>`;
+
+      // 五、閱讀測驗 (7分)
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">五、閱讀測驗（每格1分，共7分）</h2>
+        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-relaxed space-y-2 mb-4">
+          <p><strong>江冠榮：</strong>洪水吞沒火種，紅嘴黑鵯幫助族人取火。</p>
+          <p><strong>謝永泉：</strong>飛魚託夢教導長老正確食用方法與禮儀，規範捕魚季節。</p>
+          <p><strong>達庫路邦：</strong>跟著雲豹來到屏東縣霧臺鄉，信奉雲豹為神獸，大鬼湖為祖靈聖地。</p>
+          <p><strong>毛信孝：</strong>追逐白鹿發現日月潭，全族搬到此地定居。</p>
+          <p><strong>古林睿煬：</strong>利用竹子取水建屋，有共食與共勞團體文化。</p>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <p class="font-medium">1. 請選出他們各屬於哪一原住民族群（ㄅ布農族、ㄆ泰雅族、ㄇ雅美族、ㄈ邵族、ㄉ魯凱族）：</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${[['r5_1','(1) 江冠榮'],['r5_2','(2) 謝永泉'],['r5_3','(3) 達庫路邦'],['r5_4','(4) 毛信孝'],['r5_5','(5) 古林睿煬']].map(([id,l])=>`<div class="p-2.5 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span>${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="ㄅ">ㄅ布農族</option><option value="ㄆ">ㄆ泰雅族</option><option value="ㄇ">ㄇ雅美族</option><option value="ㄈ">ㄈ邵族</option><option value="ㄉ">ㄉ魯凱族</option></select></div>`).join('')}</div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2">2. 哪一個人對於族人的介紹「<strong>不是</strong>」屬於傳說？</p><div class="flex flex-wrap gap-3">${['達庫路邦','古林睿煬','江冠榮','毛信孝'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="r5_q2" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div></div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2">3. 哪一個人說明祖先早已有生態保育智慧，珍惜海洋資源？</p><div class="flex flex-wrap gap-3">${['謝永泉','江冠榮','毛信孝','達庫路邦'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="r5_q3" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div></div>
+          <div id="fb-r5" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      // 六、素養題 (5分)
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">六、素養題（每格1分，共5分）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+          <div class="bg-white p-3 rounded-lg border border-slate-200 text-sm"><p><strong>甲：</strong>發現鐵器做成的鐮刀器具 ｜ <strong>乙：</strong>發現陶土製成的瓶、罐、盆 ｜ <strong>丙：</strong>發現木炭及石片打製成的石器</p></div>
+          <p class="font-medium">1. 請將三個遺址位置對應到地圖方框（3分）：</p>
+          ${imgTag('113新北安和五上社會期末評量05.PNG', '臺灣遺址位置圖', 'max-w-[240px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${[['s6_n','北部（新北）方框'],['s6_m','東海岸中段（長濱）方框'],['s6_s','東南段（卑南）方框']].map(([id,l])=>`<div class="p-2.5 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span class="text-sm">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option></select></div>`).join('')}</div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="mb-2">2. 請依時間<strong>先後</strong>排列出這三種遺址所形成的順序？</p><div class="flex flex-wrap gap-3">${['甲→乙→丙','乙→丙→甲','乙→甲→丙','丙→乙→甲'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="s6_q2" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div></div>
+          <div class="p-3 bg-white rounded-lg border border-slate-200">
+            <p class="mb-2">3. 右邊海報（人獸形耳飾）應是介紹哪一個遺址？</p>
+            ${imgTag('113新北安和五上社會期末評量06.PNG', '人獸形耳飾海報', 'max-w-[120px]')}
+            <div class="flex flex-wrap justify-center gap-3">${['長濱遺址','卑南遺址','圓山遺址','十三行遺址'].map((o,i)=>`<label class="option-card flex items-center gap-1.5 px-3 py-1 rounded border border-slate-200 cursor-pointer"><input type="radio" name="s6_q3" value="${i+1}" class="accent-blue-600">${circNums[i]}${o}</label>`).join('')}</div>
+          </div>
+          <div id="fb-s6" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+        </div></section>`;
+
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, ok, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + text;
+    }
+
+    function gradeExam() {
+      let sTF=0, sMC=0, sM=0, sP=0, sR=0, s6=0;
+      tfQs.forEach(q => { const s=document.querySelector(`input[name="${q.id}"]:checked`); const ok=s&&s.value===q.ans; if(ok) sTF+=2; setFeedback(q.id,ok,`正確答案：<strong>${q.ans==='O'?'○':'X'}</strong>。${q.exp}`); });
+      mcQs.forEach(q => { const s=document.querySelector(`input[name="${q.id}"]:checked`); const ok=s&&parseInt(s.value)===q.ans; if(ok) sMC+=2; setFeedback(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`); });
+
+      let m1=0; Object.entries({m1_1:'ㄅ',m1_2:'ㄆ',m1_3:'ㄇ',m1_4:'ㄈ'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)m1+=2;}); sM+=m1; setFeedback('m1',m1===8,`得 ${m1}/8 分。答案：(1)ㄅ (2)ㄆ (3)ㄇ (4)ㄈ。`);
+      let m2=0; Object.entries({m2_1:'ㄅ',m2_2:'ㄇ',m2_3:'ㄆ',m2_4:'ㄈ'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)m2+=2;}); sM+=m2; setFeedback('m2',m2===8,`得 ${m2}/8 分。答案：(1)ㄅ (2)ㄇ (3)ㄆ (4)ㄈ。`);
+      const i1=[...document.querySelectorAll('input[name="m3_1"]:checked')].map(e=>e.value).sort().join('');
+      const i2=[...document.querySelectorAll('input[name="m3_2"]:checked')].map(e=>e.value).sort().join('');
+      let m3=0; if(i1==='ㄆㄇㄉ')m3+=2; if(i2==='ㄅㄈ')m3+=2; sM+=m3; setFeedback('m3',m3===4,`得 ${m3}/4 分。進口：ㄆㄇㄉ；出口：ㄅㄈ。`);
+
+      let p41=0; Object.entries({p4_1_1:'A',p4_1_2:'D',p4_1_3:'B',p4_1_4:'C'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)p41+=1;}); sP+=p41; setFeedback('p4_1',p41===4,`得 ${p41}/4 分。答案：(1)A (2)D (3)B (4)C。`);
+      let p42=0; Object.entries({p4_2_1:'B',p4_2_2:'A',p4_2_3:'C'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)p42+=1;});
+      const q42=document.querySelector('input[name="p4_2_q"]:checked'); if(q42&&q42.value==='2')p42+=1; sP+=p42; setFeedback('p4_2',p42===4,`得 ${p42}/4 分。鹿港B、艋舺A、府城C；剝皮寮靠近②艋舺。`);
+      let p43=0; Object.entries({p4_3_1:'2',p4_3_2:'3',p4_3_3:'1',p4_3_4:'4',p4_3_5:'2',p4_3_6:'2'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)p43+=1;}); sP+=p43; setFeedback('p4_3',p43===6,`得 ${p43}/6 分。答案：(1)台地 (2)盆地 (3)丘陵 (4)E (5)B和E (6)B。`);
+      let p44=0; Object.entries({p4_4_1:'C',p4_4_2:'A',p4_4_3:'B'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)p44+=1;});
+      const q44=document.querySelector('input[name="p4_4_q"]:checked'); if(q44&&q44.value==='1')p44+=1; sP+=p44; setFeedback('p4_4',p44===4,`得 ${p44}/4 分。高屏溪C、淡水河A、濁水溪B；錯的是①易於儲存。`);
+
+      let r5=0; Object.entries({r5_1:'ㄅ',r5_2:'ㄇ',r5_3:'ㄉ',r5_4:'ㄈ',r5_5:'ㄆ'}).forEach(([k,v])=>{if(document.getElementById(k).value===v)r5+=1;});
+      const rq2=document.querySelector('input[name="r5_q2"]:checked'); if(rq2&&rq2.value==='2')r5+=1;
+      const rq3=document.querySelector('input[name="r5_q3"]:checked'); if(rq3&&rq3.value==='1')r5+=1;
+      sR=r5; setFeedback('r5',r5===7,`得 ${r5}/7 分。配對：ㄅ、ㄇ、ㄉ、ㄈ、ㄆ；2.②古林睿煬；3.①謝永泉。`);
+
+      if(document.getElementById('s6_n').value==='甲')s6+=1;
+      if(document.getElementById('s6_m').value==='丙')s6+=1;
+      if(document.getElementById('s6_s').value==='乙')s6+=1;
+      const q62=document.querySelector('input[name="s6_q2"]:checked'); if(q62&&q62.value==='4')s6+=1;
+      const q63=document.querySelector('input[name="s6_q3"]:checked'); if(q63&&q63.value==='2')s6+=1;
+      setFeedback('s6',s6===5,`得 ${s6}/5 分。北部甲(十三行)、中段丙(長濱)、東南乙(卑南)；順序④丙→乙→甲；人獸形耳飾②卑南遺址。`);
+
+      const total = sTF+sMC+sM+sP+sR+s6;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `是非：${sTF}/20 ｜ 選擇：${sMC}/30 ｜ 配合：${sM}/20 ｜ 看圖：${sP}/18 ｜ 閱讀：${sR}/7 ｜ 素養：${s6}/5`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(e => e.checked = false);
+      document.querySelectorAll('select').forEach(e => e.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(e => e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

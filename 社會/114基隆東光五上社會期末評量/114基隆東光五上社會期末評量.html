@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基隆市東光國民小學114學年度第1學期五年級社會領域第二次定期評量試題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <!-- 試卷標題列 -->
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        基隆市東光國民小學114學年度第1學期<br>五年級社會領域第二次定期評量試題
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：基隆市東光國民小學考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>家長簽章：</span>
+          <input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+    </header>
+
+    <!-- 成績看板（提交後顯示） -->
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：四、問答題（16分）與加分題（5分）為開放式作答區，請由老師或家長另行批改。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 84</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試卷內容區 -->
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <!-- 底部操作按鈕 -->
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <!-- 版權聲明 -->
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目、圖表與內容取自「基隆市東光國民小學114學年度第1學期五年級社會領域第二次定期評量試題」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center">
+        <img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm"
+             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+        <div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">
+          未找到圖檔：<code>${src}</code>（請將對應圖片與本 HTML 檔案放置於同一資料夾）
+        </div>
+      </div>`;
+    }
+
+    // 一、是非題（每題2分，共20分）
+    const tfQuestions = [
+      { id: 'tf1', num: 1, text: '早期新北市瑞芳地區的九份因開採金礦，聚集許多人口，居民在有限的空間中，依丘陵地形建造階梯式的房屋。', ans: 'O', exp: '九份依山坡／丘陵地形興建階梯式聚落。' },
+      { id: 'tf2', num: 2, text: '臺灣的河川大多源於高山，順著地勢往大海方向流動，因狹長的地形造成河川坡度大、長度短，使得水資源很容易蓄存。', ans: 'X', exp: '坡度大、長度短會使水流湍急，水資源「不容易」蓄存。' },
+      { id: 'tf3', num: 3, text: '環保永續的建築中，有澎湖的花宅與菜宅，以矮牆防風種植，形成特殊的風景。', ans: 'O', exp: '澎湖利用咾咕石築起菜宅矮牆為農作物防風。' },
+      { id: 'tf4', num: 4, text: '臺灣的海岸地區，面臨許多挑戰，包括廢棄漂流物汙染、海岸人工化及過度開發等…亟需規劃守護。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf5', num: 5, text: '臺灣島的中央山脈及海岸山脈的隆起是歐亞板塊與印澳板塊互相擠壓造成的。', ans: 'X', exp: '是「歐亞板塊」與「菲律賓海板塊」互相擠壓造成的。' },
+      { id: 'tf6', num: 6, text: '工廠未經處理的廢水，可在颱風天或下大雨時順便排放，反正強降雨會將它沖入海中，不太會汙染環境及生態。', ans: 'X', exp: '未經處理的廢水仍會嚴重汙染河川與海洋生態。' },
+      { id: 'tf7', num: 7, text: '清帝國為了加強台灣的海防建設，特別派遣沈葆楨來臺防備，並推動多項建設。', ans: 'O', exp: '牡丹社事件後清廷派沈葆楨來臺加強海防與開山撫番。' },
+      { id: 'tf8', num: 8, text: '清帝國統治後期，大量的外國人士來台只是為了傳播宗教，並沒有對台灣帶來其他的影響。', ans: 'X', exp: '外國人士也帶來西醫、現代教育與貿易等多元影響。' },
+      { id: 'tf9', num: 9, text: '桃園林口一帶的台地，有許多的埤塘早年是作為儲存雨水灌溉用，後來部分埤塘填平，是為了設置工業區或住宅。', ans: 'O', exp: '敘述正確。' },
+      { id: 'tf10', num: 10, text: '馬偕以外交官員身份來臺灣考察深入山林，調查鳥類、蛙類、及哺乳類等動物，且發表許多研究報告。不少物種是以馬偕命名。', ans: 'X', exp: '這是英國外交官「斯文豪」的事蹟，非馬偕。' }
+    ];
+
+    // 二、選擇題（每題2分，共22分）
+    const mcQuestions = [
+      { id: 'mc1', num: 1, text: '有位西方人來臺灣發現許多新的物種，而且『他』提出相當多的研究報告及新物種的發現並以他的名字來命名。請問詞句中的『他』指的是誰？', opts: ['艾森豪', '斯文豪', '馬雅各', '馬偕。'], ans: 2, exp: '英國外交官兼博物學家斯文豪（Robert Swinhoe）調查臺灣物種，如斯文豪氏攀蜥等。' },
+      { id: 'mc2', num: 2, text: '下列自然地形中哪一個是臺灣所沒有的地形？', opts: ['台地', '高原', '盆地', '丘陵。'], ans: 2, exp: '臺灣五大地形為山地、丘陵、台地、盆地、平原，沒有高原。' },
+      { id: 'mc3', num: 3, text: '臺灣西南沿海因養殖漁業做了什麼事，是導致地層下陷的主因？', opts: ['超抽海水', '超抽地下水', '蓋許多高樓', '填海造陸。'], ans: 2, exp: '註：依課本知識應為「②超抽地下水」。（原卷文字檔疑似誤標，已依地理事實修正。）' },
+      { id: 'mc4', num: 4, text: '十八世紀末，臺灣西部平原已開發為農地，先民開始往東北部開墾。當時，何人進入宜蘭平原開墾，後來被稱為「開蘭第一人」？', opts: ['吳沙', '劉銘傳', '施世榜', '郭錫瑠。'], ans: 1, exp: '吳沙率眾進入蘭陽平原（宜蘭）開墾，被譽為開蘭第一人。' },
+      { id: 'mc5', num: 5, text: '著名的牡丹社事件是日本以何地人民在臺被原住民殺害為由出兵攻打台灣？', opts: ['小琉球', '琉球', '濟州島', '鹿兒島'], ans: 2, exp: '註：歷史事實為「②琉球」漁民遇難。（原卷文字檔疑似誤標。）' },
+      { id: 'mc6', num: 6, text: '清法戰爭後，劉銘傳推動了現代化交通設備，修築了何地到何地的鐵路，開始建設發展？', opts: ['台北到台中', '宜蘭到桃園', '基隆到新竹', '淡水到高雄'], ans: 3, exp: '劉銘傳修築基隆到新竹的鐵路。' },
+      { id: 'mc7', num: 7, text: '某建設公司想要在山坡地上興建度假中心，因此請政府機關進行環境影響評估，結果被評為不適合開發，請問原因較可能是什麼？', opts: ['山坡地交通不便，對收入沒有幫助', '山坡地建造建築物，可能導致地層下陷', '所有山坡地都要被劃歸自然保護區，不能開發', '影響山坡地水土保持，形成水土流失而引發災害。'], ans: 4, exp: '不當開發山坡地會影響水土保持，引發土石流或山崩。' },
+      { id: 'mc8', num: 8, text: '連假期間，大雄一家人前往臺灣各地海岸旅遊，他第一天看到許多漂亮的珊瑚礁，第二天欣賞了陡峭的海岸與斷崖，第三天則是見到曲折的岬角與海灣，請問他們這三天分別前往哪個地區旅遊呢？', opts: ['北部、西部、南部', '南部、西部、北部', '南部、東部、北部', '西部、北部、東部'], ans: 3, exp: '珊瑚礁＝南部；陡峭斷崖＝東部；岬角海灣＝北部。' },
+      { id: 'mc9', num: 9, text: '國科會研發的「超集約養殖系統」可減少 90%以上水產養殖用水，此系統若推廣成功，可減緩臺灣西部的哪一災害？', opts: ['乾旱', '土石流', '地層下陷', '溫室效應。'], ans: 3, exp: '減少抽取地下水可減緩地層下陷。' },
+      { id: 'mc10', num: 10, text: '明華園戲劇總團以彰化母親河「□□□」開鑿故事，改編「□□□傳奇」紀念大戲。作品裡面有紀念林先生、施世榜、黃仕卿這三位有功人士。上述缺空處應填入下列何者？', opts: ['瑠公圳', '八堡圳', '曹公圳', '貓霧捒圳。'], ans: 2, exp: '施世榜與林先生開鑿彰化「八堡圳」。' },
+      { id: 'mc11', num: 11, text: '臺灣某處有曲曲折折、岬角與海灣相間的海岸線，如下圖所示，請問這是哪裡？', img: '114基隆東光五上社會期末評量01.PNG', opts: ['南部海岸', '北部海岸', '西部海岸', '東部海岸'], ans: 2, exp: '臺灣北部海岸多岬角與海灣。' }
+    ];
+
+    // 五、閱讀素養題（每題3分，共24分）
+    const read1Qs = [
+      { id: 'r1_1', num: 1, text: '「世界海洋日」的設立在提醒人們什麼？', opts: ['海洋的旅遊價值', '海洋對地球生態的重要性', '海洋生物的種類', '海洋的經濟利益。'], ans: 2, exp: '提醒人們深植海洋意識，重視海洋對地球生態的重要性。' },
+      { id: 'r1_2', num: 2, text: '聯合國訂定「世界海洋日」的目的是希望各國都能藉此機會向人類賴以生存的海洋致敬，請問「世界海洋日」是在訂在每年幾月幾日？', opts: ['6月6日', '6月7日', '6月8日', '6月9日。'], ans: 3, exp: '每年 6 月 8 日為世界海洋日（亦為我國國家海洋日）。' },
+      { id: 'r1_3', num: 3, text: '在生活中可透過很多行動來愛護海洋，下列哪一選項錯誤？', opts: ['參與淨灘活動', '落實減塑行動', '使用環保餐具', '隨處丟棄廢棄物。'], ans: 4, exp: '隨處丟棄廢棄物會造成海洋垃圾汙染。' },
+      { id: 'r1_4', num: 4, text: '關於臺灣版的海洋吸塵器「湛鬥機」，哪一項敘述正確？', opts: ['由荷蘭人史萊特協助設計', '以洋流力量攔截海上垃圾', '使用電力為動力', '目前只研發了第一代，計畫就擱置了。'], ans: 3, exp: '湛鬥機由臺灣團隊設計，採電力驅動。' },
+      { id: 'r1_5', num: 5, text: '要減少海洋廢棄物最有效的辦法是什麼？', opts: ['提升海洋吸塵器效能', '設立保護海洋的組織', '禁止大家進入海洋', '減少陸地上的垃圾。'], ans: 4, exp: '從源頭減少陸地上的垃圾與塑膠使用最有效。' }
+    ];
+    const read2Qs = [
+      { id: 'r2_1', num: 1, text: '「一府二鹿三艋舺」港口貿易與水圳的開鑿為何有著密切的關係？', opts: ['水圳開通便於船隻運送貨物', '稻米收穫增加銷往中國販賣', '港口興建需要臺灣農民協助', '港口建成方便中國人口。'], ans: 2, exp: '水圳使稻米、甘蔗等農產增加，進而促進港口貿易。' },
+      { id: 'r2_2', num: 2, text: '三大水圳所灌溉的地區，主要位於下列何種地形？', opts: ['平原或盆地', '平原或丘陵', '平原或山地', '平原或台地'], ans: 1, exp: '瑠公圳在臺北盆地，八堡圳、曹公圳在西部平原。' },
+      { id: 'r2_3', num: 3, text: '根據短文推測，下列哪一個捷運站名稱與三大水圳的開發歷史有關？', opts: ['臺中捷運：烏日', '臺北捷運：古亭', '桃園捷運：泰山', '高雄捷運：鼓山。'], ans: 2, exp: '短文提到古亭原名「鼓亭」，與興建瑠公圳時的警戒設施有關。' }
+    ];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、是非
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每題2分，共20分）</h2><div class="space-y-4">`;
+      tfQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-base sm:text-lg font-medium leading-relaxed"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="O" class="hidden"> ○
+              </label>
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="X" class="hidden"> X
+              </label>
+            </div>
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、選擇
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">二、選擇題（每題2分，共22分）</h2><div class="space-y-4">`;
+      mcQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <p class="text-base sm:text-lg font-medium leading-relaxed mb-3"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          ${q.img ? imgTag(q.img, `第${q.num}題附圖`) : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.opts.forEach((opt, i) => {
+          html += `<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400 transition">
+            <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+            <span class="text-base leading-snug"><span class="font-bold mr-1">${circNums[i]}</span>${opt}</span>
+          </label>`;
+        });
+        html += `</div><div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div></div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、綜合選填題
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">三、綜合選填題（每格選項2分，共18分）</h2>
+        <div class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">一、</span>關於傳統社會文化的敘述，哪些屬於原住民社會？哪些屬於漢人社會？將正確代號填入（ ）。</p>
+            <div class="bg-white p-4 rounded-lg border border-slate-200 text-sm sm:text-base space-y-2 leading-relaxed">
+              <p><strong>(A)</strong> 清帝國時期移民來臺的人很多，逐漸發展成大家族。大家族的族長通常由威望較高的族人擔任，領導全族共同經營家族事業與祭祀活動。</p>
+              <p><strong>(B)</strong> 有共勞團體相互幫忙建造房屋，形成互助的文化，凝聚族群的力量。</p>
+              <p><strong>(C)</strong> 發生地方衝突事件時，家族成員除了出面調解外，也努力讓各族群相互合作。例如：基隆老大公廟後期結合不同族群（漳泉械鬥）共同開墾荒地，共享開發結果。</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <p class="font-medium mb-2">1. 原住民社會（2分）</p>
+                <div class="flex gap-3">
+                  ${['A','B','C'].map(k => `<label class="option-card flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 cursor-pointer"><input type="checkbox" name="s3_1_1" value="${k}" class="accent-blue-600"> ${k}</label>`).join('')}
+                </div>
+              </div>
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <p class="font-medium mb-2">2. 漢人社會（可複選，4分）</p>
+                <div class="flex gap-3">
+                  ${['A','B','C'].map(k => `<label class="option-card flex items-center gap-1.5 px-3 py-1.5 rounded border border-slate-300 cursor-pointer"><input type="checkbox" name="s3_1_2" value="${k}" class="accent-blue-600"> ${k}</label>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div id="fb-s3_1" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">二、</span>板塊運動造就臺灣豐富的地形，請依地形特色的描述將代號填入選項（每格2分，共12分）：</p>
+            <div class="flex flex-wrap gap-2 text-sm bg-white p-3 rounded-lg border border-slate-200">
+              ${['A.盆地','B.平原','C.台地','D.高原','E.山地','F.丘陵'].map(t => `<span class="px-2.5 py-1 bg-slate-100 rounded font-medium">${t}</span>`).join('')}
+            </div>
+            <div class="space-y-3">
+              ${[
+                { id: 's3_2_1', label: '1. 海拔高、地勢陡峭，氣溫較低，河流多呈急流。' },
+                { id: 's3_2_2', label: '2. 海拔很高但地面相對平坦，氣候較乾燥，常見草原或荒漠景觀，臺灣沒有此地形。' },
+                { id: 's3_2_3', label: '3. 地勢起伏比較和緩、海拔不高，適合農業與聚落分布。' },
+                { id: 's3_2_4', label: '4. 地勢低平、土壤肥沃，是人口與農業最集中的區域。' },
+                { id: 's3_2_5', label: '5. 四周高、中間低，如盆子形狀；容易形成聚落，也較易積水。' },
+                { id: 's3_2_6', label: '6. 像被切平的高地，邊緣陡峭、頂部很平坦，多由侵蝕或地殼抬升形成。' }
+              ].map(item => `
+                <div class="p-3 bg-white rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-medium">${item.label}</span>
+                  <select id="${item.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white text-sm shrink-0">
+                    <option value="">請選擇</option>
+                    <option value="A">A.盆地</option><option value="B">B.平原</option><option value="C">C.台地</option>
+                    <option value="D">D.高原</option><option value="E">E.山地</option><option value="F">F.丘陵</option>
+                  </select>
+                </div>`).join('')}
+            </div>
+            <div id="fb-s3_2" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </section>`;
+
+      // 四、問答題（單純留作答區）
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">四、問答題（共16分，作答區不自動評分）</h2>
+        <div class="space-y-4">
+          ${[
+            '1. 劉銘傳奉命來臺灣建設，除了加強臺灣的軍事防禦外，也推動了現代化交通設施，請問劉銘傳時期除了修築鐵路外，還做了什麼建設？（請再寫出一項，4分）',
+            '2. 牡丹社事件後，清帝國派遣①何人來臺防範並推動各項建設？（2分）②請列出一項，此人來臺後興建的設施。（2分）',
+            '3. 西元 1860 年，因清帝國戰爭挫敗，開放臺灣多個港口，請列舉當時被迫開放的兩個港口。（2分）',
+            '4. 承接第 3 題，西方國家在臺灣設立領事館，外國商人在港口設立洋行，並將臺灣那些商品銷售到全世界去？（請列舉 2 項，4分）',
+            '5. 臺灣各地區海岸，因廢棄物汙染、海岸人工化以及過度開發等問題，對生態環境的破壞嚴重，請問若要愛護海洋，能做什麼事情？寫出一項（2分）'
+          ].map((q, i) => `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+              <p class="font-medium text-base">${q}</p>
+              <textarea id="qa_${i+1}" rows="2" placeholder="請在此輸入作答內容..." class="w-full p-3 rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:outline-none text-base"></textarea>
+            </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 五、閱讀素養題
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">五、閱讀素養題（每題3分，共24分）</h2>
+        <div class="space-y-6">
+          <div class="p-5 sm:p-6 rounded-xl bg-amber-50/70 border border-amber-200 text-base leading-loose space-y-3">
+            <h3 class="font-bold text-lg text-slate-900">（一）海洋是我們的母親</h3>
+            ${imgTag('114基隆東光五上社會期末評量02.PNG', '湛鬥機海洋垃圾移除計畫', 'max-w-xs')}
+            <p>臺灣是一個四面環海的島嶼，從史前時代以來就有人類在島上生活。為了打造臺灣成為一個優質海洋國家，我國於 108 年 11 月 20 日公布《海洋基本法》，該法參照聯合國指定 6 月 8 日為「世界海洋日」，在第 18 條明定「為促使政府及社會各界深植海洋意識，每年 6 月 8 日為國家海洋日」，提出「向海致敬」的海洋政策方向。</p>
+            <p>推動「淨海、知海、近海及進海」四大行動，鼓勵人們親近海洋並向海洋學習。海洋廢棄物一直是令各國科學家頭痛的問題，臺灣則有一群海洋科學家、工程師團隊於西元 2017 年組成臺灣湛藍海洋聯盟，設計出臺灣版的海洋吸塵器「湛鬥機」，這是一艘海洋垃圾清潔船，每月可清除約 2 公噸的海洋廢棄物。由於這艘船由電力驅動，相較於以柴油為動力的清潔船能夠節省五倍的碳排放量。目前的「湛鬥機」已經是改良版，相較於第一代更能夠靈活操作以及清理載運更多海洋廢棄物。</p>
+          </div>
+          <div class="space-y-4">`;
+      read1Qs.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="font-medium text-base mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((o, i) => `<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div>
+          <div class="p-5 sm:p-6 rounded-xl bg-indigo-50/70 border border-indigo-200 text-base leading-loose space-y-3 mt-6">
+            <h3 class="font-bold text-lg text-slate-900">（二）唐山過臺灣</h3>
+            <p>過去漢人移民從中國渡海來臺開墾，土地是否有收成除了看天吃飯以外，更重要的是要有穩定的水源。郭錫瑠等人引新店溪之水興建瑠公圳，灌溉臺北盆地內新店、景美、公館、松山等地，於西元 1762 年完工。部分水圳貫穿當時的原住民族領地，施工人員常受到原住民族攻擊，因此，就在高處興建鼓亭，一發現就擊鼓警戒，此即臺北市古亭得名的由來，後改「鼓」為「古」以示文雅。</p>
+            <p>隨著水田開發面積增加，臺灣本地盛產的稻米、甘蔗等貨物運輸需求提高，促成臺灣三大貿易港口興起，因此有「一府二鹿三艋舺」的說法。</p>
+          </div>
+          <div class="space-y-4">`;
+      read2Qs.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="font-medium text-base mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((o, i) => `<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></div></section>`;
+
+      // 加分題（單純留作答區）
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">加分題（共1題，每個答案1分共5分，作答區不自動評分）</h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <p class="font-medium text-base">1. 基隆是北台灣的山海城市，除了擁有許多海洋資源外，也有許多美食及美麗的景點。請介紹位於基隆的景點或名勝古蹟！</p>
+          <textarea id="bonus_1" rows="3" placeholder="請在此輸入作答內容..." class="w-full p-3 rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:outline-none text-base"></textarea>
+        </div>
+      </section>`;
+
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, isCorrect, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+      fb.classList.add('border', isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'text-emerald-800' : 'text-rose-800', isCorrect ? 'border-emerald-200' : 'border-rose-200');
+      fb.innerHTML = (isCorrect ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + text;
+    }
+
+    function gradeExam() {
+      let sTF = 0, sMC = 0, sFill = 0, sRead = 0;
+
+      tfQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) sTF += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${q.ans === 'O' ? '○' : 'X'}</strong>。${q.exp}`);
+      });
+
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sMC += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans - 1]} ${q.opts[q.ans - 1]}</strong>。${q.exp}`);
+      });
+
+      // 三-1
+      const c1 = [...document.querySelectorAll('input[name="s3_1_1"]:checked')].map(e => e.value).sort().join(',');
+      const c2 = [...document.querySelectorAll('input[name="s3_1_2"]:checked')].map(e => e.value).sort().join(',');
+      let f1 = 0;
+      if (c1 === 'B') f1 += 2;
+      if (c2 === 'A,C') f1 += 4;
+      sFill += f1;
+      setFeedback('s3_1', f1 === 6, `得 ${f1}/6 分。正確答案：原住民社會 B；漢人社會 A、C。`);
+
+      // 三-2
+      const f2Ans = { s3_2_1: 'E', s3_2_2: 'D', s3_2_3: 'F', s3_2_4: 'B', s3_2_5: 'A', s3_2_6: 'C' };
+      let f2 = 0;
+      Object.entries(f2Ans).forEach(([id, exp]) => {
+        if (document.getElementById(id).value === exp) f2 += 2;
+      });
+      sFill += f2;
+      setFeedback('s3_2', f2 === 12, `得 ${f2}/12 分。正確答案：1.E、2.D、3.F、4.B、5.A、6.C。`);
+
+      // 五、閱讀
+      [...read1Qs, ...read2Qs].forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sRead += 3;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans - 1]} ${q.opts[q.ans - 1]}</strong>。${q.exp}`);
+      });
+
+      const total = sTF + sMC + sFill + sRead;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `是非題：${sTF}/20 ｜ 選擇題：${sMC}/22 ｜ 綜合選填：${sFill}/18 ｜ 閱讀素養：${sRead}/24`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+      document.querySelectorAll('select, textarea').forEach(el => el.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>

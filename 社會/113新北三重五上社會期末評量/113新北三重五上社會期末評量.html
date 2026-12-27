@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新北市三重區三重國民小學113學年度第一學期五年級社會領域期末評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        新北市三重區三重國民小學113學年度第一學期<br>五年級社會領域期末評量
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：新北市三重區三重國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：三-4 簡答題（4分）為開放式作答區，請由老師或家長另行批改。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 96</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「新北市三重區三重國民小學113學年度第一學期五年級社會領域期末評量」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+
+    const mcQuestions = [
+      { id: 'mc1', num: 1, text: '下列敘述哪項正確？', opts: ['沒有文字紀錄的年代稱為「歷史時代」', '長濱文化是在屏東縣長濱鄉被發現的', '卑南文化屬於新石器時代', '長濱文化開始從事農耕。'], ans: 3, exp: '卑南文化屬於新石器時代；長濱文化在臺東縣長濱鄉，屬於舊石器時代。' },
+      { id: 'mc2', num: 2, text: '關於五萬年前的長濱文化，下列敘述何者<strong>錯誤</strong>？', opts: ['人們住在洞穴中', '是在臺灣被發現的最早的史前文化', '當時人們已知如何用火', '當時人們已懂得對外交易。'], ans: 4, exp: '長濱文化為舊石器時代，以採集狩獵為主，尚未出現跨海交易。' },
+      { id: 'mc3', num: 3, text: '考古學家在某地挖掘出陶器、鐵器等多樣遺物，還發現許多島外才有的物品，例如漢人錢幣、琉璃珠、瓷器等，這個遺址可能是？', opts: ['十三行文化', '芝山岩文化', '長濱文化', '卑南文化。'], ans: 1, exp: '十三行文化屬於金屬器時代，具煉鐵技術與對外貿易遺物。' },
+      { id: 'mc4', num: 4, text: '臺灣地震頻繁的主要原因，是因為位於哪兩個板塊的交界處？', opts: ['歐亞板塊與非洲板塊', '菲律賓海板塊與印澳板塊', '菲律賓海板塊與歐亞板塊', '菲律賓海板塊與太平洋板塊。'], ans: 3, exp: '臺灣位於歐亞板塊與菲律賓海板塊交界處。' },
+      { id: 'mc5', num: 5, text: '小謙一家人假日時開車沿著臺9線公路由北往南直行，他們正駛在一處狹長的平原地帶上，右邊是中央山脈，左邊是海岸山脈，請問他們所在位置是哪裡？', opts: ['宜蘭平原', '花東縱谷平原', '嘉南平原', '清水斷崖。'], ans: 2, exp: '中央山脈與海岸山脈之間為花東縱谷平原。' },
+      { id: 'mc6', num: 6, text: '小昱一家人暑假到臺灣各地海岸旅遊，第一天看到許多漂亮的珊瑚礁，第二天欣賞了美麗潟湖，第三天見到曲折的岬角與海灣，這三天依序到了哪個地區旅遊呢？', opts: ['北部、西部、南部', '南部、西部、東部', '南部、西部、北部', '西部、北部、東部。'], ans: 3, exp: '珊瑚礁（南部）→潟湖（西部）→岬角與海灣（北部）。' },
+      { id: 'mc7', num: 7, text: '基隆的老大公廟具有各族群融合的意義。下列哪一個建築也具有各族群互相融合的意義？', opts: ['鳳儀書院', '金廣福公館', '曹公圳', '林家宮保第園區'], ans: 2, exp: '新竹北埔金廣福公館象徵閩南（福）與客家（廣）共同合作開墾。' },
+      { id: 'mc8', num: 8, text: '清帝國時期臺灣著名的三大水圳分別為 A 瑠公圳、B 曹公圳、C 八堡圳，請由南至北排列：', opts: ['ABC', 'ACB', 'BCA', 'BAC。'], ans: 3, exp: '高雄曹公圳（B）→彰化八堡圳（C）→臺北瑠公圳（A）。' },
+      { id: 'mc9', num: 9, text: '八通關古道是早期連通臺灣東部的重要道路，是由清帝國時期□官員所建造，位於○山脈，請問□和○分別是指什麼？', opts: ['□：沈葆楨；○：阿里山', '□：沈葆楨；○：玉山', '□：劉銘傳；○：玉山', '□：沈葆楨；○：中央山脈。'], ans: 2, exp: '八通關古道由沈葆楨開闢，橫越玉山山脈。' },
+      { id: 'mc10', num: 10, text: '小允到高雄參觀有名的鳳儀書院，下列哪項內容<strong>不會</strong>出現在導覽說明中？', opts: ['現在的鳳儀書院具有古蹟和文化保存的價值', '早期孩童會在鳳儀書院讀書學習', '鳳儀書院是臺灣規模最大的書院', '鳳儀書院是由早期當地大家族的族長興建的。'], ans: 4, exp: '鳳儀書院由地方官員與仕紳募捐興建，而非單一大家族族長。' },
+      { id: 'mc11', num: 11, text: '小熙閱讀書籍時發現泰雅族族人間的凝聚力特別強，部落生活也很穩定。他推論原因可能是：', opts: ['族群有共享及互助的文化', '族人們會就地取材，順應自然環境生活', '族人狩獵時會重視維持生態平衡', '族人經常舉辦祭典祈福'], ans: 1, exp: '共食、共勞等共享互助文化讓部落凝聚力強。' },
+      { id: 'mc12', num: 12, text: '早期原住民族部落的重要事務，主要是由誰來決定？下列哪一項<strong>錯誤</strong>？', opts: ['頭目', '祭司', '部落會議', '全體投票決定。'], ans: 4, exp: '早期部落事務多由頭目、祭司或部落會議討論決定，並非現代全體投票。' },
+      { id: 'mc13', num: 13, text: '小勳騎自行車環島來到某地時，看到當地海岸線相當陡峭，有壯麗的斷崖，還可以遠眺太平洋。請問他現在是在哪個地區呢？', opts: ['花蓮縣', '新北市', '高雄市', '屏東縣。'], ans: 1, exp: '陡峭斷崖與太平洋是臺灣東部（如花蓮清水斷崖）的特色。' },
+      { id: 'mc14', num: 14, text: '南投縣廬山溫泉區於民國97年受到哪一種災害影響，嚴重影響當地的觀光業？', opts: ['地震破壞道路與建築物', '颱風使溪水暴漲、兩岸飯店倒塌', '久旱不雨使當地無水可用', '地層下陷波及多棟建築。'], ans: 2, exp: '2008 年辛樂克颱風豪雨造成塔羅灣溪暴漲，沖毀多家飯店。' },
+      { id: 'mc15', num: 15, text: '近年來，人類對土地開發的需求大增，請問下面哪一項敘述<strong>錯誤</strong>？', opts: ['不當開發山坡地易影響水土保持', '不當開發山坡地遇地震、強降雨易引發山崩和土石流', '過度追求利益，發展養殖漁業過度抽取地下水，造成地層下陷', '盆地邊緣發生土石流的機率極低，可放心大量開發。'], ans: 4, exp: '盆地邊緣山坡地仍有發生土石流的風險，不可隨意大量開發。' },
+      { id: 'mc16', num: 16, text: '小恩的日記：「今天爸爸帶我們到位於宜蘭的馬告生態園區遊玩，因為這裡距離臺北很近，所以我們搭乘高鐵前往。我們在當地看到亞洲最大的棲蘭神木園區，導覽員還說園區也積極推動環境保護的工作。」日記中哪一段敘述<strong>有誤</strong>？', opts: ['位於宜蘭的馬告生態園區', '離臺北很近，所以我們搭乘高鐵前往', '亞洲最大的棲蘭神木園區', '園區也積極推動環境保護的工作。'], ans: 2, exp: '宜蘭目前尚未通高鐵。' },
+      { id: 'mc17', num: 17, text: '清帝國時期臺灣輸出稻米、甘蔗等到中國，請問<strong>沒有</strong>進口哪一項？', opts: ['藥材', '軍火', '布匹', '建材。'], ans: 2, exp: '當時從中國進口的主要是藥材、布匹、建材等日常物資。' },
+      { id: 'mc18', num: 18, text: '關於私塾與書院敘述何者<strong>有誤</strong>？', opts: ['書院被視為地方文風盛行程度的指標', '在私塾學習基本讀寫及做人處事的道理', '清帝國時期，隨著移民生活改善，人口增加，開始成立私塾、書院', '私塾跟書院都是由官方與民間出資的。'], ans: 4, exp: '私塾多為民間家族或個人出資設立；書院才有官設或官民合設。' },
+      { id: 'mc19', num: 19, text: '小語到雲林旅遊時，看到當地沿海地區興建高腳屋（一樓架高，二樓以上居住）。這是為了因應當地的什麼現象？', opts: ['地層下陷問題', '土石流災害', '地震頻繁', '河川汙染問題。'], ans: 1, exp: '雲林沿海因超抽地下水導致地層下陷，淹水風險高。' },
+      { id: 'mc20', num: 20, text: '小彤居住的地方海岸線陡峭，有些人還會在沿著海岸的階地上開墾梯田，種植農作物。請問她住在臺灣的哪個地區呢？', opts: ['北部地區', '西部地區', '南部地區', '東部地區。'], ans: 4, exp: '東部海岸山脈沿岸常見陡峭海岸與海階梯田（如花蓮豐濱鄉）。' }
+    ];
+
+    const readQs = [
+      { id: 'r1', num: 1, text: '目前海洋環境<strong>沒有</strong>遇到什麼問題？', opts: ['魚類過多，其他生物難以存續', '廢棄物汙染嚴重', '塑膠微粒增多', '水質惡化。'], ans: 1, exp: '文章指出面臨的是過度捕撈導致魚類越來越少，而非過多。' },
+      { id: 'r2', num: 2, text: '如果我們想要減少海洋廢棄物，可以怎麼做？', opts: ['避免靠近海洋', '生活中減少使用塑膠製品', '等待海面廢棄物分解後再少量傾倒垃圾', '放生更多海洋生物充實生態。'], ans: 2, exp: '從日常生活減塑最有效。' },
+      { id: 'r3', num: 3, text: '有關世界海洋日的敘述，哪一項<strong>錯誤</strong>？', opts: ['世界海洋日為6月8日', '希望大眾從日常生活就能愛護海洋', '每年世界海洋日都訂定一項主題', '目的是呼籲大眾多品嘗海鮮菜餚。'], ans: 4, exp: '目的在於尊重與愛護海洋，而非多吃海鮮。' }
+    ];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = '';
+
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">一、選擇題（每題3分，共60分）</h2><div class="space-y-4">`;
+      mcQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="text-base sm:text-lg font-medium leading-relaxed mb-3"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、圖表配對題
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">二、圖表配對題（共30分）</h2><div class="space-y-6">`;
+
+      // 二-1
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium"><span class="font-bold">1.</span> 請看下面地形圖及地形特徵描述後，填入對應的<strong>地形名稱</strong>及<strong>地形特徵代號</strong>（每格2分，共20分）：</p>
+        <div class="bg-white p-3 rounded-lg border border-slate-200 text-sm flex flex-wrap gap-3">
+          <span><strong>甲：</strong>河川沖積而成、平坦</span><span><strong>乙：</strong>頂部平坦</span><span><strong>丙：</strong>高聳</span><span><strong>丁：</strong>周圍高、中間平坦</span><span><strong>戊：</strong>坡度較緩、排水良好</span>
+        </div>
+        ${imgTag('113新北三重五上社會期末評量01.PNG', '臺灣五大地形示意圖', 'max-w-xl')}
+        <div class="overflow-x-auto bg-white rounded-lg border border-slate-300">
+          <table class="w-full text-center text-sm sm:text-base border-collapse">
+            <thead class="bg-slate-200"><tr><th class="p-2 border border-slate-300">地形</th><th class="p-2 border border-slate-300">地形名稱</th><th class="p-2 border border-slate-300">地形特徵代號</th></tr></thead>
+            <tbody>${['A','B','C','D','E'].map(k=>`<tr><td class="p-2 border border-slate-300 font-bold">${k}</td><td class="p-2 border border-slate-300"><select id="t_${k}_n" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="山地">山地</option><option value="丘陵">丘陵</option><option value="台地">台地</option><option value="盆地">盆地</option><option value="平原">平原</option></select></td><td class="p-2 border border-slate-300"><select id="t_${k}_c" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option><option value="丁">丁</option><option value="戊">戊</option></select></td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div id="fb-t1" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+      </div>`;
+
+      // 二-2
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium"><span class="font-bold">2.</span> 右圖是臺灣主要山脈及河川分布圖，請將代號填到正確的題號中（每題1分，共7分）：</p>
+        ${imgTag('113新北三重五上社會期末評量02.PNG', '臺灣主要山脈及河川分布圖', 'max-w-xs')}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${[
+          ['m1','1. 玉山山脈'],['m2','2. 雪山山脈'],['m3','3. 淡水河'],['m4','4. 海岸山脈'],['m5','5. 濁水溪'],['m6','6. 阿里山山脈'],['m7','7. 高屏溪']
+        ].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span class="font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option>${['A','B','C','D','E','F','G'].map(v=>`<option value="${v}">${v}</option>`).join('')}</select></div>`).join('')}</div>
+        <div id="fb-t2" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+      </div>`;
+
+      // 二-3
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium"><span class="font-bold">3.</span> 右圖是清帝國時期的三大貿易港口，請看地圖填入正確地名代號（每格1分，共3分）：</p>
+        ${imgTag('113新北三重五上社會期末評量03.PNG', '三大貿易港口位置圖', 'max-w-[180px]')}
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${[['p1','1. 鹿港'],['p2','2. 艋舺'],['p3','3. 府城']].map(([id,l])=>`<div class="p-3 bg-white rounded-lg border border-slate-200 flex items-center justify-between"><span class="font-medium">${l}</span><select id="${id}" class="border border-slate-300 rounded px-2 py-1 bg-white"><option value="">請選擇</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>`).join('')}</div>
+        <div id="fb-t3" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+      </div>`;
+
+      html += `</div></section>`;
+
+      // 三、閱讀題
+      html += `<section><h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">三、閱讀題（選擇每題2分，簡答題4分；共10分）</h2>
+        <div class="p-5 sm:p-6 rounded-xl bg-amber-50/70 border border-amber-200 text-base leading-loose space-y-3 mb-5">
+          <p>從外太空遠望地球，這一顆蔚藍的星球有百分之七十面積是海洋。海洋不僅孕育地球上的生命，也提供地球半數的氧氣含量，海洋如此重要，但人類卻沒有善待它。</p>
+          <p>首先是過度捕撈漁業資源，人類捕撈的速度遠遠超過海洋生物生長的周期，導致捕撈的魚越來越少、越來越小。而工業革命後二氧化碳排放增加造成汙染與酸化；家用廢水以及農業肥料造成藻類大爆發，消耗水中氧的含量。另外海洋已成為地球上最大型的垃圾場，塑膠垃圾部分被海洋生物誤認為食物吞下肚，有的分解成塑膠微粒，經由循環回到生物體內，包含人類。</p>
+          <p>西元 2009 年聯合國指定 6 月 8 日為世界海洋日，而且每年都會制定一個主題，希望全球人們從日常生活就能尊重與愛護海洋，回復海洋生生不息的樣貌。</p>
+        </div>
+        <div class="space-y-4">`;
+      readQs.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+          <p class="font-medium text-base mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div>
+          <div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+          <p class="font-medium text-base">4. 簡答題（4分，作答區不自動評分）：請你寫出兩項日常生活你可以做到的保護海洋行為。</p>
+          <textarea id="r4" rows="3" placeholder="請在此輸入作答內容..." class="w-full p-3 rounded-lg border border-slate-300 bg-white focus:border-blue-500 focus:outline-none"></textarea>
+        </div></div></section>`;
+
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, ok, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + text;
+    }
+
+    function gradeExam() {
+      let sMC = 0, sMap = 0, sRead = 0;
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sMC += 3;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);
+      });
+
+      const t1Ans = { A:['丘陵','戊'], B:['山地','丙'], C:['盆地','丁'], D:['平原','甲'], E:['台地','乙'] };
+      let p1 = 0;
+      Object.entries(t1Ans).forEach(([k,[n,c]]) => {
+        if (document.getElementById(`t_${k}_n`).value === n) p1 += 2;
+        if (document.getElementById(`t_${k}_c`).value === c) p1 += 2;
+      });
+      sMap += p1;
+      setFeedback('t1', p1 === 20, `得 ${p1}/20 分。正確答案：A 丘陵(戊)、B 山地(丙)、C 盆地(丁)、D 平原(甲)、E 台地(乙)。`);
+
+      const t2Ans = { m1:'C', m2:'F', m3:'B', m4:'A', m5:'G', m6:'E', m7:'D' };
+      let p2 = 0;
+      Object.entries(t2Ans).forEach(([id,e]) => { if (document.getElementById(id).value === e) p2 += 1; });
+      sMap += p2;
+      setFeedback('t2', p2 === 7, `得 ${p2}/7 分。正確答案：1.C 玉山山脈、2.F 雪山山脈、3.B 淡水河、4.A 海岸山脈、5.G 濁水溪、6.E 阿里山山脈、7.D 高屏溪。`);
+
+      const t3Ans = { p1:'B', p2:'A', p3:'C' };
+      let p3 = 0;
+      Object.entries(t3Ans).forEach(([id,e]) => { if (document.getElementById(id).value === e) p3 += 1; });
+      sMap += p3;
+      setFeedback('t3', p3 === 3, `得 ${p3}/3 分。正確答案：1.B 鹿港、2.A 艋舺、3.C 府城。`);
+
+      readQs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sRead += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);
+      });
+
+      const total = sMC + sMap + sRead;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `選擇題：${sMC}/60 ｜ 圖表配對：${sMap}/30 ｜ 閱讀選擇：${sRead}/6`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(e => e.checked = false);
+      document.querySelectorAll('select, textarea').forEach(e => e.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(e => e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桃園市蘆竹區大華國小112學年度上學期五年級社會期末評量試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">桃園市蘆竹區大華國小112學年度上學期<br>五年級社會科期末評量試卷</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：桃園市蘆竹區大華國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：四、素養題「海漂垃圾從哪來」第2題（3分）為開放式作答區，請由老師或家長另行批改。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">得分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 97</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「桃園市蘆竹區大華國小112學年度上學期五年級社會期末評量試卷」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const letters = ['A','B','C','D'];
+    function imgTag(src, alt, maxW='max-w-md'){
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+    const tfQs = [
+      { id:'tf1', num:1, text:'世界大致可以分為五個洲，分別為亞洲、美洲、非洲、歐洲與印澳洲。', ans:'X', exp:'應為「大洋洲」，非印澳洲。' },
+      { id:'tf2', num:2, text:'世界三大洋為太平洋、印度洋、大西洋。', ans:'O', exp:'敘述正確。' },
+      { id:'tf3', num:3, text:'臺灣在清帝國的統治前期，有許多來自西方國家的外國人，來臺從事商業活動、調查研究、外交工作與傳教等。', ans:'X', exp:'是清帝國統治「後期」（1860年開港通商後）。' },
+      { id:'tf4', num:4, text:'臺灣島四面環海，與其它各國隔著海域，因此文化發展不受東亞國家的影響。', ans:'X', exp:'臺灣位處東亞交通要衝，文化交流密切。' },
+      { id:'tf5', num:5, text:'臺灣島北部地區的降雨量相較於南部較為平均。', ans:'O', exp:'北部全年有雨，較南部（夏雨冬乾）平均。' },
+      { id:'tf6', num:6, text:'夏季的西南季風使全臺降雨量增加。', ans:'O', exp:'敘述正確。' },
+      { id:'tf7', num:7, text:'目前臺灣經過官方認定的原住民族群共有16族。', ans:'O', exp:'敘述正確。' },
+      { id:'tf8', num:8, text:'過去沒有文字記錄的時代我們稱為「歷史時期」。', ans:'X', exp:'稱為「史前時代」。' },
+      { id:'tf9', num:9, text:'清帝國時期，為了增加農作物的收成，因此人民積極興建水庫。', ans:'X', exp:'清代主要興建的是「水圳」（如瑠公圳、八堡圳、曹公圳）。' },
+      { id:'tf10', num:10, text:'臺灣島位於太平洋板塊與歐亞板塊的交接處。', ans:'X', exp:'是「菲律賓海板塊」與「歐亞板塊」。' }
+    ];
+    const mcQs = [
+      { id:'mc1', num:1, text:'有關馬偕事蹟何者為<strong>非</strong>？', opts:['建立淡水女學堂','免費拔牙','傳教','身分為加拿大外交官'], ans:4, exp:'馬偕是加拿大籍「傳教士」（牧師），並非外交官。' },
+      { id:'mc2', num:2, text:'臺灣過去受到不同國家與族群的稱呼，下列何者配對正確？', opts:['荷蘭—高山國','葡萄牙—漂亮國','日本—福爾摩沙','中國—東番'], ans:4, exp:'中國稱「東番」；葡萄牙稱「福爾摩沙」；日本稱「高山國」。' },
+      { id:'mc3', num:3, text:'臺灣島四面環海分別為？', opts:['南海/地中海/太平洋/北海','東海/太平洋/臺灣海峽/巴士海峽','北海/太平洋/臺灣海峽/巴士海峽','東海/南海/臺灣海峽/太平洋'], ans:2, exp:'北東海、東太平洋、西臺灣海峽、南巴士海峽。' },
+      { id:'mc4', num:4, text:'以下圖片為灰面鵟鷹遷徙的路線圖，請問比較可能發生在哪一個月份？', img:'112桃園大華五上社會期末評量01.PNG', imgW:'max-w-sm', opts:['3月','10月','5月','7月'], ans:2, exp:'路線由日本、韓國往南飛往菲律賓過冬，為秋季 10 月。' },
+      { id:'mc5', num:5, text:'俊彥所居住的地方，夏季濕熱容易有大雷雨，冬季乾冷，最可能居住在臺灣哪一個地區？', opts:['南部地區','北部地區','北部外島','以上皆有可能'], ans:1, exp:'冬季乾冷（少雨）、夏季濕熱多雷雨是南部氣候特徵。' },
+      { id:'mc6', num:6, text:'下列何者<strong>不會</strong>出現在長濱遺址的展覽上？', opts:['人們居住在洞穴','已知用火','磨製石器工具','該遺址出現在東部地區'], ans:3, exp:'長濱遺址屬舊石器時代，使用「打製」石器。' },
+      { id:'mc7', num:7, text:'以下何者<strong>不是</strong>十三行遺址出土的文物？', opts:['人面陶罐','琉璃珠','人獸形耳飾','鐵製鋤頭'], ans:3, exp:'人獸形耳飾是新石器時代「卑南遺址」的代表文物。' },
+      { id:'mc8', num:8, text:'以下何者屬於卑南遺址的特色？', opts:['製作陶器','已知用火','煉鐵技術','以上皆是'], ans:1, exp:'卑南遺址屬新石器時代，特色為製作陶器與磨製石器（煉鐵屬金屬器時代）。' },
+      { id:'mc9', num:9, text:'以下哪一個原住民族發展出獨特的共勞、共食團體？', opts:['雅美族(達悟族)','賽夏族','邵族','泰雅族'], ans:4, exp:'泰雅族有共食與共勞團體。' },
+      { id:'mc10', num:10, text:'暑假到臺東蘭嶼鄉體驗雅美族(達悟族)一日生活，何者是<strong>體驗不到</strong>的活動？', opts:['乘坐拼板舟出海捕魚','在干欄式的房屋裡休息','享用飛魚','聽族人講述飛魚傳說'], ans:2, exp:'雅美族(達悟族)傳統建築為「地下屋」，非干欄式房屋。' },
+      { id:'mc11', num:11, text:'關於新竹的金廣福公館，何者正確？', opts:['現今位於新竹縣新埔鎮','希望漢人與原住民能夠和平相處','紀念因械鬥而傷亡的人民','象徵客家族群與閩南族群共同在臺開墾'], ans:4, exp:'位於新竹縣北埔鄉，象徵閩客合作開墾。' },
+      { id:'mc12', num:12, text:'清代「大家族」的族長通常由何人擔任？', opts:['家族中年紀最大的人','長老共同擔任','長老輪流擔任','以上皆非'], ans:4, exp:'通常由家族中有威望、財力與領導能力的人擔任，並非單純最年長者。' },
+      { id:'mc13', num:13, text:'臺灣中部霧峰林家獲得何物的專賣權，迅速累積財富？', opts:['樟腦','鴉片','茶葉','蔗糖'], ans:1, exp:'霧峰林家因獲得「樟腦」專賣權致富。' },
+      { id:'mc14', num:14, text:'早期漢人農作物產量大增，得以外銷中國換取以下何種物品？', opts:['藥材/布匹/建材','牙刷/沐浴乳/洗髮精','瓷器/香料/白銀','以上皆是'], ans:1, exp:'從中國進口藥材、布匹、建材。' },
+      { id:'mc15', num:15, text:'開車行駛時左邊是中央山脈，右邊是海岸山脈，可能在哪一個地區？', opts:['西部平原','嘉南平原','清水斷崖','花東縱谷平原'], ans:4, exp:'位於中央山脈與海岸山脈之間的花東縱谷平原（由南往北開）。' },
+      { id:'mc16', num:16, text:'臺灣的高山正不斷的長高，是什麼原因造成的？', opts:['海平面不斷下降','侵蝕作用','山脈是有生命的，會自然長高','板塊持續擠壓'], ans:4, exp:'歐亞板塊與菲律賓海板塊持續推擠。' },
+      { id:'mc17', num:17, text:'有關下圖的說明，何者<strong>不正確</strong>？', img:'112桃園大華五上社會期末評量02.PNG', imgW:'max-w-[200px]', opts:['當地海岸線較為曲折，屬於岩岸地形','可以看到岬角、海灣','適合發展港口','當地氣溫很適合珊瑚礁的生長'], ans:4, exp:'圖為北部岬灣海岸，水溫較低不利珊瑚礁生長（珊瑚礁在南部）。' },
+      { id:'mc18', num:18, text:'「煉鐵作坊、來自東南亞的琉璃珠」所指的遺址是哪一個時期？', opts:['大航海時代','舊石器時代','新石器時代','金屬器時代'], ans:4, exp:'金屬器時代（十三行遺址）。' },
+      { id:'mc19', num:19, text:'關於清帝國時期的平埔族，下列敘述何者正確？', opts:['居住山中，保有自己的文化','與漢人通婚，成為大家族的族長','讀漢文、用漢姓，造成傳統文化流失','有部分族群遷移到海外'], ans:3, exp:'漢化導致傳統文化流失。' },
+      { id:'mc20', num:20, text:'下列何者<strong>不是</strong>引發土石流的原因？', opts:['颱風來襲','不當開發山地','地震導致土石鬆動','山坡地大量種植林木'], ans:4, exp:'種植林木有助水土保持，不會引發土石流。' }
+    ];
+    const r1Qs = [
+      { id:'r1_1', num:1, text:'有關黑潮的敘述何者正確？', opts:['夏季時會穿過巴士海峽之後出現在臺灣西南部海域','來自於赤道的暖流','時常出現在臺灣北部地區','水溫長年平均在攝氏30℃以上'], ans:2, exp:'源自赤道的暖流，水溫多在25℃以上。' },
+      { id:'r1_2', num:2, text:'造成臺灣島冬季南北溫差大的主要原因？', opts:['緯度差異','地形不同','海流影響','氣候異常'], ans:3, exp:'文章主旨強調海流（黑潮支流與大陸沿岸冷水）影響。' },
+      { id:'r1_3', num:3, text:'文中「□□□風」指的是哪一個風？', opts:['西北季風','西南季風','東北季風','以上皆非'], ans:3, exp:'冬季吹東北季風。' }
+    ];
+
+    function renderExam(){
+      const c=document.getElementById('exam-container');
+      let h=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每題2分，共20分）</h2><div class="space-y-3">`;
+      tfQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p class="text-base font-medium"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="flex gap-3 shrink-0"><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="O" class="hidden"> ○</label><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="X" class="hidden"> X</label></div></div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;});
+      h+=`</div></section><section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、選擇題（每題2分，共40分）</h2><div class="space-y-4">`;
+      mcQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><p class="font-medium mb-2">${q.num}. ${q.text}</p>${q.img?imgTag(q.img,`第${q.num}題附圖`,q.imgW||'max-w-sm'):''}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>(${letters[i]})</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`;});
+      h+=`</div></section>`;
+
+      const sel=(id,arr)=>`<select id="${id}" class="border rounded px-2 py-1 bg-white text-sm"><option value="">請選擇</option>${arr.map(x=>`<option value="${x.split('.')[0]}">${x}</option>`).join('')}</select>`;
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">三、填空題（每格1分，共25分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">1. 古遺址發現地與時期（6分）：</p>
+          ${imgTag('112桃園大華五上社會期末評量03.PNG','古遺址分布圖','max-w-[200px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${[['甲','s1_a'],['乙','s1_b'],['丙','s1_c']].map(([k,p])=>`<div class="p-3 bg-white rounded border border-slate-200 space-y-1.5"><p class="font-bold">${k}</p><div class="flex items-center justify-between text-sm"><span>遺址</span>${sel(p+'_1',['A.長濱遺址','D.圓山遺址','E.十三行遺址','F.卑南遺址'])}</div><div class="flex items-center justify-between text-sm"><span>時期</span>${sel(p+'_2',['B.金屬器時代','C.舊石器時代','G.新石器時代','H.歷史時代'])}</div></div>`).join('')}</div>
+          <div id="fb-s1" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">2. 臺灣山脈分布圖（5分）：</p>
+          ${imgTag('112桃園大華五上社會期末評量04.PNG','臺灣山脈分布圖','max-w-[220px]')}
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${['甲','乙','丙','丁','戊'].map((k,i)=>`<div class="p-2 bg-white rounded border border-slate-200 flex items-center justify-between"><span class="font-bold">${k}</span>${sel('m'+i,['A.台北山脈','B.玉山山脈','C.中央山脈','D.嘉義山脈','E.雪山山脈','F.海岸山脈','G.阿里山山脈'])}</div>`).join('')}</div>
+          <div id="fb-s2" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">3. 清帝國時期水利設施（3分）：</p>
+          ${imgTag('112桃園大華五上社會期末評量05.PNG','清代水利設施分布圖','max-w-[220px]')}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${['甲','乙','丙'].map((k,i)=>`<div class="p-2 bg-white rounded border border-slate-200 flex items-center justify-between"><span class="font-bold">${k}</span>${sel('w'+i,['A.烏山頭水庫','B.曹公圳','C.八堡圳','D.嘉南大圳','E.翡翠水庫','F.瑠公圳'])}</div>`).join('')}</div>
+          <div id="fb-s3" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><p class="font-bold">4. 臺灣不同季節特色表格（6分）：</p>
+          <div class="overflow-x-auto bg-white rounded-lg border border-slate-300"><table class="w-full text-center text-sm border-collapse">
+            <thead class="bg-slate-200"><tr><th class="p-2 border border-slate-300">項目</th><th class="p-2 border border-slate-300">10月初～隔年4月</th><th class="p-2 border border-slate-300">6月中～9月中</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 border border-slate-300 font-bold">季風</td><td class="p-2 border border-slate-300">${sel('ss_1',['C.西南季風','D.西北季風','F.東南季風','G.東北季風'])}</td><td class="p-2 border border-slate-300">${sel('ss_2',['C.西南季風','D.西北季風','F.東南季風','G.東北季風'])}</td></tr>
+              <tr><td class="p-2 border border-slate-300 font-bold">魚種</td><td class="p-2 border border-slate-300">${sel('ss_3',['A.虱目魚','B.飛魚','E.烏魚'])}</td><td class="p-2 border border-slate-300">${sel('ss_4',['A.虱目魚','B.飛魚','E.烏魚'])}</td></tr>
+              <tr><td class="p-2 border border-slate-300 font-bold">降雨</td><td class="p-2 border border-slate-300">${sel('ss_5',['H.全臺有雨','I.南部有雨','J.北部、東北部有雨'])}</td><td class="p-2 border border-slate-300">${sel('ss_6',['H.全臺有雨','I.南部有雨','J.北部、東北部有雨'])}</td></tr>
+            </tbody></table></div><div id="fb-s4" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-bold">5. 清帝國事件人物配對（5分）：</p>
+          ${[['p1','招募漢人到宜蘭一帶開墾，與噶瑪蘭族發生衝突。'],['p2','開設全臺第一間西式醫館。'],['p3','協助政府平定地方動亂。'],['p4','教導人民利用石笱引水。'],['p5','投資並興建水圳。']].map(([id,l])=>`<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-2.5 rounded border border-slate-200"><span>${l}</span>${sel(id,['A.吳沙','B.斯文豪','C.頭目','D.霧峰林家','E.施世榜','F.林老先生','G.馬偕','H.馬雅各','I.施琅'])}</div>`).join('')}
+          <div id="fb-s5" class="hidden p-2 rounded-lg text-sm font-medium"></div></div>
+      </div></section>`;
+
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、素養題（每題3分，共15分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed space-y-1"><strong>短文一《南北有差，東西有別－都是海流在搞鬼》：</strong>黑潮源自赤道，水溫多在25℃以上，冬季支流經巴士海峽北上讓西南部溫暖；大陸沿岸低溫海水則使北部水溫驟降。冬季當東北季風呼嘯時，南北氣溫與水溫差異更明顯。</div>
+        <div class="space-y-3">${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>(${letters[i]})</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed space-y-1"><strong>短文二《海漂垃圾從哪來》：</strong>海洋垃圾分解成塑膠微粒，經由食物鏈累積在魚類體內，最後可能被人類吃下；中途島信天翁誤食塑膠死亡；塑膠中的塑化劑屬環境荷爾蒙，長期會影響生物生殖與健康。</div>
+        <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">1. 下列敘述何者正確？</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${['塑膠微粒只會留在動物體內，完全不會影響人類健康','動物具有分辨食物與垃圾的能力','塑化劑對於身體的影響是急性的','以上皆非'].map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="r2_1" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>(${letters[i]})</strong> ${o}</span></label>`).join('')}</div><div id="fb-r2_1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-medium">2. 聰明的你們，該如何解決海漂垃圾呢？請舉出三個例子（3分，作答區不自動評分）</p><textarea id="r2_2" rows="3" placeholder="請寫出三個具體做法..." class="w-full p-3 rounded-lg border border-slate-300 bg-white"></textarea></div>
+      </div></section>`;
+      c.innerHTML=h;
+    }
+
+    function setFb(id,ok,t){const fb=document.getElementById(`fb-${id}`);fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');fb.classList.add('border',ok?'bg-emerald-50':'bg-rose-50',ok?'text-emerald-800':'text-rose-800',ok?'border-emerald-200':'border-rose-200');fb.innerHTML=(ok?'✓ 答對了！ ':'✗ 再檢查一下。 ')+t;}
+    const gv=id=>document.getElementById(id).value;
+    const rv=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:'';};
+    function gradeExam(){
+      let sTF=0,sMC=0,s3=0,s4=0;
+      tfQs.forEach(q=>{const ok=rv(q.id)===q.ans;if(ok)sTF+=2;setFb(q.id,ok,`正確答案：<strong>${q.ans==='O'?'○':'X'}</strong>。${q.exp}`);});
+      mcQs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)sMC+=2;setFb(q.id,ok,`正確答案：<strong>(${letters[q.ans-1]}) ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      let p1=0; Object.entries({s1_a_1:'E',s1_a_2:'B',s1_b_1:'A',s1_b_2:'C',s1_c_1:'F',s1_c_2:'G'}).forEach(([k,v])=>{if(gv(k)===v)p1++;}); s3+=p1; setFb('s1',p1===6,`得 ${p1}/6 分。甲：E十三行/B金屬器；乙：A長濱/C舊石器；丙：F卑南/G新石器。`);
+      let p2=0; Object.entries({m0:'G',m1:'B',m2:'E',m3:'C',m4:'F'}).forEach(([k,v])=>{if(gv(k)===v)p2++;}); s3+=p2; setFb('s2',p2===5,`得 ${p2}/5 分。甲G阿里山、乙B玉山、丙E雪山、丁C中央、戊F海岸。`);
+      let p3=0; Object.entries({w0:'F',w1:'C',w2:'B'}).forEach(([k,v])=>{if(gv(k)===v)p3++;}); s3+=p3; setFb('s3',p3===3,`得 ${p3}/3 分。甲F瑠公圳、乙C八堡圳、丙B曹公圳。`);
+      let p4=0; Object.entries({ss_1:'G',ss_2:'C',ss_3:'E',ss_4:'B',ss_5:'J',ss_6:'I'}).forEach(([k,v])=>{if(gv(k)===v)p4++;}); s3+=p4; setFb('s4',p4===6,`得 ${p4}/6 分。冬：G東北季風、E烏魚、J北部東北部有雨；夏：C西南季風、B飛魚、I南部有雨。`);
+      let p5=0; Object.entries({p1:'A',p2:'H',p3:'D',p4:'F',p5:'E'}).forEach(([k,v])=>{if(gv(k)===v)p5++;}); s3+=p5; setFb('s5',p5===5,`得 ${p5}/5 分。答案：A吳沙、H馬雅各、D霧峰林家、F林老先生、E施世榜。`);
+      r1Qs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)s4+=3;setFb(q.id,ok,`正確答案：<strong>(${letters[q.ans-1]}) ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      const r2ok=rv('r2_1')==='4'; if(r2ok)s4+=3; setFb('r2_1',r2ok,'正確答案：(D) 以上皆非（塑膠微粒會隨食物鏈影響人類、動物無法分辨垃圾、塑化劑是慢性累積影響）。');
+      const total=sTF+sMC+s3+s4;
+      document.getElementById('total-score').textContent=total;
+      document.getElementById('score-detail').textContent=`是非：${sTF}/20 ｜ 選擇：${sMC}/40 ｜ 填空：${s3}/25 ｜ 素養：${s4}/12`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function resetExam(){if(!confirm('確定要清除所有作答內容並重新開始嗎？'))return;document.querySelectorAll('input[type="radio"]').forEach(e=>e.checked=false);document.querySelectorAll('select,textarea').forEach(e=>e.value='');document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('score-board').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+    renderExam();
+  </script>
+</body>
+</html>

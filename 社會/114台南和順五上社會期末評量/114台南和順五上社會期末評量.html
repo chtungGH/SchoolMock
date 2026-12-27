@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺南市和順國小114學年度第一學期第二次評量五年級社會科評量試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">臺南市和順國小114學年度第一學期<br>第二次評量五年級社會科試卷</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：臺南市和順國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2><p id="score-detail" class="text-sm text-slate-600 mt-1"></p><p class="text-xs text-slate-500 mt-1">註：五、問答題（20分）為開放式作答區，請由老師或家長另行批改。</p></div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">得分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 80</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「臺南市和順國小114學年度第一學期第二次評量五年級社會科評量試卷」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    const tfQs = [
+      { id:'tf1', num:1, text:'臺灣港口開放通商後也帶動了鄰近的市街發展。', ans:'O', exp:'敘述正確。' },
+      { id:'tf2', num:2, text:'清帝國時期，臺灣「民變」頻傳，其中以郭懷一事件、林爽文事件以及戴潮春事件的規模較大。', ans:'X', exp:'三大民變為朱一貴、林爽文、戴潮春（郭懷一事件發生於荷蘭時期）。' },
+      { id:'tf3', num:3, text:'馬偕在淡水所創立的「淡水女學堂」，提供了臺灣女性接觸教育的機會。', ans:'O', exp:'敘述正確。' },
+      { id:'tf4', num:4, text:'康康是西元 17 世紀末生活在清帝國福建省的居民，政府頒布許多限制人民渡臺的禁令，他還是可以藉由申請，將全家人帶至臺灣一起開墾。', ans:'X', exp:'清廷早期頒布渡臺禁令，嚴格限制攜帶家眷。' },
+      { id:'tf5', num:5, text:'西元 1874 年牡丹社事件之後，清帝國改變治理臺灣的政策，立即將臺灣建省。', ans:'X', exp:'臺灣建省是在 1885 年（清法戰爭之後）。' },
+      { id:'tf6', num:6, text:'臺灣開港通商後，許多外國商人來臺設立洋行，將臺灣的茶葉與樟腦銷往各國。', ans:'O', exp:'敘述正確。' },
+      { id:'tf7', num:7, text:'茶葉與樟腦主要生產於南部地區，以地理位置來看，可以就近由安平及打狗出口。', ans:'X', exp:'茶葉與樟腦主要在北部，經由淡水與雞籠出口。' },
+      { id:'tf8', num:8, text:'近年臺灣山崩和土石流現象頻繁，與多地震或強降雨的現象無關。', ans:'X', exp:'地震使土石鬆動、強降雨沖刷，皆是山崩與土石流的誘因。' },
+      { id:'tf9', num:9, text:'臺灣東部因為有山脈作為天然屏障，增加與西部交流的難度，而較晚開發。', ans:'O', exp:'敘述正確。' },
+      { id:'tf10', num:10, text:'家庭汙水及工廠廢水，只會造成河川汙染，不會影響海洋生態。', ans:'X', exp:'河川廢水會流入海洋，同樣汙染海洋生態。' },
+      { id:'tf11', num:11, text:'臺灣島的面積雖然不大，但是四周的海岸地形與景觀卻各不相同。', ans:'O', exp:'敘述正確。' },
+      { id:'tf12', num:12, text:'由於臺北盆地的人口快速成長，汽機車數量大幅增加，因此政府建造捷運，改善交通壅塞與環境汙染等問題。', ans:'O', exp:'敘述正確。' },
+      { id:'tf13', num:13, text:'臺灣東南沿海地區因發展養殖漁業而超抽地下水，容易導致地層下陷。', ans:'X', exp:'地層下陷主要發生在臺灣「西南」沿海地區。' },
+      { id:'tf14', num:14, text:'淨灘時發現最多的垃圾是寶特瓶和手搖飲塑膠杯，這都是由於大家在海邊玩的時候，喝完飲料就隨手丟棄所造成的。', ans:'X', exp:'海洋垃圾多數源自陸地，經河川與排水溝流入海裡。' },
+      { id:'tf15', num:15, text:'台地因地勢高起，造成取水不容易，不利農業發展，所以當地先民放棄發展農業，改以林木採伐為主。', ans:'X', exp:'台地先民開鑿「埤塘」儲水灌溉（如桃園台地）。' }
+    ];
+    const mcQs = [
+      { id:'mc1', num:1, text:'清帝國時期對外開放的臺灣港口中，其中「打狗」是指現在的何處？', opts:['宜蘭','嘉義','萬華','高雄'], ans:4, exp:'打狗是高雄的舊地名。' },
+      { id:'mc2', num:2, text:'下列哪些是馬偕牧師在臺灣所投入的工作？（A 傳教、B 創建臺灣第一座西式醫館、C 設立淡水女學堂、D 創立理學堂大書院）', opts:['ABC','BCD','ACD','ABD'], ans:3, exp:'B 為馬雅各在臺南設立。' },
+      { id:'mc3', num:3, text:'賴阿德原本居住廣東，向官府提出申請渡臺有很多限制，不能攜帶家眷。他是在什麼時候申請來臺灣的？', opts:['大航海時代','鄭氏政權時期','清帝國時期','日本統治時期'], ans:3, exp:'清帝國時期實施渡臺禁令。' },
+      { id:'mc4', num:4, text:'(A)林爽文事件、(B)日本出兵臺灣、(C)臺灣建省，發生的先後次序何者正確？', opts:['ABC','ACB','BCA','CBA'], ans:1, exp:'林爽文事件(1786)→牡丹社事件(1874)→臺灣建省(1885)。' },
+      { id:'mc5', num:5, text:'北投石牌捷運站的「石牌漢番界碑」，主要用途是什麼？', opts:['分開人類與野生動物','分開來自不同地區的漢人移民','分開漢人與原住民族，避免漢人開墾原住民族的土地','分開官員與普通居民住所'], ans:3, exp:'立碑劃定漢番界線，減少衝突。' },
+      { id:'mc6', num:6, text:'下列哪一種廢水如果未經過處理就排放，對河川生態影響最大？', opts:['居家洗菜水','重金屬加工廠排放的廢水','生態農場用來灌溉的放流水','居家洗米水'], ans:2, exp:'重金屬廢水毒性強、最難分解。' },
+      { id:'mc7', num:7, text:'臺灣某處港口是利用岬灣地形的海岸線建設而成的，請問是在哪裡的海岸線？', opts:['東部海岸','北部海岸','西部海岸','南部海岸'], ans:2, exp:'北部多岬角與海灣地形。' },
+      { id:'mc8', num:8, text:'下列什麼方式有助於維護海洋資源？哪一項做法<strong>錯誤</strong>？', opts:['自發性參與淨灘活動','配合政府推動的海岸整體管理與永續規劃','日常生活中落實減塑行動','在海邊設置大量消波塊等人工設施'], ans:4, exp:'海岸人工化會破壞生態與自然海岸。' },
+      { id:'mc9', num:9, text:'小勝知道四面環海的臺灣，有不同的海岸景觀，請找出正確的配對？', opts:['斷崖地形多位於南部','潟湖地形多位於北部','珊瑚礁海岸多位於東部','沙洲地形多位於西部'], ans:4, exp:'沙洲、潟湖在西部。' },
+      { id:'mc10', num:10, text:'正勇家鄉地形起伏，排水良好，適合種植茶樹，茶產業很興盛。請問應該屬於什麼地形？', opts:['丘陵','台地','盆地','平原'], ans:1, exp:'丘陵坡度和緩、排水良好，適合種茶。' }
+    ];
+    const r1Qs = [
+      { id:'r1_1', num:1, text:'目前海洋環境<strong>沒有</strong>遇到什麼問題？', opts:['魚類過多，其他生物難以存續','廢棄物汙染嚴重','塑膠微粒增多','水質惡化'], ans:1, exp:'實際面臨過度捕撈導致魚類減少。' },
+      { id:'r1_2', num:2, text:'如果我們想要減少海洋廢棄物，可以怎麼做？', opts:['避免靠近海洋','生活中減少使用塑膠製品','等待海面廢棄物分解後再少量傾倒垃圾','放生更多海洋生物充實生態'], ans:2, exp:'減少使用塑膠製品。' },
+      { id:'r1_3', num:3, text:'有關世界海洋日的敘述，哪一項<strong>錯誤</strong>？', opts:['世界海洋日為6月8日','希望大眾從日常生活就能愛護海洋','每年世界海洋日都訂定一項主題','目的是呼籲大眾多品嘗海鮮菜餚'], ans:4, exp:'目的是尊重愛護海洋。' }
+    ];
+    const r2Qs = [
+      { id:'r2_1', num:1, text:'根據文章的描述，下列哪一項<strong>錯誤</strong>？', opts:['所有海洋廢棄物的源頭都是漁民','海洋廢棄物對生物造成危害','臺灣也研發了海洋吸塵器','海洋吸塵器不是清理海洋廢棄物的唯一方法'], ans:1, exp:'陸地垃圾也是重要源頭。' },
+      { id:'r2_2', num:2, text:'關於臺灣版的海洋吸塵器「湛鬥機」，哪一項敘述正確？', opts:['由荷蘭人史萊特協助設計','以洋流力量攔截海上垃圾','使用電力為動力','目前只研發了第一代，計畫就擱置了'], ans:3, exp:'電力驅動。' }
+    ];
+
+    function renderExam() {
+      const c = document.getElementById('exam-container');
+      let h = `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每題2分，共30分）</h2><div class="space-y-3">`;
+      tfQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p class="text-base font-medium"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="flex gap-3 shrink-0"><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="O" class="hidden"> ○</label><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="X" class="hidden"> X</label></div></div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;});
+      h += `</div></section><section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、選擇題（每題2分，共20分）</h2><div class="space-y-4">`;
+      mcQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><p class="text-base font-medium mb-2"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2.5 rounded-lg border-2 border-slate-200 bg-white cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2.5 rounded-lg text-sm font-medium"></div></div>`;});
+      h += `</div></section>`;
+
+      // 三、填充題 (15分)
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">三、填充題（每格3分，共15分）</h2><div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4 text-base leading-loose">
+        <p>1. 清法戰爭之後，清帝國將臺灣建省，任命（<input type="text" id="f1" class="w-24 border-b-2 border-slate-400 text-center bg-transparent">）為臺灣首任巡撫。</p>
+        <p>2. 清帝國統治後期，（<input type="text" id="f2" class="w-24 border-b-2 border-slate-400 text-center bg-transparent">）雖然是以外交官員的身分來臺，但他在臺灣期間發現了許多新物種。</p>
+        <p>3. 臺灣的西部地形較為平緩，河川在出海口的（<input type="text" id="f3" class="w-24 border-b-2 border-slate-400 text-center bg-transparent">）作用容易形成沙灘、沙洲等地形。</p>
+        <p>4. 人們過度重視經濟利益或缺乏整體規畫，例如：部分地區為（<input type="text" id="f4" class="w-24 border-b-2 border-slate-400 text-center bg-transparent">）農作物或發展（<input type="text" id="f5" class="w-28 border-b-2 border-slate-400 text-center bg-transparent">）而過度抽取地下水，造成地層下陷等環境問題。</p>
+        <div id="fb-fill" class="hidden p-2.5 rounded-lg text-sm font-medium"></div>
+      </div></section>`;
+
+      // 四、閱讀測驗 (15分)
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、閱讀測驗（每格3分，共15分）</h2><div class="space-y-6">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-relaxed"><strong>短文 1：</strong>地球百分之七十是海洋，但面臨過度捕撈、二氧化碳酸化、廢水與塑膠微粒汙染。西元 2009 年聯合國指定 6 月 8 日為世界海洋日，希望大眾從日常生活中愛護海洋。</div>
+        <div class="space-y-3">${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-relaxed"><strong>短文 2：</strong>荷蘭青年史萊特提出「海洋吸塵器」構想，臺灣則於 2017 年由臺灣湛藍海洋聯盟研發電力驅動的清潔船「湛鬥機」，目前已是改良版。</div>
+        <div class="space-y-3">${r2Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
+      </div></section>`;
+
+      // 五、問答題（單純留作答區）
+      h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、問答題（共20分，作答區不自動評分）</h2><div class="space-y-4">
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-medium">1. 請寫出什麼是民變，什麼是械鬥？（10%）</p><textarea id="qa1" rows="3" placeholder="請在此輸入作答內容..." class="w-full p-3 rounded-lg border border-slate-300 bg-white"></textarea></div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-medium">2. 請寫出臺灣的五大地形？（10%）</p><textarea id="qa2" rows="2" placeholder="請在此輸入作答內容..." class="w-full p-3 rounded-lg border border-slate-300 bg-white"></textarea></div>
+      </div></section>`;
+
+      c.innerHTML = h;
+    }
+
+    function setFb(id, ok, t) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');
+      fb.classList.add('border', ok?'bg-emerald-50':'bg-rose-50', ok?'text-emerald-800':'text-rose-800', ok?'border-emerald-200':'border-rose-200');
+      fb.innerHTML = (ok ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + t;
+    }
+
+    function gradeExam() {
+      let sTF=0, sMC=0, sF=0, sR=0;
+      tfQs.forEach(q=>{const s=document.querySelector(`input[name="${q.id}"]:checked`);const ok=s&&s.value===q.ans;if(ok)sTF+=2;setFb(q.id,ok,`正確答案：<strong>${q.ans==='O'?'○':'X'}</strong>。${q.exp}`);});
+      mcQs.forEach(q=>{const s=document.querySelector(`input[name="${q.id}"]:checked`);const ok=s&&parseInt(s.value)===q.ans;if(ok)sMC+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      const v=id=>document.getElementById(id).value.trim();
+      if(v('f1')==='劉銘傳') sF+=3;
+      if(v('f2')==='斯文豪') sF+=3;
+      if(v('f3').includes('堆積')) sF+=3;
+      if(v('f4').includes('灌溉')) sF+=3;
+      if(v('f5').includes('養殖')) sF+=3;
+      setFb('fill', sF===15, `得 ${sF}/15 分。參考答案：1.劉銘傳、2.斯文豪、3.堆積、4.灌溉 / 養殖漁業。`);
+      [...r1Qs, ...r2Qs].forEach(q=>{const s=document.querySelector(`input[name="${q.id}"]:checked`);const ok=s&&parseInt(s.value)===q.ans;if(ok)sR+=3;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      const total = sTF+sMC+sF+sR;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent = `是非：${sTF}/30 ｜ 選擇：${sMC}/20 ｜ 填充：${sF}/15 ｜ 閱讀：${sR}/15`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(e=>e.checked=false);
+      document.querySelectorAll('input[id^="f"], textarea').forEach(e=>e.value='');
+      document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    renderExam();
+  </script>
+</body>
+</html>

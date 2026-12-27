@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺北市民權國民小學114學年度第一學期五年級自然科學期末評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-card:has(input:disabled) {
+      cursor: default;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <!-- 試卷標題列 -->
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺北市民權國民小學114學年度第一學期<br>五年級自然科學期末評量
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：臺北市民權國民小學考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>家長簽章：</span>
+          <input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+    </header>
+
+    <!-- 成績看板（提交後顯示） -->
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">總分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試卷內容區 -->
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <!-- 底部操作按鈕 -->
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <!-- 版權聲明 -->
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目、圖表與內容取自「臺北市民權國民小學114學年度第一學期五年級自然科學期末評量」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center">
+        <img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm"
+             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+        <div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">
+          未找到圖檔：<code>${src}</code>（請將對應圖片與本 HTML 檔案放置於同一資料夾）
+        </div>
+      </div>`;
+    }
+
+    // 一、是非題（每題 2 分，共 30 分）
+    const tfQuestions = [
+      { id: 'tf1', num: 1, text: '做麵包時會加入酵母菌，酵母菌的發酵會產生氧氣，使麵包蓬鬆。', ans: 'X', exp: '酵母菌發酵會產生「二氧化碳」，而不是氧氣。' },
+      { id: 'tf2', num: 2, text: '戶外的鐵欄杆一直受到日晒雨淋後，有些部位會產生易碎的鐵鏽。', ans: 'O', exp: '鐵製品長期接觸水與空氣會氧化生成易碎的紅棕色鐵鏽。' },
+      { id: 'tf3', num: 3, text: '大多數的星星與太陽一樣，是會發光、發熱的恆星。', ans: 'O', exp: '夜空中大多數的星星都是像太陽一樣會自行發光發熱的恆星。' },
+      { id: 'tf4', num: 4, text: '讓鐵製品妥善隔絕水與空氣，可以避免生鏽。', ans: 'O', exp: '鐵生鏽需要水與氧氣（空氣），隔絕即可有效防鏽。' },
+      { id: 'tf5', num: 5, text: '空氣的組成約有 78%是氧氣。', ans: 'X', exp: '空氣中約有 78% 是氮氣，約 21% 才是氧氣。' },
+      { id: 'tf6', num: 6, text: '在臺灣，一年四季都可以在晴朗無雲的夜晚天空中，找到北極星。', ans: 'O', exp: '臺灣位於北半球，北極星終年位於北方天空，不會落到地平面下方。' },
+      { id: 'tf7', num: 7, text: '月球既不是恆星，也不是行星，它是繞著地球運行的衛星。', ans: 'O', exp: '月球是地球的天然衛星，不會自行發光。' },
+      { id: 'tf8', num: 8, text: '一天中，太陽在中午時的高度角較大，早晨和傍晚時的高度角較小。', ans: 'O', exp: '早晨和傍晚太陽靠近地平線，高度角較小；中午時高度角最大。' },
+      { id: 'tf9', num: 9, text: '海王星到太陽的距離比水星到太陽的距離遠。', ans: 'O', exp: '水星離太陽最近，海王星離太陽最遠。' },
+      { id: 'tf10', num: 10, text: '製造氧氣時，應該將雙氧水倒入裝有完整一大把金針菇的廣口瓶中，這樣會比倒入裝有剪開的金針菇的廣口瓶中，更快收集到氧氣。', ans: 'X', exp: '將金針菇剪開（切碎）能增加與雙氧水的接觸面積，加快產生氧氣的速率。' },
+      { id: 'tf11', num: 11, text: '光年是一種時間單位，用來測量光移動的時間長度。', ans: 'X', exp: '光年是「距離」單位，指光在一年中行進的距離。' },
+      { id: 'tf12', num: 12, text: '天王星、參宿四、南河三是冬季大三角的三顆亮星。', ans: 'X', exp: '冬季大三角由天狼星、參宿四、南河三組成；天王星是行星，並非天狼星。' },
+      { id: 'tf13', num: 13, text: '油鍋著火時，高溫可能引燃抽油煙機中的油垢，所以要定期清理抽油煙機。', ans: 'O', exp: '抽油煙機累積的油垢屬於可燃物，定期清理可降低火災風險。' },
+      { id: 'tf14', num: 14, text: '小明每天上午 7 時起床，在夏季時陽光會從窗口直接照射進來，但是冬季時卻不會，這是因為冬季上午 7 時的太陽高度角比夏季上午 7 時大。', ans: 'X', exp: '冬季上午 7 時的太陽高度角比夏季上午 7 時「小」。' },
+      { id: 'tf15', num: 15, text: '可以燃燒的物質都是固體，所有氣體和液體都不能燃燒。', ans: 'X', exp: '液體（如酒精、汽油）和氣體（如瓦斯、氫氣）也都可以燃燒。' }
+    ];
+
+    // 二、選擇題（每題 2 分，共 20 分）
+    const mcQuestions = [
+      { id: 'mc1', num: 1, text: '物體燃燒有幾個必備的條件，下列哪一項<strong>不是</strong>其中之一？', opts: ['有可燃物', '有氧氣', '晴天', '達到燃點。'], ans: 3, exp: '燃燒三要素為可燃物、助燃物（氧氣）、達到燃點，與是否晴天無關。' },
+      { id: 'mc2', num: 2, text: '下列哪一個<strong>不是</strong>鐵釘生鏽會產生的變化？', opts: ['鐵釘變成棕色', '鐵釘附近的氧氣減少', '用手剝會有鐵屑掉落', '鐵釘變得閃亮有光澤。'], ans: 4, exp: '鐵釘生鏽後會失去光澤、變得粗糙並呈紅棕色。' },
+      { id: 'mc3', num: 3, text: '太陽直射南回歸線時，臺灣屬於哪一天？', opts: ['春分', '夏至', '秋分', '冬至。'], ans: 4, exp: '太陽直射南回歸線時是北半球的冬至。' },
+      { id: 'mc4', num: 4, text: '將點燃的蠟燭伸入裝有生鏽鋼絲絨球的廣口瓶中，此時燭火會如何？', opts: ['燭火不變', '燭火熄滅', '燭火變大', '燭火忽大忽小不穩定。'], ans: 2, exp: '鋼絲絨球生鏽消耗了瓶內的氧氣，因此蠟燭會熄滅。' },
+      { id: 'mc5', num: 5, text: '下列哪一種方法<strong>不能</strong>有效防止鐵製品生鏽？', opts: ['放在會淋到雨的戶外', '包塑膠皮', '在表面電鍍一層金屬', '塗油漆。'], ans: 1, exp: '放在會淋到雨的戶外會同時接觸水與氧氣，反而加速生鏽。' },
+      { id: 'mc6', num: 6, text: '利用電流將物體放入特殊的水溶液中，通電之後物體的表面形成一層金屬的防鏽方法是什麼？', opts: ['電鍍', '合金', '生鏽', '燃燒。'], ans: 1, exp: '利用電解在物體表面鍍上一層金屬的技術稱為「電鍍」。' },
+      { id: 'mc7', num: 7, text: '用廣口瓶逐漸往下罩住燭火，燭火逐漸變小，此時拿掉廣口瓶，蠟燭又能繼續燃燒，這種現象可以證明什麼？', opts: ['燃燒時，附近不能放置玻璃物品', '廣口瓶可以降低溫度', '廣口瓶遇熱後會產生二氧化碳', '燃燒需要空氣。'], ans: 4, exp: '罩住瓶子後空氣（氧氣）逐漸減少，拿掉後空氣重新流通即可繼續燃燒。' },
+      { id: 'mc8', num: 8, text: '八大行星中最熱與最冷的行星分別是誰？（最熱的在前，最冷的在後）', opts: ['火星、土星', '水星、冥王星', '金星、天王星', '水星、海王星。'], ans: 4, exp: '本題標準答案為④水星、海王星。（註：實務上金星因溫室效應表面溫度更高，原卷選項僅提供水星、海王星配對。）' },
+      { id: 'mc9', num: 9, text: '下列哪組鋼絲絨球會最快生鏽？', opts: ['滴水後，放在裝有氧氣的瓶中', '滴水後，放在裝有二氧化碳的瓶中', '不滴水，放在裝有二氧化碳的瓶中', '不滴水，放在裝有空氣的瓶中。'], ans: 1, exp: '同時具備水與充足的氧氣，生鏽速度最快。' },
+      { id: 'mc10', num: 10, text: '下列哪一種星星的亮度會最亮？', opts: ['六等星', '一等星', '二等星', '五等星。'], ans: 2, exp: '星等數字越小代表亮度越高，因此一等星最亮。' }
+    ];
+
+    // 三、活用題（每題 1 分，共 12 分）
+    const app1Items = [
+      { id: 'a1_1', label: '(1) 大樓間設置防火巷', ans: 'A', exp: '隔離可燃物（建築物），避免火勢蔓延。' },
+      { id: 'a1_2', label: '(2) 移走烤肉架下的木炭', ans: 'A', exp: '移除可燃物（木炭）。' },
+      { id: 'a1_3', label: '(3) 油鍋起火蓋鍋蓋', ans: 'B', exp: '隔絕助燃物（氧氣）。' },
+      { id: 'a1_4', label: '(4) 噴灑泡沫滅火', ans: 'B', exp: '泡沫覆蓋燃燒物表面，主要隔絕助燃物（氧氣）。' },
+      { id: 'a1_5', label: '(5) 灑水滅火', ans: 'C', exp: '吸收熱量，降低溫度至燃點以下。' },
+      { id: 'a1_6', label: '(6) 森林火災時砍倒部分樹木', ans: 'A', exp: '移除可燃物（樹木），阻斷火勢。' }
+    ];
+    const app2Items = [
+      { id: 'a2_1', label: '(1) 鋼絲絨球的大小', ans: 'B', exp: '實驗中必須保持相同的條件，屬於控制變因。' },
+      { id: 'a2_2', label: '(2) 滴在鋼絲絨球上的液體種類', ans: 'A', exp: '實驗中唯一刻意改變的條件，屬於操縱變因。' },
+      { id: 'a2_3', label: '(3) 滴在鋼絲絨球上的液體毫升數', ans: 'B', exp: '必須保持相同的條件，屬於控制變因。' },
+      { id: 'a2_4', label: '(4) 杯子有無蓋好', ans: 'B', exp: '必須保持相同的條件，屬於控制變因。' },
+      { id: 'a2_5', label: '(5) 鋼絲絨球的生鏽情形', ans: 'C', exp: '實驗最後要觀察並比較的結果，屬於應變變因。' },
+      { id: 'a2_6', label: '(6) 鋼絲絨球滴上液體後，靜置在杯中的時間長短', ans: 'B', exp: '必須保持相同的條件，屬於控制變因。' }
+    ];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、是非題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          一、是非題（每個答案2分，共30分）
+        </h2>
+        <div class="space-y-4">`;
+      tfQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800">
+              <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+            </p>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg text-slate-700 hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="O" class="hidden"> ○
+              </label>
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg text-slate-700 hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="X" class="hidden"> X
+              </label>
+            </div>
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、選擇題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          二、選擇題（每個答案2分，共20分）
+        </h2>
+        <div class="space-y-4">`;
+      mcQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800 mb-3">
+            <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+        q.opts.forEach((opt, i) => {
+          html += `<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400 transition">
+            <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+            <span class="text-base leading-snug"><span class="font-bold mr-1">${circNums[i]}</span>${opt}</span>
+          </label>`;
+        });
+        html += `</div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、活用題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          三、活用題（每個答案1分，共12分）
+        </h2>
+        <div class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">1.</span> 下列例子移除的主要燃燒條件分別是什麼？請用代號作答。</p>
+            <div class="flex flex-wrap gap-2 text-sm bg-white p-3 rounded-lg border border-slate-200">
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">A. 可燃物</span>
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">B. 助燃物</span>
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">C. 達到燃點</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${app1Items.map(item => `
+                <div id="card-${item.id}" class="p-3 bg-white rounded-lg border border-slate-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-medium text-slate-800">${item.label}</span>
+                    <select id="${item.id}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white text-sm shrink-0">
+                      <option value="">請選擇</option>
+                      <option value="A">A.可燃物</option>
+                      <option value="B">B.助燃物</option>
+                      <option value="C">C.達到燃點</option>
+                    </select>
+                  </div>
+                  <div id="fb-${item.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">2.</span> 阿福操作「鋼絲絨球滴上不同液體對鐵生鏽情形的影響」實驗，步驟與自然課本相同。請問下列選項分別屬於何者？</p>
+            <div class="flex flex-wrap gap-2 text-sm bg-white p-3 rounded-lg border border-slate-200">
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">A. 操縱變因</span>
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">B. 控制變因</span>
+              <span class="px-2.5 py-1 bg-slate-100 rounded font-medium">C. 應變變因</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${app2Items.map(item => `
+                <div id="card-${item.id}" class="p-3 bg-white rounded-lg border border-slate-200">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-medium text-slate-800">${item.label}</span>
+                    <select id="${item.id}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white text-sm shrink-0">
+                      <option value="">請選擇</option>
+                      <option value="A">A.操縱變因</option>
+                      <option value="B">B.控制變因</option>
+                      <option value="C">C.應變變因</option>
+                    </select>
+                  </div>
+                  <div id="fb-${item.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+      // 四、勾選題（24分：共15格，每格依原卷標題標註每個答案1分；註：原卷四共15小格，含複選計分如下）
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          四、勾選題（每個答案1分，共24分）
+        </h2>
+        <p class="text-xs text-slate-500 mb-3">（說明：原卷本大題採逐項勾選計分，含未勾選正確判斷之項目；系統於第 1、2 題採逐項核對給分，合計 24 分。）</p>
+        <div class="space-y-6">
+          <!-- 四-1 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">1.</span> 請把下列關於物質燃燒的正確敘述打√（共 4 分）：</p>
+            ${[
+              { id: 'c1_1', text: '(1) 蠟燭放在空氣中沒有燃燒，是因為溫度還沒達到蠟燭的燃點。' },
+              { id: 'c1_2', text: '(2) 烤肉架旁的孔洞可使空氣流通，幫助木炭燃燒。' },
+              { id: 'c1_3', text: '(3) 利用木柴搭建營火時，將木柴之間保持空隙無法幫助木柴燃燒。' },
+              { id: 'c1_4', text: '(4) 線香燃燒需要空氣。' }
+            ].map(item => `
+              <label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400">
+                <input type="checkbox" id="${item.id}" class="mt-1 accent-blue-600 w-4 h-4">
+                <span class="text-base">${item.text}</span>
+              </label>`).join('')}
+            <div id="fb-c1" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 四-2 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">2.</span> 下列哪些項目是觀測太陽升落位置與高度角變化時，必須記錄的項目？請在方框中打√（共 6 分）：</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${[
+                { id: 'c2_1', text: '(1) 當時的太陽方位' },
+                { id: 'c2_2', text: '(2) 當時的氣溫' },
+                { id: 'c2_3', text: '(3) 當天的日期' },
+                { id: 'c2_4', text: '(4) 當時的時間' },
+                { id: 'c2_5', text: '(5) 當時的太陽高度角' },
+                { id: 'c2_6', text: '(6) 當時的風向' }
+              ].map(item => `
+                <label class="option-card flex items-center gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400">
+                  <input type="checkbox" id="${item.id}" class="accent-blue-600 w-4 h-4">
+                  <span class="text-base">${item.text}</span>
+                </label>`).join('')}
+            </div>
+            <div id="fb-c2" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 四-3 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">3.</span> 用雙氧水和金針菇製造氧氣，並利用點燃的線香檢驗，請回答下列問題：</p>
+            <div id="card-c3_1" class="p-3 bg-white rounded-lg border border-slate-200">
+              <p class="font-medium mb-2">(1) 雙氧水加入金針菇時，會有什麼變化？（2分）</p>
+              <div class="flex flex-wrap gap-3">
+                <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c3_1" value="A" class="accent-blue-600"> A. 會冒泡並產生氣體
+                </label>
+                <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c3_1" value="B" class="accent-blue-600"> B. 產生藍色煙霧
+                </label>
+              </div>
+              <div id="fb-c3_1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+            </div>
+            <div id="card-c3_2" class="p-3 bg-white rounded-lg border border-slate-200">
+              <p class="font-medium mb-2">(2) 將點燃的線香伸入氧氣瓶後，線香會有什麼變化？（3分）</p>
+              <div class="flex flex-wrap gap-3">
+                <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c3_2" value="A" class="accent-blue-600"> A. 熄滅
+                </label>
+                <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c3_2" value="B" class="accent-blue-600"> B. 沒有變化
+                </label>
+                <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c3_2" value="C" class="accent-blue-600"> C. 劇烈燃燒
+                </label>
+              </div>
+              <div id="fb-c3_2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+            </div>
+          </div>
+
+          <!-- 四-4 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">4.</span> 利用仙后座尋找北極星時，下圖中的甲、乙、丙，哪一顆是北極星？請選擇（3分）：</p>
+            ${imgTag('114台北民權五上自然期末評量001.PNG', '仙后座尋找北極星附圖', 'max-w-lg')}
+            <div class="flex flex-wrap justify-center gap-4">
+              ${['甲', '乙', '丙'].map(v => `
+                <label class="option-card flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold">
+                  <input type="radio" name="c4" value="${v}" class="accent-blue-600"> ${v}
+                </label>`).join('')}
+            </div>
+            <div id="fb-c4" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 四-5 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">5.</span> 下圖是某天夜晚的星空，請回答下列問題（共 6 分）：</p>
+            ${imgTag('114台北民權五上自然期末評量002.PNG', '夜晚星空附圖', 'max-w-md')}
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <p class="font-medium mb-2">(1) 這是什麼季節的星空？（3分）</p>
+              <div class="flex flex-wrap gap-3">
+                <label class="option-card flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c5_1" value="甲" class="accent-blue-600"> 甲. 春季
+                </label>
+                <label class="option-card flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                  <input type="radio" name="c5_1" value="乙" class="accent-blue-600"> 乙. 秋季
+                </label>
+              </div>
+              <div id="fb-c5_1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <p class="font-medium mb-2">(2) 在這個季節，利用什麼星星或星座來尋找北極星比較方便？（3分）</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${[['甲', '甲.仙后座'], ['乙', '乙.大犬座'], ['丙', '丙.巨蟹座'], ['丁', '丁.北斗七星']].map(([v, l]) => `
+                  <label class="option-card flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 cursor-pointer">
+                    <input type="radio" name="c5_2" value="${v}" class="accent-blue-600"> ${l}
+                  </label>`).join('')}
+              </div>
+              <div id="fb-c5_2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+      // 五、看圖表作答（每個答案1分，共14分）
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          五、看圖表作答（每個答案1分，共14分）
+        </h2>
+        <div class="space-y-6">
+          <!-- 五-1 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">1.</span> 曉華利用物體影子測量太陽的高度角，結果如下圖，請看圖回答問題（3分）：</p>
+            ${imgTag('114台北民權五上自然期末評量003.PNG', '測量太陽高度角示意圖', 'max-w-lg')}
+            <div class="space-y-2.5 text-base">
+              <div>(1) 影子末端是（<select id="g5_1_1" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+                <option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+              </select>）點。</div>
+              <div>(2) 當時太陽的高度角為（<input type="text" id="g5_1_2" class="w-16 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）度。</div>
+              <div>(3) 看圖可知測量的時間是（<select id="g5_1_3" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+                <option value="">請選擇</option><option value="上">上</option><option value="下">下</option>
+              </select>）午。</div>
+            </div>
+            <div id="fb-g5_1" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 五-2 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">2.</span> 下面是一年中每月 20 日中午 12 時觀測太陽高度角所繪製的折線圖，請看圖回答問題（3分）：</p>
+            ${imgTag('114台北民權五上自然期末評量004.PNG', '太陽高度角折線圖', 'max-w-2xl')}
+            <div class="space-y-2.5 text-base">
+              <div>(1) 上圖中，中午 12 時太陽高度角最大的日子是幾月幾日呢？（<input type="text" id="g5_2_1" placeholder="例：6月20日" class="w-28 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）</div>
+              <div>(2) 太陽高度角最大的日子是（<select id="g5_2_2" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+                <option value="">請選擇</option><option value="春分">春分</option><option value="夏至">夏至</option><option value="秋分">秋分</option><option value="冬至">冬至</option>
+              </select>）。</div>
+              <div>(3) 太陽高度角最小的日子是（<select id="g5_2_3" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+                <option value="">請選擇</option><option value="春分">春分</option><option value="夏至">夏至</option><option value="秋分">秋分</option><option value="冬至">冬至</option>
+              </select>）。</div>
+            </div>
+            <div id="fb-g5_2" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 五-3 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">3.</span> 阿丹分別在四季觀測太陽高度角的變化，觀測紀錄如下，請回答下列問題（2分）：</p>
+            ${imgTag('114台北民權五上自然期末評量005.PNG', '四季太陽高度角觀測紀錄表', 'max-w-lg')}
+            <div class="space-y-3">
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <p class="font-medium mb-2">(1) 請問 A 日期最可能是在哪個季節？</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${['春季', '夏季', '秋季', '冬季'].map((o, i) => `
+                    <label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer">
+                      <input type="radio" name="g5_3_1" value="${i + 1}" class="accent-blue-600"> ${circNums[i]}${o}
+                    </label>`).join('')}
+                </div>
+              </div>
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <p class="font-medium mb-2">(2) B 高度角最有可能是多少度？</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${['35', '45', '65', '89'].map((o, i) => `
+                    <label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer">
+                      <input type="radio" name="g5_3_2" value="${i + 1}" class="accent-blue-600"> ${circNums[i]}${o}
+                    </label>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div id="fb-g5_3" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- 五-4 -->
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <p class="text-base sm:text-lg font-medium"><span class="font-bold">4.</span> 請參考下圖，並用代號回答下列問題（每格1分，共6分）：</p>
+            ${imgTag('114台北民權五上自然期末評量006.PNG', '四季日出日落方位圖', 'max-w-lg')}
+            <div class="space-y-3 text-base">
+              ${[
+                { id: 'g5_4_1', label: '(1) 春分、秋分' },
+                { id: 'g5_4_2', label: '(2) 夏至' },
+                { id: 'g5_4_3', label: '(3) 冬至' }
+              ].map(row => `
+                <div class="flex flex-wrap items-center gap-3 p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="font-medium w-32">${row.label}</span>
+                  <span>日出方位：</span>
+                  <select id="${row.id}_rise" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                    <option value="">請選擇</option>
+                    <option value="A">A.東</option><option value="B">B.東偏北</option><option value="C">C.東偏南</option>
+                    <option value="D">D.西</option><option value="E">E.西偏北</option><option value="F">F.西偏南</option>
+                  </select>
+                  <span>日落方位：</span>
+                  <select id="${row.id}_set" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                    <option value="">請選擇</option>
+                    <option value="A">A.東</option><option value="B">B.東偏北</option><option value="C">C.東偏南</option>
+                    <option value="D">D.西</option><option value="E">E.西偏北</option><option value="F">F.西偏南</option>
+                  </select>
+                </div>`).join('')}
+            </div>
+            <div id="fb-g5_4" class="hidden mt-2 p-3 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </section>`;
+
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, isCorrect, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+      fb.classList.add('border', isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'text-emerald-800' : 'text-rose-800', isCorrect ? 'border-emerald-200' : 'border-rose-200');
+      fb.innerHTML = (isCorrect ? '✓ 答對了！ ' : '✗ 再檢查一下。 ') + text;
+    }
+
+    function gradeExam() {
+      let sTF = 0, sMC = 0, sApp = 0, sChk = 0, sPic = 0;
+
+      // 一、是非 (30)
+      tfQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) sTF += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${q.ans === 'O' ? '○' : 'X'}</strong>。${q.exp}`);
+      });
+
+      // 二、選擇 (20)
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sMC += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans - 1]} ${q.opts[q.ans - 1]}</strong>。${q.exp}`);
+      });
+
+      // 三、活用 (12)
+      [...app1Items, ...app2Items].forEach(item => {
+        const val = document.getElementById(item.id).value;
+        const ok = val === item.ans;
+        if (ok) sApp += 1;
+        setFeedback(item.id, ok, `正確答案：<strong>${item.ans}</strong>。${item.exp}`);
+      });
+
+      // 四、勾選 (24)
+      const c1Ans = { c1_1: true, c1_2: true, c1_3: false, c1_4: true };
+      let c1Hit = 0;
+      Object.entries(c1Ans).forEach(([id, expected]) => {
+        if (document.getElementById(id).checked === expected) c1Hit += 1;
+      });
+      sChk += c1Hit;
+      setFeedback('c1', c1Hit === 4, `得 ${c1Hit}/4 分。應勾選：(1)、(2)、(4)。（(3) 保持空隙可幫助空氣流通，有助燃燒。）`);
+
+      const c2Ans = { c2_1: true, c2_2: false, c2_3: true, c2_4: true, c2_5: true, c2_6: false };
+      let c2Hit = 0;
+      Object.entries(c2Ans).forEach(([id, expected]) => {
+        if (document.getElementById(id).checked === expected) c2Hit += 1;
+      });
+      sChk += c2Hit;
+      setFeedback('c2', c2Hit === 6, `得 ${c2Hit}/6 分。應勾選：(1)太陽方位、(3)日期、(4)時間、(5)太陽高度角。`);
+
+      const c3_1 = document.querySelector('input[name="c3_1"]:checked');
+      const ok3_1 = c3_1 && c3_1.value === 'A';
+      if (ok3_1) sChk += 2;
+      setFeedback('c3_1', ok3_1, '正確答案：A. 會冒泡並產生氣體（氧氣）。');
+
+      const c3_2 = document.querySelector('input[name="c3_2"]:checked');
+      const ok3_2 = c3_2 && c3_2.value === 'C';
+      if (ok3_2) sChk += 3;
+      setFeedback('c3_2', ok3_2, '正確答案：C. 劇烈燃燒（氧氣具助燃性）。');
+
+      const c4 = document.querySelector('input[name="c4"]:checked');
+      const ok4 = c4 && c4.value === '乙';
+      if (ok4) sChk += 3;
+      setFeedback('c4', ok4, '正確答案：<strong>乙</strong>（從仙后座延伸交點沿中央星往外算 5 倍距離處）。');
+
+      const c5_1 = document.querySelector('input[name="c5_1"]:checked');
+      const ok5_1 = c5_1 && c5_1.value === '甲';
+      if (ok5_1) sChk += 3;
+      setFeedback('c5_1', ok5_1, '正確答案：甲. 春季（圖中有獅子座、室女座、牧夫座組成的春季大三角）。');
+
+      const c5_2 = document.querySelector('input[name="c5_2"]:checked');
+      const ok5_2 = c5_2 && c5_2.value === '丁';
+      if (ok5_2) sChk += 3;
+      setFeedback('c5_2', ok5_2, '正確答案：丁. 北斗七星（春季夜晚大熊座的北斗七星位置高且明顯）。');
+
+      // 五、看圖表作答 (14)
+      let p1 = 0;
+      if (document.getElementById('g5_1_1').value === '甲') p1 += 1;
+      if (document.getElementById('g5_1_2').value.trim().replace('°', '') === '20') p1 += 1;
+      if (document.getElementById('g5_1_3').value === '下') p1 += 1;
+      sPic += p1;
+      setFeedback('g5_1', p1 === 3, `得 ${p1}/3 分。正確答案：(1) 甲、(2) 20 度、(3) 下午（影子朝東，表示太陽在西方）。`);
+
+      let p2 = 0;
+      const dStr = document.getElementById('g5_2_1').value.trim().replace(/\s+/g, '');
+      if (dStr === '6月20日' || dStr === '6/20') p2 += 1;
+      if (document.getElementById('g5_2_2').value === '夏至') p2 += 1;
+      if (document.getElementById('g5_2_3').value === '冬至') p2 += 1;
+      sPic += p2;
+      setFeedback('g5_2', p2 === 3, `得 ${p2}/3 分。正確答案：(1) 6月20日、(2) 夏至、(3) 冬至。`);
+
+      let p3 = 0;
+      const g5_3_1 = document.querySelector('input[name="g5_3_1"]:checked');
+      const g5_3_2 = document.querySelector('input[name="g5_3_2"]:checked');
+      if (g5_3_1 && g5_3_1.value === '4') p3 += 1;
+      if (g5_3_2 && g5_3_2.value === '4') p3 += 1;
+      sPic += p3;
+      setFeedback('g5_3', p3 === 2, `得 ${p3}/2 分。正確答案：(1) ④冬季（12時高度角43°最低）、(2) ④89°（6/15 接近夏至，中午高度角最高）。`);
+
+      let p4 = 0;
+      const g54Ans = {
+        g5_4_1_rise: 'A', g5_4_1_set: 'D',
+        g5_4_2_rise: 'B', g5_4_2_set: 'E',
+        g5_4_3_rise: 'C', g5_4_3_set: 'F'
+      };
+      Object.entries(g54Ans).forEach(([id, expected]) => {
+        if (document.getElementById(id).value === expected) p4 += 1;
+      });
+      sPic += p4;
+      setFeedback('g5_4', p4 === 6, `得 ${p4}/6 分。正確答案：春/秋分 A→D；夏至 B→E；冬至 C→F。`);
+
+      const total = sTF + sMC + sApp + sChk + sPic;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `是非題：${sTF}/30 ｜ 選擇題：${sMC}/20 ｜ 活用題：${sApp}/12 ｜ 勾選題：${sChk}/24 ｜ 看圖表：${sPic}/14`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => { el.checked = false; el.disabled = false; });
+      document.querySelectorAll('input[type="text"], select').forEach(el => {
+        if (!['student-class', 'student-no', 'student-name', 'parent-sign'].includes(el.id)) el.value = '';
+      });
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>
