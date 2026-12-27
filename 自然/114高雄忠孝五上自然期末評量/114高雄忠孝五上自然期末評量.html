@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高雄市鳳山區忠孝國民小學114學年度第一學期五年級自然與生活科技期末定期評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+    .option-card:has(input:disabled) {
+      cursor: default;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <!-- 試卷標題列 -->
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        高雄市鳳山區忠孝國民小學114學年度第一學期<br>五年級自然與生活科技期末定期評量
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：高雄市鳳山區忠孝國民小學考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>家長簽章：</span>
+          <input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="">
+        </div>
+      </div>
+    </header>
+
+    <!-- 成績看板（提交後顯示） -->
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">總分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試卷內容區 -->
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <!-- 底部操作按鈕 -->
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <!-- 版權聲明 -->
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目、圖表與內容取自「高雄市鳳山區忠孝國民小學114學年度第一學期五年級自然與生活科技期末定期評量」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // 圖片破圖提示處理函式
+    function imgTag(src, alt, maxW = 'max-w-md') {
+      return `<div class="my-3 flex flex-col items-center">
+        <img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm"
+             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+        <div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">
+          未找到圖檔：<code>${src}</code>（請將對應圖片與本 HTML 檔案放置於同一資料夾）
+        </div>
+      </div>`;
+    }
+
+    // 1. 試卷結構資料庫
+    const tfQuestions = [
+      { id: 'tf1', num: 1, text: '不同季節的夜晚，在同一時間、同一地點觀星，會看到不同的星星和星座。', ans: 'O', exp: '由於地球公轉，不同季節的夜晚在同一時間、同一地點看到的星座會不同。' },
+      { id: 'tf2', num: 2, text: '光年是指光連續移動一年的距離。', ans: 'O', exp: '光年是距離單位，代表光在一年中所行進的距離。' },
+      { id: 'tf3', num: 3, text: '太陽是宇宙中唯一一顆會自己發光發熱的恆星。', ans: 'X', exp: '宇宙中有非常多恆星，太陽只是其中一顆，並非唯一。' },
+      { id: 'tf4', num: 4, text: '行星是指自己不會發光且圍繞著恆星運轉的星體。', ans: 'O', exp: '行星本身不會發光，而是反射恆星的光並繞著恆星公轉。' },
+      { id: 'tf5', num: 5, text: '下雨天時我們可以利用天文軟體幫助我們模擬太陽的位置。', ans: 'O', exp: '天氣不佳無法戶外實測時，可使用天文軟體模擬不同時間地點的太陽位置。' },
+      { id: 'tf6', num: 6, text: '古人會把天上某個區域內一些較亮的相鄰星星，用假想的線條連接起來，組成各種圖案並命名，稱為星座。', ans: 'O', exp: '星座是人們將鄰近的亮星連線想像成各種圖案並命名的結果。' },
+      { id: 'tf7', num: 7, text: '星星的亮度用星等來表示，其中1等星最暗，6等星最亮。', ans: 'X', exp: '星等數字越小越亮，1等星比6等星亮。' },
+      { id: 'tf8', num: 8, text: '將燃燒中的蠟燭蓋上廣口瓶，燭火會馬上熄滅。', ans: 'X', exp: '廣口瓶內還有剩餘的氧氣，因此燭火會逐漸變小，過一段時間才會熄滅，不會馬上熄滅。' },
+      { id: 'tf9', num: 9, text: '森林大火時，開闢防火線的目的是利用「隔絕助燃物」的方法來滅火。', ans: 'X', exp: '開闢防火線是移除樹木等可燃物，屬於「移除可燃物」的滅火原理。' },
+      { id: 'tf10', num: 10, text: '可燃物超過一定的溫度後才會開始燃燒，這個溫度稱為燃點，每一種可燃物的燃點都相同。', ans: 'X', exp: '不同種類的可燃物，其燃點各不相同。' },
+      { id: 'tf11', num: 11, text: '做實驗時要有實驗組與對照組要做比較，與假設相符的為實驗組。', ans: 'X', exp: '實驗組是指刻意改變操縱變因（或接受實驗處理）的組別，對照組則是維持一般或基準條件作比較；不能以「是否符合假設」來定義實驗組。' },
+      { id: 'tf12', num: 12, text: '當我們對觀察到的現象感到好奇並提出問題後，可以先蒐集相關資料，再提出可用科學實驗驗證的假設。', ans: 'O', exp: '這是正確的科學探究步驟。' },
+      { id: 'tf13', num: 13, text: '保持乾燥、減少接觸水和空氣，都可以避免鐵製品生鏽。', ans: 'O', exp: '鐵生鏽需要水和氧氣，隔絕水或空氣可有效防鏽。' }
+    ];
+
+    const mcQuestions = [
+      { id: 'mc1', num: 1, text: '自然課時，老師帶大家到戶外量測太陽的位置，小菁這組量測結果如右圖，請問下列敘述何者錯誤？', img: '114高雄自然01.PNG', opts: ['這節自然課應該是在下午', '此時太陽的方位應該是西南方', '此時太陽高度角為70度', '量測時要注意吸管是否有與地面垂直。'], ans: 3, exp: '圖中影子朝東北方，代表太陽在西南方（下午）；吸管與光線夾角 70°，因此太陽高度角為 90° - 70° = 20°。' },
+      { id: 'mc2', num: 2, text: '根據下圖可發現一年四季太陽的高度角有什麼變化？', img: '114高雄自然02.PNG', opts: ['由小漸漸變大', '由大漸漸變小', '由小變大再變小', '由大變小再變大。'], ans: 3, exp: '依折線圖，同一時間從冬至、春/秋分到夏至高度角上升，之後再下降，呈由小變大再變小。' },
+      { id: 'mc3', num: 3, text: '有關星體的敘述下列何者正確？', opts: ['太陽系包含九大行星', '衛星不會自己發光發熱且繞著行星轉', '地球是太陽系中最大的行星', '水星是太陽系中距離太陽最遠的行星。'], ans: 2, exp: '太陽系為八大行星，最大行星是木星，最遠是海王星；衛星繞著行星轉且不會自己發光。' },
+      { id: 'mc4', num: 4, text: '有關北極星的敘述下列何者正確？', opts: ['北極星可以用來指引方向，是因為它非常亮', '北極星位於大熊座上', '在春夏時我們可以利用北斗七星尋找北極星', '我們有時無法看見北極星，這是因為它會慢慢移動到地平面下方。'], ans: 3, exp: '北極星是2等星不算最亮，位於小熊座；在臺灣北極星終年位於北方天空，不會落到地平面下。' },
+      { id: 'mc5', num: 5, text: '下列何者不屬於可燃物？', opts: ['木材', '石頭', '紙張', '酒精。'], ans: 2, exp: '石頭不可燃燒，不屬於可燃物。' },
+      { id: 'mc6', num: 6, text: '關於空氣的敘述下列何者正確？', opts: ['約有78%氮氣、21%氧氣', '二氧化碳會填裝在食品包裝中，可以避免食品壞掉', '酵母菌發酵會產生氧氣', '氮氣可以幫助燃燒。'], ans: 1, exp: '食品包裝常用氮氣防潮保鮮；酵母菌發酵產生二氧化碳；氧氣才有助燃性。' },
+      { id: 'mc7', num: 7, text: '將切碎的金針菇和雙氧水混合後，會產生下列哪一個現象？', opts: ['產生許多氣泡', '起火燃燒', '產生黃色的煙霧', '廣口瓶摸起來冰冰的。'], ans: 1, exp: '金針菇中的酵素會加速雙氧水分解產生氧氣，因此會冒出許多氣泡。' },
+      { id: 'mc8', num: 8, text: '進行「鋼絲絨球生鏽」實驗時，假設「酸」會影響鐵製品生鏽，下列哪一個因素是屬於「操作變因」？', opts: ['蓋緊杯口的時間', '浸泡鋼絲絨球的液體', '鋼絲絨球的新舊', '以上皆是。'], ans: 2, exp: '假設酸會影響生鏽，因此唯一改變的因素（操作變因）是浸泡的液體（是否為酸性）。' },
+      { id: 'mc9', num: 9, text: '將點燃的線香伸入裝有雙氧水跟金針菇的廣口瓶中，線香的燃燒情形有什麼變化？', opts: ['馬上熄滅', '沒有變化', '劇烈燃燒', '火焰忽明忽暗。'], ans: 3, exp: '瓶內產生大量氧氣，氧氣具有助燃性，會使線香劇烈燃燒。' },
+      { id: 'mc10', num: 10, text: '秉杋班上進行分組烤肉，老師請同學觀察兩組木炭的擺放方式，如圖所示。哪一組木炭的擺放方式，最容易又有效率地讓木炭燃燒？', img: '114高雄自然03.PNG', opts: ['第一組，因為木炭堆得很緊密', '第一組，因為木炭數量較多', '第二組，因為木炭之間有空隙，空氣容易流通', '第二組，因為木炭比較粗。'], ans: 3, exp: '木炭之間留有空隙，空氣（氧氣）容易流通，燃燒較旺盛。' },
+      { id: 'mc11', num: 11, text: '下列滅火的方式何者屬於降低溫度，使其無法達到燃點？', opts: ['建築物之間設置防火巷', '噴灑大量的水', '將木炭移走', '烤肉結束後，用土蓋住火。'], ans: 2, exp: '噴水可以吸收熱量，降低溫度至燃點以下。' },
+      { id: 'mc12', num: 12, text: '有關火災的預防下列敘述何者錯誤？', opts: ['遵守人離火熄的原則', '常清除抽油煙機的油汙', '延長線上不再串接延長線', '防火巷堆放回收物。'], ans: 4, exp: '防火巷必須保持淨空，不可堆放回收物或雜物。' },
+      { id: 'mc13', num: 13, text: '媽媽準備晚餐時油鍋不慎起火，請問媽媽第一時間應該怎麼處理較好？', opts: ['拿濕抹布蓋上', '澆水降溫', '將鍋子移到戶外', '蓋上鍋蓋'], ans: 4, exp: '油鍋起火切勿澆水，應立即蓋上鍋蓋隔絕空氣（氧氣）並關閉火源。' },
+      { id: 'mc14', num: 14, text: '下列哪一個現象不是鐵釘生鏽後會產生的變化？', opts: ['鐵釘變成棕色', '摸起來變得粗粗的', '用手剝會有鐵屑掉落', '鐵釘變光滑了。'], ans: 4, exp: '鐵釘生鏽後表面會變得粗糙、剝落鐵屑並呈現紅棕色，不會變光滑。' },
+      { id: 'mc15', num: 15, text: '下列何者無法防止鐵生鏽？', opts: ['鐵欄杆塗油漆', '擦乾剪刀上的水', '物體表面鍍上一層鋅', '將螺絲釘放入水中。'], ans: 4, exp: '將螺絲釘放入水中會接觸水分與水中溶氧，反而容易生鏽。' },
+      { id: 'mc16', num: 16, text: '請問下圖中的「甲」是哪一種氣體？', img: '114高雄自然04.PNG', opts: ['氫氣', '二氧化碳', '氧氣', '氮氣。'], ans: 3, exp: '蠟燭燃燒與鐵生鏽兩者都需要「氧氣」。' },
+      { id: 'mc17', num: 17, text: '鈺允拿了三個大小相同的鋼絲絨球，分別放入相同大小的塑膠杯當中，一個滴入清水，一個滴入醋，另一個則保持乾燥，並用杯蓋將杯口封住，過一段時間後觀察鋼絲絨球生鏽的情形，請問哪一個鋼絲絨球生鏽的程度最嚴重？', img: '114高雄自然05.PNG', opts: ['滴醋', '滴水', '無滴水', '一樣嚴重。'], ans: 1, exp: '酸性水溶液（醋）會加速鐵製品生鏽，因此滴醋的生鏽最嚴重。' },
+      { id: 'mc18', num: 18, text: '承上題，這個實驗的應變變因是什麼？', opts: ['滴入的液體種類', '鋼絲絨球的大小', '實驗的地點', '鋼絲絨球生鏽的情形。'], ans: 4, exp: '應變變因是實驗中要觀察並比較的結果，即「鋼絲絨球生鏽的情形」。' },
+      { id: 'mc19', num: 19, text: '下列關於「空氣對物質燃燒的影響」實驗的敘述，哪一項是不正確的？', opts: ['空氣是否流通，屬於操縱變因', '蠟燭的粗細、長短與點燃的時間屬於控制變因', '蠟燭燃燒的情形屬於應變變因', '實驗時一次只能改變一個變因，也就是控制變因。'], ans: 4, exp: '實驗時一次只能改變一個變因，該變因稱為「操縱變因（操作變因）」，而非控制變因。' },
+      { id: 'mc20', num: 20, text: '讓鋼絲絨球在密封的瓶子內生鏽一段時間，然後將點燃的蠟燭伸進瓶中，燭火會產生什麼樣的變化？', opts: ['燃燒更旺盛', '立刻熄滅', '沒有變化', '蠟燭也生鏽了。'], ans: 2, exp: '鋼絲絨球生鏽會消耗瓶內的氧氣，因此點燃的蠟燭伸入後會因缺氧而立刻熄滅。' }
+    ];
+
+    const readingQuestions = [
+      { id: 'rd1', num: 1, group: 1, text: '依照文章內容，下列哪一個步驟順序是正確的？', opts: ['放乾草→固定枯枝→彎曲竹條拉動繩子', '彎曲竹條並繫繩→固定枯枝→準備鑽板與乾草→拉動繩子', '固定枯枝→拉動繩子→準備鑽板→放乾草', '拉動繩子→彎曲竹條固定枯枝→放乾草'], ans: 2, exp: '文章依序描述：彎曲竹條兩端繫繩→枯枝固定於繩中央→準備鑽孔木板與乾草→雙手拉動繩子旋轉。' },
+      { id: 'rd2', num: 2, group: 1, text: '如果拉動繩子的速度不夠快，最可能出現的結果是什麼？', opts: ['枯枝會折斷', '乾草會變濕', '摩擦產生的熱量不足，無法生火', '鑽孔會變大。'], ans: 3, exp: '需要快速旋轉產生足夠熱能，速度不夠快會導致熱量不足無法達到燃點。' },
+      { id: 'rd3', num: 3, group: 1, text: '在鑽孔旁邊放置乾草的主要原因是什麼？', opts: ['讓木板變軟', '增加摩擦力', '裝飾用', '容易被點燃。'], ans: 4, exp: '文中提到：「鑽孔旁會放置乾草，作為最先被點燃的材料。」' },
+      { id: 'rd4', num: 4, group: 2, text: '根據文章內容，下列哪一項最符合彗星彗核的組成？', opts: ['由水冰、氨、甲烷等冰凍物質，以及岩石和塵埃所組成', '主要由氣體構成，沒有固體物質', '由金屬與高溫熔融岩石組成', '由火焰與氣體混合形成。'], ans: 1, exp: '文中第二段明確指出彗核內含水冰、氨、甲烷等冰凍物質，以及岩石和塵埃。' },
+      { id: 'rd5', num: 5, group: 2, text: '彗尾通常會形成在下列哪一個方向？', opts: ['朝向太陽的方向', '環繞彗星四周', '背離太陽的方向', '指向地球的方向。'], ans: 3, exp: '太陽風和太陽輻射會將氣體與塵埃推向背離太陽的方向，形成彗尾。' },
+      { id: 'rd6', num: 6, group: 2, text: '文章中提到，大多數彗星的軌道具有下列哪一項特徵？', opts: ['以圓形軌道繞地球運行', '以偏心率較高的橢圓形軌道繞太陽運行', '沿直線通過太陽系後消失', '只在接近太陽時才開始運行。'], ans: 2, exp: '文中第四段提到大多數彗星以偏心率較高的橢圓形軌道繞行太陽。' },
+      { id: 'rd7', num: 7, group: 2, text: '下列關於彗星與流星的敘述，何者正確？', opts: ['彗星與流星都是繞太陽運行的天體', '流星是彗星靠近地球時的樣子', '彗星是繞太陽運行的天體，流星是進入地球大氣層的發光現象', '彗星只會在白天出現，流星只在夜晚出現。'], ans: 3, exp: '彗星是繞太陽運行的天體，流星是太空小石塊進入地球大氣層摩擦發光的現象。' }
+    ];
+
+    const circNums = ['①', '②', '③', '④'];
+
+    function renderExam() {
+      const container = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、是非題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          一、是非題，對的畫○、錯的打X（每題2分，共26分）
+        </h2>
+        <div class="space-y-4">`;
+      tfQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800">
+              <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+            </p>
+            <div class="flex items-center gap-3 shrink-0">
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg text-slate-700 hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="O" class="hidden"> ○
+              </label>
+              <label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg text-slate-700 hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="X" class="hidden"> X
+              </label>
+            </div>
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、選擇題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          二、選擇題（每題2分，共40分）
+        </h2>
+        <div class="space-y-5">`;
+      mcQuestions.forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800 mb-3">
+            <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+          </p>
+          ${q.img ? imgTag(q.img, `第${q.num}題附圖`) : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">`;
+        q.opts.forEach((opt, i) => {
+          html += `<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400 transition">
+            <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+            <span class="text-base leading-snug"><span class="font-bold mr-1">${circNums[i]}</span>${opt}</span>
+          </label>`;
+        });
+        html += `</div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、題組題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          三、題組題（依標示配分，共20分）
+        </h2>
+        <div class="space-y-6">`;
+
+      // 題組 1
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium leading-relaxed">
+          <span class="font-bold">1.</span> 品澔測量四個季節的太陽位置變化並記錄在下表中，請你依據表中的資料回答問題。
+        </p>
+        ${imgTag('114高雄自然06.PNG', '嘉義地區四季太陽位置觀測紀錄表', 'max-w-2xl')}
+
+        <div class="space-y-3 text-base">
+          <div id="card-g1-1">
+            (1) 冬至9時太陽的方位是（<input type="text" id="g1_dir" class="w-20 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）方，高度角（<input type="text" id="g1_ang" class="w-16 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）度。
+            <div id="fb-g1-1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g1-2">
+            (2) 不同季節同一時間（<select id="g1_min" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+              <option value="">請選擇</option><option value="春分">春分</option><option value="夏至">夏至</option><option value="秋分">秋分</option><option value="冬至">冬至</option>
+            </select>）的太陽高度角最小。（選填春分、夏至、秋分或冬至）
+            <div id="fb-g1-2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g1-3">
+            (3) 同一天中太陽的高度角於（<input type="text" id="g1_maxtime" class="w-20 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）時最大。
+            <div id="fb-g1-3" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g1-4">
+            (4)（<select id="g1_short" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+              <option value="">請選擇</option><option value="春分">春分</option><option value="夏至">夏至</option><option value="秋分">秋分</option><option value="冬至">冬至</option>
+            </select>）日出最晚，日落最早，晝短夜長。（選填春分、夏至、秋分或冬至）
+            <div id="fb-g1-4" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </div>`;
+
+      // 題組 2
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium leading-relaxed">
+          <span class="font-bold">2.</span> 右圖是嘉義地區一年四季代表日太陽運行軌跡圖，請看圖回答下列問題：
+        </p>
+        ${imgTag('114高雄自然07.PNG', '嘉義地區一年四季代表日太陽運行軌跡圖')}
+        <div class="space-y-3 text-base">
+          <div id="card-g2-1">
+            (1) 春分、夏至、秋分、冬至，這四天中，哪一天太陽在空中運行的時間最長？（<select id="g2_longest" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+              <option value="">請選擇</option><option value="春分">春分</option><option value="夏至">夏至</option><option value="秋分">秋分</option><option value="冬至">冬至</option>
+            </select>）。
+            <div id="fb-g2-1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g2-2">
+            (2) 夏至時，日出方位在（<input type="text" id="g2_rise" class="w-20 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）方，中午太陽高度角（<select id="g2_deg" class="border border-slate-300 rounded px-2 py-0.5 bg-white">
+              <option value="">請選擇</option><option value="大於">大於</option><option value="等於">等於</option><option value="小於">小於</option>
+            </select>）90°（填大於、等於或小於），日落方位在（<input type="text" id="g2_set" class="w-20 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）方。
+            <div id="fb-g2-2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </div>`;
+
+      // 題組 3
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium leading-relaxed">
+          <span class="font-bold">3.</span> 請根據下圖回答問題：
+        </p>
+        ${imgTag('114高雄自然08.PNG', '尋找北極星附圖')}
+        <div class="space-y-3 text-base">
+          <div id="card-g3-1">
+            (1) 北極星最有可能是哪一顆？請在（ ）內打√。（1分）
+            <div class="flex flex-wrap gap-4 mt-2">
+              <label class="option-card flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-slate-300 bg-white cursor-pointer">
+                <input type="radio" name="g3_star" value="甲" class="accent-blue-600"> 甲
+              </label>
+              <label class="option-card flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-slate-300 bg-white cursor-pointer">
+                <input type="radio" name="g3_star" value="乙" class="accent-blue-600"> 乙
+              </label>
+              <label class="option-card flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-slate-300 bg-white cursor-pointer">
+                <input type="radio" name="g3_star" value="丙" class="accent-blue-600"> 丙
+              </label>
+            </div>
+            <div id="fb-g3-1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g3-2">
+            (2) 上圖是利用（<input type="text" id="g3_const" class="w-24 border-b-2 border-slate-400 text-center bg-transparent focus:border-blue-600 focus:outline-none">）座來尋找北極星。（2分）
+            <div id="fb-g3-2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </div>`;
+
+      // 題組 4
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium leading-relaxed">
+          <span class="font-bold">4.</span> 請根據下列四季星空圖回答問題：（每題2分）
+        </p>
+        <div>
+          ${imgTag('114高雄自然09.PNG', '四季星空圖', 'max-w-2xl')}
+        </div>
+        <div class="space-y-4 text-base">
+          <div id="card-g4-1" class="p-3 bg-white rounded-lg border border-slate-200">
+            <p class="mb-2">(1) 星亨在夏至這天與家人去山上觀星，請問下列哪個不是他能看到的主要星座？</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${['天蠍座', '天琴座', '大犬座', '天鵝座'].map((o, i) => `
+                <label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer">
+                  <input type="radio" name="g4_q1" value="${i + 1}" class="accent-blue-600"> ${circNums[i]}${o}
+                </label>`).join('')}
+            </div>
+            <div id="fb-g4-1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+          <div id="card-g4-2" class="p-3 bg-white rounded-lg border border-slate-200">
+            <p class="mb-2">(2) 請問左上圖是什麼季節的星空？</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${['春', '夏', '秋', '冬'].map((o, i) => `
+                <label class="option-card flex items-center gap-2 p-2 rounded border border-slate-200 cursor-pointer">
+                  <input type="radio" name="g4_q2" value="${i + 1}" class="accent-blue-600"> ${circNums[i]}${o}
+                </label>`).join('')}
+            </div>
+            <div id="fb-g4-2" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+          </div>
+        </div>
+      </div>`;
+
+      // 題組 5
+      html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+        <p class="text-base sm:text-lg font-medium leading-relaxed">
+          <span class="font-bold">5.</span> 右圖是在同一個地點、不同季節的日出示意圖，請根據太陽的方位，排列出春、夏、秋、冬的順序。（請填入代號）
+        </p>
+        ${imgTag('114高雄自然10.PNG', '不同季節日出示意圖')}
+        <div id="card-g5" class="flex flex-wrap items-center justify-center gap-3 text-base sm:text-lg font-bold bg-white p-4 rounded-xl border border-slate-200">
+          <label class="flex items-center gap-1.5">春：
+            <select id="g5_1" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
+              <option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+            </select>
+          </label>
+          <span>→</span>
+          <label class="flex items-center gap-1.5">夏：
+            <select id="g5_2" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
+              <option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+            </select>
+          </label>
+          <span>→</span>
+          <label class="flex items-center gap-1.5">秋：
+            <select id="g5_3" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
+              <option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+            </select>
+          </label>
+          <span>→</span>
+          <label class="flex items-center gap-1.5">冬：
+            <select id="g5_4" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white">
+              <option value="">請選擇</option><option value="甲">甲</option><option value="乙">乙</option><option value="丙">丙</option>
+            </select>
+          </label>
+        </div>
+        <div id="fb-g5" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div>
+      </div>`;
+
+      html += `</div></section>`;
+
+      // 四、閱讀題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-4">
+          四、閱讀題（每題2分，共14分）
+        </h2>
+        <div class="space-y-6">
+          <!-- 文章一 -->
+          ${imgTag('114高雄自然11.PNG', '弓弦鑽木法操作示意圖', 'max-w-md')}
+          <div class="p-5 sm:p-6 rounded-xl bg-amber-50/70 border border-amber-200 text-base sm:text-lg leading-loose text-slate-800 space-y-3">
+            <p>假日時，家豪到博物館參觀展覽，認識了古人在沒有現代爐具時所使用的生火方式。其中，「弓弦鑽木法」是一種需要耐心與技巧的方法。</p>
+            <p>操作時，首先要準備一根可以彎曲的竹條，在竹條兩端鑽孔並繫上繩子，使竹條呈現弓形。接著，將一根堅硬的枯枝固定在繩子的中央，作為主要旋轉的鑽木工具。</p>
+            <p>在枯枝的下方，必須放置一塊較軟的木板，並在木板中央挖一個小孔，讓枯枝前端能持續在孔中旋轉。為了讓火更容易產生，鑽孔旁會放置乾草，作為最先被點燃的材料。</p>
+            <p>最後，透過雙手來回拉動繩子，使枯枝快速旋轉。枯枝前端與木板長時間摩擦後，會產生大量熱能，當溫度足夠高時，鑽孔周圍的木屑與乾草便可能被引燃，完成生火。</p>
+            <p>這種生火方式不僅需要正確的材料選擇，也考驗操作者是否能掌握速度與持續力，才能成功生火。</p>
+          </div>
+          <div class="space-y-4">`;
+      readingQuestions.filter(q => q.group === 1).forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800 mb-3">
+            <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+          </p>
+          <div class="grid grid-cols-1 gap-2">`;
+        q.opts.forEach((opt, i) => {
+          html += `<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400 transition">
+            <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+            <span class="text-base leading-snug"><span class="font-bold mr-1">${circNums[i]}</span>${opt}</span>
+          </label>`;
+        });
+        html += `</div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+
+      html += `</div>
+          <!-- 文章二 -->
+          <div class="p-5 sm:p-6 rounded-xl bg-indigo-50/70 border border-indigo-200 text-base sm:text-lg leading-loose text-slate-800 space-y-3 mt-8">
+            <p>彗星是一種太陽系中的小天體，主要由冰、塵埃和岩石所組成，會沿著固定的軌道繞著太陽運行。由於外觀常出現長長的尾巴，因此俗稱為「掃把星」。</p>
+            <p>彗星的中心稱為彗核，內含水冰、氨、甲烷等冰凍物質，以及岩石和塵埃。當彗星遠離太陽時，外觀並不明顯；但當彗星逐漸接近太陽時，受到太陽熱能的影響，彗核中的冰會直接由固態變成氣態，並釋放出夾帶塵埃的氣體，形成包圍彗核的一層模糊大氣層，稱為彗髮。</p>
+            <p>隨著彗星距離太陽越來越近，太陽風和太陽輻射會將彗髮中的氣體與塵埃推向背離太陽的方向，形成長長的彗尾。彗尾的長度有時可達數百萬公里，因此在夜空中容易被觀察到。</p>
+            <p>大多數彗星都以偏心率較高的橢圓形軌道繞行太陽，表示它們大部分時間位於遠離太陽的區域。依照繞行太陽一圈所需的時間長短，可將彗星分為短週期彗星與長週期彗星。其中，著名的哈雷彗星大約每76年會回到太陽附近一次。</p>
+            <p>需要注意的是，彗星與流星並不相同。彗星是繞著太陽運行的天體，而流星則是太空中的小石塊進入地球大氣層時，因摩擦而發光的現象。</p>
+          </div>
+          <div class="space-y-4">`;
+      readingQuestions.filter(q => q.group === 2).forEach(q => {
+        html += `<div id="card-${q.id}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 transition">
+          <p class="text-base sm:text-lg font-medium leading-relaxed text-slate-800 mb-3">
+            <span class="font-bold text-slate-900 mr-1">${q.num}.</span>${q.text}
+          </p>
+          <div class="grid grid-cols-1 gap-2">`;
+        q.opts.forEach((opt, i) => {
+          html += `<label class="option-card flex items-start gap-2.5 p-3 rounded-lg border-2 border-slate-200 bg-white cursor-pointer hover:border-blue-400 transition">
+            <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+            <span class="text-base leading-snug"><span class="font-bold mr-1">${circNums[i]}</span>${opt}</span>
+          </label>`;
+        });
+        html += `</div>
+          <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
+        </div>`;
+      });
+
+      html += `</div></div></section>`;
+      container.innerHTML = html;
+    }
+
+    function setFeedback(id, isCorrect, text) {
+      const fb = document.getElementById(`fb-${id}`);
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+      fb.classList.add('border', isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'text-emerald-800' : 'text-rose-800', isCorrect ? 'border-emerald-200' : 'border-rose-200');
+      fb.innerHTML = (isCorrect ? '✓ 答對了！ ' : '✗ 答錯了。 ') + text;
+    }
+
+    function gradeExam() {
+      let sTF = 0, sMC = 0, sGroup = 0, sRead = 0;
+
+      // 批改是非題 (26分)
+      tfQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) sTF += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${q.ans === 'O' ? '○' : 'X'}</strong>。${q.exp}`);
+      });
+
+      // 批改選擇題 (40分)
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sMC += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans - 1]} ${q.opts[q.ans - 1]}</strong>。${q.exp}`);
+      });
+
+      // 批改題組題 (共20分)
+      // 題組 1 (4分)
+      const g1_dir = document.getElementById('g1_dir').value.trim();
+      const g1_ang = document.getElementById('g1_ang').value.trim();
+      const ok1_1 = (g1_dir === '東南' || g1_dir === '東偏南') && g1_ang === '27';
+      if (ok1_1) sGroup += 1;
+      setFeedback('g1-1', ok1_1, '正確答案：東南（方）、27（度）。（依表格冬至9時資料）');
+
+      const g1_min = document.getElementById('g1_min').value;
+      const ok1_2 = g1_min === '冬至';
+      if (ok1_2) sGroup += 1;
+      setFeedback('g1-2', ok1_2, '正確答案：冬至。');
+
+      const g1_maxtime = document.getElementById('g1_maxtime').value.trim();
+      const ok1_3 = g1_maxtime === '12' || g1_maxtime === '中午' || g1_maxtime === '中午12';
+      if (ok1_3) sGroup += 1;
+      setFeedback('g1-3', ok1_3, '正確答案：12（時）。');
+
+      const g1_short = document.getElementById('g1_short').value;
+      const ok1_4 = g1_short === '冬至';
+      if (ok1_4) sGroup += 1;
+      setFeedback('g1-4', ok1_4, '正確答案：冬至。（日出6:36最晚，日落17:17最早）');
+
+      // 題組 2 (4分)
+      const g2_longest = document.getElementById('g2_longest').value;
+      const ok2_1 = g2_longest === '夏至';
+      if (ok2_1) sGroup += 1;
+      setFeedback('g2-1', ok2_1, '正確答案：夏至。');
+
+      const g2_rise = document.getElementById('g2_rise').value.trim();
+      const g2_deg = document.getElementById('g2_deg').value;
+      const g2_set = document.getElementById('g2_set').value.trim();
+      const ok2_2 = (g2_rise === '東北' || g2_rise === '東偏北') && g2_deg === '等於' && (g2_set === '西北' || g2_set === '西偏北');
+      if (ok2_2) sGroup += 3;
+      setFeedback('g2-2', ok2_2, '正確答案：東偏北（東北）方、等於 90°、西偏北（西北）方。');
+
+      // 題組 3 (3分)
+      const g3_star = document.querySelector('input[name="g3_star"]:checked');
+      const ok3_1 = g3_star && g3_star.value === '乙';
+      if (ok3_1) sGroup += 1;
+      setFeedback('g3-1', ok3_1, '正確答案：乙。（將仙后座外側兩段連線延伸交於一點，再從交點連向中間星並延伸約 5 倍距離，即可找到北極星）');
+
+      const g3_const = document.getElementById('g3_const').value.trim();
+      const ok3_2 = g3_const.includes('仙后');
+      if (ok3_2) sGroup += 2;
+      setFeedback('g3-2', ok3_2, '正確答案：仙后（座）。');
+
+      // 題組 4 (4分)
+      const g4_q1 = document.querySelector('input[name="g4_q1"]:checked');
+      const ok4_1 = g4_q1 && parseInt(g4_q1.value) === 3;
+      if (ok4_1) sGroup += 2;
+      setFeedback('g4-1', ok4_1, '正確答案：③大犬座。（大犬座為冬季星座）');
+
+      const g4_q2 = document.querySelector('input[name="g4_q2"]:checked');
+      const ok4_2 = g4_q2 && parseInt(g4_q2.value) === 1;
+      if (ok4_2) sGroup += 2;
+      setFeedback('g4-2', ok4_2, '正確答案：①春。（左上圖有室女座、牧夫座、獅子座與大熊座，為春季星空）');
+
+      // 題組 5 (5分)
+      const g5_arr = [1, 2, 3, 4].map(i => document.getElementById(`g5_${i}`).value);
+      const ok5 = g5_arr[0] === '乙' && g5_arr[1] === '甲' && g5_arr[2] === '乙' && g5_arr[3] === '丙';
+      if (ok5) sGroup += 5;
+      setFeedback('g5', ok5, '正確答案：乙（春分，正東）→ 甲（夏至，東偏北）→ 乙（秋分，正東）→ 丙（冬至，東偏南）。');
+
+      // 批改閱讀題 (14分)
+      readingQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && parseInt(sel.value) === q.ans;
+        if (ok) sRead += 2;
+        setFeedback(q.id, ok, `正確答案：<strong>${circNums[q.ans - 1]} ${q.opts[q.ans - 1]}</strong>。${q.exp}`);
+      });
+
+      const total = sTF + sMC + sGroup + sRead;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `是非題：${sTF}/26 ｜ 選擇題：${sMC}/40 ｜ 題組題：${sGroup}/20 ｜ 閱讀題：${sRead}/14`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      if (!confirm('確定要清除所有作答內容並重新開始嗎？')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; el.disabled = false; });
+      document.querySelectorAll('input[type="text"], select').forEach(el => {
+        if (!['student-class', 'student-no', 'student-name', 'parent-sign'].includes(el.id)) el.value = '';
+      });
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>
