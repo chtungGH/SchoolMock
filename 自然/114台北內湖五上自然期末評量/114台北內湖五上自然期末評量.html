@@ -137,13 +137,13 @@
       polaris: [287.4, 170.2]
     };
 
-    // 題目 8（A方案：畫直線 + 快捷標示）狀態
-    let polarisTool = 'line'; // 'line' | 'unit' | 'mult' | 'polaris'
+    // 題目 8（A方案：畫直線 + 設定單位長 + 動態顯示倍數）狀態
+    let polarisTool = 'line'; // 'line' | 'unit' | 'polaris'
     let userLines = [];       // [{x1, y1, x2, y2}, ...]
     let draftLine = null;     // {x1, y1, x2, y2} | null
+    let unitLine = null;      // {x1, y1, x2, y2} | null（1 單位長線段）
+    let draftUnitLine = null; // {x1, y1, x2, y2} | null
     let userLabels = {
-      unit: null,    // {x, y}
-      mult: null,    // {x, y}
       polaris: null  // {x, y}
     };
     let polarisGraded = false;
@@ -415,13 +415,13 @@
         <div id="fb-f7" class="hidden p-3 rounded-lg text-sm font-medium space-y-1"></div>
       </div>`;
 
-      // 填填看 8（A方案：畫直線 + 快捷標示，共3分）
+      // 填填看 8（A方案：畫直線 + 設定單位長 + 動態顯示倍數，共3分）
       html += `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
         <p class="text-base sm:text-lg font-medium">
           <span class="font-bold">8.</span> 請用仙后座畫出北極星的位置（需標出單位長、倍數及北極星位置名稱，方向錯誤即全錯，共3分）：
         </p>
         <p class="text-sm text-slate-600 leading-relaxed">
-          請使用下方工具列在圖片上作圖：先用<strong>「畫直線」</strong>拖曳拉出延伸線，再分別切換<strong>「標『單位長』」</strong>、<strong>「標『5倍』」</strong>、<strong>「標『北極星』」</strong>點擊圖上適當位置標示。
+          請使用下方工具列在圖片上作圖：先用<strong>「畫直線」</strong>拖曳找出延伸交點，再用<strong>「設定單位長」</strong>拖曳標出 1 單位長；之後拉出延伸線時會<strong>自動顯示相對於單位長的倍數</strong>，最後用<strong>「標『北極星』」</strong>點出位置。
         </p>
         <!-- 工具列 -->
         <div class="flex flex-wrap items-center gap-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm no-print">
@@ -431,11 +431,7 @@
           </button>
           <button type="button" id="tool-unit" onclick="setPolarisTool('unit')"
                   class="px-3 py-1.5 rounded-lg text-sm font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-amber-400">
-            📐 標「單位長」
-          </button>
-          <button type="button" id="tool-mult" onclick="setPolarisTool('mult')"
-                  class="px-3 py-1.5 rounded-lg text-sm font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-purple-400">
-            ✖️ 標「5倍」
+            📐 設定單位長
           </button>
           <button type="button" id="tool-polaris" onclick="setPolarisTool('polaris')"
                   class="px-3 py-1.5 rounded-lg text-sm font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-blue-400">
@@ -462,7 +458,7 @@
           <div id="polaris-missing" class="hidden w-full max-w-2xl p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center mt-2">
             未找到圖檔：<code>114年台北內湖國小自然01.PNG</code>
           </div>
-          <p id="polaris-status" class="text-xs text-slate-500 mt-2">目前工具：畫直線（在圖上按住拖曳即可畫線）｜已畫 0 條線｜標示：尚未放置</p>
+          <p id="polaris-status" class="text-xs text-slate-500 mt-2">目前工具：畫直線（在圖上按住拖曳即可畫線）｜單位長：尚未設定｜已畫 0 條線｜北極星：尚未標記</p>
         </div>
         <div id="fb-f8" class="hidden p-3 rounded-lg text-sm font-medium"></div>
       </div>`;
@@ -487,29 +483,46 @@
           svg.setPointerCapture(e.pointerId);
           draftLine = { x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
           drawPolarisOverlay(polarisGraded);
+        } else if (polarisTool === 'unit') {
+          svg.setPointerCapture(e.pointerId);
+          draftUnitLine = { x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+          drawPolarisOverlay(polarisGraded);
         } else {
-          userLabels[polarisTool] = { x: pt.x, y: pt.y };
+          userLabels.polaris = { x: pt.x, y: pt.y };
           drawPolarisOverlay(polarisGraded);
           updatePolarisStatus();
         }
       });
 
       svg.addEventListener('pointermove', (e) => {
-        if (!draftLine) return;
+        if (!draftLine && !draftUnitLine) return;
         e.preventDefault();
         const pt = getSvgCoords(e);
-        draftLine.x2 = pt.x;
-        draftLine.y2 = pt.y;
+        if (draftLine) {
+          draftLine.x2 = pt.x;
+          draftLine.y2 = pt.y;
+        } else if (draftUnitLine) {
+          draftUnitLine.x2 = pt.x;
+          draftUnitLine.y2 = pt.y;
+        }
         drawPolarisOverlay(polarisGraded);
       });
 
-      const finishDraftLine = (e) => {
-        if (!draftLine) return;
-        const len = Math.hypot(draftLine.x2 - draftLine.x1, draftLine.y2 - draftLine.y1);
-        if (len >= 8) {
-          userLines.push({ ...draftLine });
+      const finishDraft = (e) => {
+        if (draftLine) {
+          const len = Math.hypot(draftLine.x2 - draftLine.x1, draftLine.y2 - draftLine.y1);
+          if (len >= 8) {
+            userLines.push({ ...draftLine });
+          }
+          draftLine = null;
         }
-        draftLine = null;
+        if (draftUnitLine) {
+          const len = Math.hypot(draftUnitLine.x2 - draftUnitLine.x1, draftUnitLine.y2 - draftUnitLine.y1);
+          if (len >= 10) {
+            unitLine = { ...draftUnitLine };
+          }
+          draftUnitLine = null;
+        }
         if (e && svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
           svg.releasePointerCapture(e.pointerId);
         }
@@ -517,8 +530,12 @@
         updatePolarisStatus();
       };
 
-      svg.addEventListener('pointerup', finishDraftLine);
-      svg.addEventListener('pointercancel', finishDraftLine);
+      svg.addEventListener('pointerup', finishDraft);
+      svg.addEventListener('pointercancel', finishDraft);
+    }
+
+    function lineLen(l) {
+      return Math.hypot(l.x2 - l.x1, l.y2 - l.y1);
     }
 
     function setPolarisTool(tool) {
@@ -526,13 +543,12 @@
       const styles = {
         line: ['bg-blue-600', 'text-white', 'border-blue-600', 'shadow-sm'],
         unit: ['bg-amber-500', 'text-white', 'border-amber-500', 'shadow-sm'],
-        mult: ['bg-purple-600', 'text-white', 'border-purple-600', 'shadow-sm'],
         polaris: ['bg-blue-600', 'text-white', 'border-blue-600', 'shadow-sm']
       };
-      ['line', 'unit', 'mult', 'polaris'].forEach(t => {
+      ['line', 'unit', 'polaris'].forEach(t => {
         const btn = document.getElementById(`tool-${t}`);
         if (!btn) return;
-        btn.classList.remove('bg-blue-600', 'bg-amber-500', 'bg-purple-600', 'text-white', 'border-blue-600', 'border-amber-500', 'border-purple-600', 'shadow-sm');
+        btn.classList.remove('bg-blue-600', 'bg-amber-500', 'text-white', 'border-blue-600', 'border-amber-500', 'shadow-sm');
         btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
         if (t === tool) {
           btn.classList.add(...styles[t]);
@@ -545,17 +561,14 @@
 
     function updatePolarisStatus() {
       const toolNames = {
-        line: '畫直線（在圖上按住拖曳即可畫線）',
-        unit: '標「單位長」（點擊圖上要標示的位置）',
-        mult: '標「5倍」（點擊圖上要標示的位置）',
+        line: '畫直線（按住拖曳；若已設單位長將自動顯示倍數）',
+        unit: '設定單位長（在圖上按住拖曳一段距離作為 1 單位長）',
         polaris: '標「北極星」（點擊圖上北極星位置）'
       };
-      const placed = [];
-      if (userLabels.unit) placed.push('單位長');
-      if (userLabels.mult) placed.push('5倍');
-      if (userLabels.polaris) placed.push('北極星');
+      const uLen = unitLine ? `${Math.round(lineLen(unitLine))} px` : '尚未設定';
+      const pText = userLabels.polaris ? '已標記' : '尚未標記';
       document.getElementById('polaris-status').textContent =
-        `目前工具：${toolNames[polarisTool]}｜已畫 ${userLines.length} 條線｜已標示：${placed.length ? placed.join('、') : '尚未放置'}`;
+        `目前工具：${toolNames[polarisTool]}｜單位長：${uLen}｜已畫 ${userLines.length} 條線｜北極星：${pText}`;
     }
 
     function undoPolarisLine() {
@@ -569,16 +582,18 @@
     function clearPolarisCanvas() {
       userLines = [];
       draftLine = null;
-      userLabels = { unit: null, mult: null, polaris: null };
+      unitLine = null;
+      draftUnitLine = null;
+      userLabels = { polaris: null };
       drawPolarisOverlay(polarisGraded);
       updatePolarisStatus();
     }
 
     function renderBadge(x, y, text, bg, border, textColor) {
-      const width = Math.max(44, text.length * 14 + 16);
+      const width = Math.max(44, text.length * 11 + 16);
       return `<g transform="translate(${x}, ${y})">
-        <rect x="${-width / 2}" y="-12" width="${width}" height="22" rx="11" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
-        <text x="0" y="3" font-size="12" fill="${textColor}" text-anchor="middle" font-weight="bold">${text}</text>
+        <rect x="${-width / 2}" y="-11" width="${width}" height="20" rx="10" fill="${bg}" stroke="${border}" stroke-width="1.5"/>
+        <text x="0" y="3" font-size="11.5" fill="${textColor}" text-anchor="middle" font-weight="bold">${text}</text>
       </g>`;
     }
 
@@ -603,27 +618,44 @@
         out += `<circle cx="${CASS.polaris[0]}" cy="${CASS.polaris[1]}" r="48" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,4"/>`;
       }
 
-      // 學生畫的直線
-      userLines.forEach(l => {
-        out += `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>`;
-        out += `<circle cx="${l.x1}" cy="${l.y1}" r="2.5" fill="#2563eb"/>`;
-        out += `<circle cx="${l.x2}" cy="${l.y2}" r="2.5" fill="#2563eb"/>`;
-      });
+      const uLen = unitLine ? lineLen(unitLine) : 0;
 
-      // 拖曳預覽線
-      if (draftLine) {
-        out += `<line x1="${draftLine.x1}" y1="${draftLine.y1}" x2="${draftLine.x2}" y2="${draftLine.y2}" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,4" stroke-linecap="round"/>`;
-      }
+      // 學生設定的「1 單位長」線段
+      const renderUnitSeg = (l, isDraft) => {
+        const len = lineLen(l);
+        if (len < 3) return '';
+        const mx = (l.x1 + l.x2) / 2;
+        const my = (l.y1 + l.y2) / 2;
+        const nx = -(l.y2 - l.y1) / len * 6;
+        const ny = (l.x2 - l.x1) / len * 6;
+        return `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#d97706" stroke-width="3" ${isDraft ? 'stroke-dasharray="4,3"' : ''} stroke-linecap="round"/>
+          <line x1="${l.x1 - nx}" y1="${l.y1 - ny}" x2="${l.x1 + nx}" y2="${l.y1 + ny}" stroke="#b45309" stroke-width="2"/>
+          <line x1="${l.x2 - nx}" y1="${l.y2 - ny}" x2="${l.x2 + nx}" y2="${l.y2 + ny}" stroke="#b45309" stroke-width="2"/>
+          ${renderBadge(mx, my - 16, '1 單位長', '#fef3c7', '#f59e0b', '#92400e')}`;
+      };
+      if (unitLine) out += renderUnitSeg(unitLine, false);
+      if (draftUnitLine) out += renderUnitSeg(draftUnitLine, true);
 
-      // 學生放置的標示
-      if (userLabels.unit) {
-        out += `<circle cx="${userLabels.unit.x}" cy="${userLabels.unit.y}" r="3.5" fill="#d97706"/>`;
-        out += renderBadge(userLabels.unit.x, userLabels.unit.y - 18, '單位長', '#fef3c7', '#f59e0b', '#92400e');
-      }
-      if (userLabels.mult) {
-        out += `<circle cx="${userLabels.mult.x}" cy="${userLabels.mult.y}" r="3.5" fill="#7c3aed"/>`;
-        out += renderBadge(userLabels.mult.x, userLabels.mult.y - 18, '5倍', '#ede9fe', '#8b5cf6', '#5b21b6');
-      }
+      // 學生畫的直線（若已設定單位長，自動顯示倍數）
+      const renderUserSeg = (l, isDraft) => {
+        const len = lineLen(l);
+        let s = `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="${isDraft ? '#3b82f6' : '#2563eb'}" stroke-width="${isDraft ? 2 : 2.5}" ${isDraft ? 'stroke-dasharray="4,4"' : ''} stroke-linecap="round"/>`;
+        if (!isDraft) {
+          s += `<circle cx="${l.x1}" cy="${l.y1}" r="2.5" fill="#2563eb"/>`;
+          s += `<circle cx="${l.x2}" cy="${l.y2}" r="2.5" fill="#2563eb"/>`;
+        }
+        if (uLen >= 10 && len >= 10) {
+          const ratio = (len / uLen).toFixed(1);
+          const mx = (l.x1 + l.x2) / 2;
+          const my = (l.y1 + l.y2) / 2;
+          s += renderBadge(mx, my - 14, `${ratio}倍`, '#ede9fe', '#7c3aed', '#5b21b6');
+        }
+        return s;
+      };
+      userLines.forEach(l => { out += renderUserSeg(l, false); });
+      if (draftLine) out += renderUserSeg(draftLine, true);
+
+      // 學生放置的「北極星」標示
       if (userLabels.polaris) {
         out += `<circle cx="${userLabels.polaris.x}" cy="${userLabels.polaris.y}" r="7" fill="rgba(37,99,235,0.25)" stroke="#2563eb" stroke-width="2.5"/>`;
         out += renderBadge(userLabels.polaris.x, userLabels.polaris.y + 24, '北極星', '#dbeafe', '#2563eb', '#1e40af');
@@ -757,20 +789,22 @@
       f7Box.classList.add('border', f7Score === 10 ? 'bg-emerald-50' : 'bg-rose-50', f7Score === 10 ? 'text-emerald-800' : 'text-rose-800', f7Score === 10 ? 'border-emerald-200' : 'border-rose-200');
       f7Box.innerHTML = `<p class="font-bold">本題得分：${f7Score} / 10</p>` + f7Lines.map(l => `<p>${l}</p>`).join('');
 
-      // 二、填填看 8 (A方案：畫直線 + 標示，共3分)
+      // 二、填填看 8 (A方案：畫直線 + 設定單位長 + 動態顯示倍數，共3分)
       polarisGraded = true;
       drawPolarisOverlay(true);
       let f8Score = 0;
       const pMark = userLabels.polaris;
       const dist = pMark ? Math.hypot(pMark.x - CASS.polaris[0], pMark.y - CASS.polaris[1]) : Infinity;
       const posOk = dist <= 48;
+      const uLen = unitLine ? lineLen(unitLine) : 0;
+      const hasUnit = uLen >= 10;
       const hasLine = userLines.length >= 1;
-      const hasUnit = !!userLabels.unit;
-      const hasMult = !!userLabels.mult;
+      const ratios = hasUnit ? userLines.map(l => lineLen(l) / uLen) : [];
+      const hasFiveX = ratios.some(r => r >= 4.3 && r <= 5.7);
       const hasPolarisLabel = !!pMark;
       if (posOk) {
         f8Score += 1; // 方向與北極星位置正確
-        if (hasLine && hasUnit && hasMult) f8Score += 1; // 有畫延伸線並標示單位長與 5 倍
+        if (hasUnit && hasLine && hasFiveX) f8Score += 1; // 有設定單位長並拉出約 5 倍的延伸線
         if (hasPolarisLabel) f8Score += 1; // 有標示「北極星」名稱
       }
       sFill += f8Score;
@@ -779,11 +813,14 @@
         f8Notes.push(pMark ? '北極星位置偏離較遠（題目說明方向錯誤即全錯，請對照圖上綠色 5× 延伸輔助線）' : '尚未放置「北極星」標示（請先切換到「標『北極星』」工具並在圖上標記）');
       } else {
         f8Notes.push('北極星位置與方向正確');
+        if (!hasUnit) f8Notes.push('尚未設定「1 單位長」');
         if (!hasLine) f8Notes.push('尚未畫出延伸直線');
-        if (!hasUnit) f8Notes.push('尚未標示「單位長」');
-        if (!hasMult) f8Notes.push('尚未標示「5倍」');
+        if (hasUnit && hasLine && !hasFiveX) {
+          const shown = ratios.map(r => `${r.toFixed(1)}倍`).join('、');
+          f8Notes.push(`你畫的延伸線為 ${shown}，未接近正確的 5 倍距離`);
+        }
       }
-      setFeedback('f8', f8Score === 3, `本題得分：${f8Score} / 3。${f8Notes.join('；')}。已於圖上疊加標準橘色交點線與綠色 5× 北極星輔助線供對照。`);
+      setFeedback('f8', f8Score === 3, `本題得分：${f8Score} / 3。${f8Notes.join('；')}。正確作法為從交點連向中間星作為 1 單位長，再向外延伸 5 倍即可找到北極星（已於圖上疊加橘／綠標準輔助線供對照）。`);
 
       const total = sMC + sFill;
       document.getElementById('total-score').textContent = total;
@@ -803,7 +840,9 @@
       polarisGraded = false;
       userLines = [];
       draftLine = null;
-      userLabels = { unit: null, mult: null, polaris: null };
+      unitLine = null;
+      draftUnitLine = null;
+      userLabels = { polaris: null };
       setPolarisTool('line');
       drawPolarisOverlay(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
