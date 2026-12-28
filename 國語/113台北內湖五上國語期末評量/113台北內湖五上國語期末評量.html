@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺北市內湖區內湖國民小學113學年度上學期五年級國語文期末評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    .q-blank {
+      display: inline-flex; align-items: center; gap: 0.15rem;
+      padding: 0 0.35rem; margin: 0 0.1rem;
+      border: 1.5px solid #334155; border-radius: 0.35rem;
+      background-color: #ffffff; font-weight: 700; color: #0f172a; line-height: 1.5;
+    }
+    .q-num { font-size: 0.8em; color: #1d4ed8; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺北市內湖區內湖國民小學113學年度上學期<br>五年級國語文期末評量試卷
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：臺北市內湖區內湖國民小學考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium">
+        </div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：四、照樣寫短語（14 分）為開放作答區，請由老師或家長批改；五、情境式造句（6 分）採規則式檢核（須含「不但…於是…還…」結構）。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 86</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目與內容取自「臺北市內湖區內湖國民小學113學年度上學期五年級國語文期末評量」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    let phoneticMode = 'select'; // 'strict' | 'fuzzy' | 'select'
+
+    const wordItems = [
+      { id: 'w1', num: '1', type: 'char', prompt: 'ㄐㄧㄤ', hint: '「」餅屋', ans: '薑' },
+      { id: 'w2', num: '2', type: 'phonetic', prompt: '弧', hint: '圓「弧」', ans: 'ㄏㄨˊ',
+        choices: ['ㄏㄨ', 'ㄏㄨˊ', 'ㄏㄨˇ', 'ㄏㄨˋ', 'ㄍㄨ', 'ㄍㄨˊ', 'ㄍㄨˇ', 'ㄍㄨㄚ', 'ㄏㄨㄛˊ', 'ㄈㄨˊ'] },
+      { id: 'w3', num: '3', type: 'phonetic', prompt: '磁', hint: '「磁」磚', ans: 'ㄘˊ',
+        choices: ['ㄘ', 'ㄘˊ', 'ㄘˇ', 'ㄘˋ', 'ㄗ', 'ㄗˊ', 'ㄗˇ', 'ㄗˋ', 'ㄔˊ', 'ㄙˊ'] },
+      { id: 'w4', num: '4', type: 'phonetic', prompt: '稠', hint: '濃「稠」', ans: 'ㄔㄡˊ',
+        choices: ['ㄔㄡ', 'ㄔㄡˊ', 'ㄔㄡˇ', 'ㄔㄡˋ', 'ㄘㄡˊ', 'ㄓㄡ', 'ㄓㄡˊ', 'ㄔㄠˊ', 'ㄔㄨˊ', 'ㄊㄧㄠˊ'] },
+      { id: 'w5', num: '5', type: 'char', prompt: 'ㄙㄨㄢˋ', hint: '大「」', ans: '蒜' },
+      { id: 'w6', num: '6', type: 'phonetic', prompt: '葵', hint: '山「葵」', ans: 'ㄎㄨㄟˊ',
+        choices: ['ㄎㄨㄟ', 'ㄎㄨㄟˊ', 'ㄎㄨㄟˇ', 'ㄎㄨㄟˋ', 'ㄍㄨㄟˊ', 'ㄎㄨㄞˊ', 'ㄎㄨˋ', 'ㄏㄨㄟˊ', 'ㄎㄨˊ', 'ㄒㄩㄝˊ'] },
+      { id: 'w7', num: '7', type: 'char', prompt: 'ㄧˋ', hint: '翻「」', ans: '譯' },
+      { id: 'w8', num: '8', type: 'char', prompt: 'ㄏㄨˊ', hint: '「」子', ans: '鬍' },
+      { id: 'w9', num: '9', type: 'char', prompt: 'ㄗㄚˊ', hint: '「」務', ans: '雜' },
+      { id: 'w10', num: '10', type: 'char', prompt: 'ㄍㄨㄟ', hint: '輕輕地「」', ans: '規' },
+      { id: 'w11', num: '11', type: 'char', prompt: 'ㄑㄩㄢˋ', hint: '「」那位媽媽', ans: '勸' },
+      { id: 'w12', num: '12', type: 'phonetic', prompt: '誼', hint: '情「誼」', ans: 'ㄧˊ',
+        choices: ['ㄧ', 'ㄧˊ', 'ㄧˇ', 'ㄧˋ', 'ㄩˊ', 'ㄧㄝˊ', 'ㄧㄣˊ', 'ㄦˊ', 'ㄒㄧˊ', 'ㄐㄧˊ'] },
+      { id: 'w13', num: '13', type: 'char', prompt: 'ㄎㄨㄢˇ', hint: '捐「」箱', ans: '款' },
+      { id: 'w14', num: '14', type: 'phonetic', prompt: '炫', hint: '「炫」耀', ans: 'ㄒㄩㄢˋ',
+        choices: ['ㄒㄩㄢ', 'ㄒㄩㄢˊ', 'ㄒㄩㄢˇ', 'ㄒㄩㄢˋ', 'ㄒㄩㄣˋ', 'ㄒㄧㄢˋ', 'ㄑㄩㄢˋ', 'ㄒㄩㄥˋ', 'ㄒㄩㄝˋ', 'ㄏㄨㄢˋ'] },
+      { id: 'w15', num: '15', type: 'char', prompt: 'ㄧㄠˋ', hint: '炫「」', ans: '耀' },
+      { id: 'w16', num: '16', type: 'phonetic', prompt: '禱', hint: '「禱」告', ans: 'ㄉㄠˇ',
+        choices: ['ㄉㄠ', 'ㄉㄠˊ', 'ㄉㄠˇ', 'ㄉㄠˋ', 'ㄊㄠˇ', 'ㄉㄨˇ', 'ㄉㄡˇ', 'ㄉㄧㄠˇ', 'ㄕㄡˋ', 'ㄔㄡˊ'] }
+    ];
+
+    const typoAnswers = [
+      { id: 't1', wrong: '坡', ans: '玻', hint: '坡璃窗' },
+      { id: 't2', wrong: '僕', ans: '撲', hint: '相僕選手' },
+      { id: 't3', wrong: '碼', ans: '罵', hint: '被媽媽碼' },
+      { id: 't4', wrong: '賀', ans: '貨', hint: '百賀公司' },
+      { id: 't5', wrong: '籍', ans: '藉', hint: '籍由' }
+    ];
+
+    const mcQuestions = [
+      { id: 'mc1', q: '關於高第的魔法建築一文，下列的敘述何者錯誤？', opts: ['高第的建築引領作者進入奇思妙想的魔法世界', '作者參觀了米拉之家、巴特羅之家、奎爾公園、聖家堂', '作者被高第獨樹一格的建築吸引，久久難以忘懷', '本文是以描繪人物為主的遊記。'], ans: 4 },
+      { id: 'mc2', q: '在嘗嘗我的家鄉味一文中，作者運用豐富的聯想，將食材烹煮的過程，以幽默的方式寫作。其用意是', opts: ['使難吃的食物變得好吃', '讓這些食物賣得更好', '使普通的食物顯得更特別與新奇', '使一般的食物變得更高級。'], ans: 3 },
+      { id: 'mc3', q: '關於小小力量將世界照亮一文，並未提到下列哪一個觀點？', opts: ['對生活多點觀察及感受，體會弱勢者的處境', '認真讀書，未來才能成為有用的人', '實際行動幫助別人', '即使力量微小，也能照亮世界。'], ans: 2 },
+      { id: 'mc4', q: '男生說，女生說一文的文本是', opts: ['議論文', '記敘文', '應用文', '詩歌。'], ans: 1 },
+      { id: 'mc5', q: '在耶誕禮物一文中，黛拉的情緒經過哪些轉變，請排出最適當的順序：\n甲、快樂；乙、難過；丙、擔心；丁、期待；戊、興奮；己、煩惱。', opts: ['己戊丁丙乙甲', '戊甲乙丙丁己', '乙己戊丁甲丙', '戊丁己丙乙甲。'], ans: 3 },
+      { id: 'mc6', q: '在耶誕禮物一文中，關於作者歐‧亨利的敘述，何者正確？', opts: ['擅長寫倫敦街頭的小人物', '擅長描寫人性黑暗面', '世界三大長篇小說家之一', '小說構思精巧，結局常出乎預料。'], ans: 4 },
+      { id: 'mc7', q: '從耶誕禮物一文中判斷，作者認為「禮物」最重要的意義是什麼？', opts: ['可以得到實用的禮物才是最棒的', '彼此的關心和愛，才是最棒的禮物', '耶誕節一定要送禮物給家人', '送的禮物越昂貴越好。'], ans: 2 },
+      { id: 'mc8', q: '關於鳥鳴澗這首詩，下列的敘述何者正確？', opts: ['作者是李白', '描寫秋山靜夜的景色', '以「落」、「出」、「驚」和「鳴」，寫春山月夜的動', '內心閒靜才能察覺桂花開落，心靜才有敏銳的感受。'], ans: 4 },
+      { id: 'mc9', q: '從早發白帝城這首詩中，我們可以知道白帝城有何種特色？', opts: ['在熱鬧的都市中', '高入雲間，雲彩繚繞', '建築雄偉', '白帝城張燈結綵很熱鬧。'], ans: 2 },
+      { id: 'mc10', q: '關於「絕句」，下列的敘述何者正確？', opts: ['第一句一定不押韻', '第二、三、四句要押韻', '全詩有四句', '盛行於中國清代。'], ans: 3 },
+      { id: 'mc11', q: '下列哪一個「旋」的讀音和其他三個不同？', opts: ['「旋」風', '「旋」轉', '「旋」即', '凱「旋」。'], ans: 1 },
+      { id: 'mc12', q: '下列哪一個「擔」的意思和其他三個不同？', opts: ['「擔」心', '「擔」憂', '「擔」任', '「擔」驚受怕。'], ans: 3 },
+      { id: 'mc13', q: '下列「」中的量詞，哪一個使用錯誤？', opts: ['吃一「張」白糖霜', '一「隻」彩色的大蜥蜴', '兩「棟」糖果屋造型的房子', '一「棵」參天的巨木。'], ans: 1 },
+      { id: 'mc14', q: '下列哪一個短語的結構和其他三個不同？', opts: ['拉拉筋，出出汗', '白菜的臉變紅了', '軟軟的麵團', '圓滾滾的大白菜。'], ans: 3 },
+      { id: 'mc15', q: '下列「」中的字，哪一個和千里江陵一日「還」的意思相同？', opts: ['「還」禮', '「還」原', '我「還」沒做好', '「還」鄉。'], ans: 4 }
+    ];
+
+    const idiomChars = [
+      { id: 'ic1', pre: '1. 張牙舞（', post: '）', ans: '爪' },
+      { id: 'ic2', pre: '2. 目（', post: '）口呆', ans: '瞪' },
+      { id: 'ic3', pre: '3. 舉世聞名', post: '', ans: null },
+      { id: 'ic4', pre: '4. 世界（', post: '）產', ans: '遺' },
+      { id: 'ic5', pre: '5. （', post: '）然大悟', ans: '恍' },
+      { id: 'ic6', pre: '6. （', post: '）然失色', ans: '黯' },
+      { id: 'ic7', pre: '7. 付（', post: '）實行', ans: '諸' },
+      { id: 'ic8', pre: '8. 光明（', post: '）落', ans: '磊' }
+    ];
+
+    const idiomFill = [
+      { id: 'if1', label: '① （　）的萬里長城', ans: '3' },
+      { id: 'if2', label: '② 被列為（　）的偉大建築', ans: '4' },
+      { id: 'if3', label: '③ 守衛者們（　）地抵抗敵人', ans: '1' },
+      { id: 'if4', label: '④ 有些磚石已（　）', ans: '6' },
+      { id: 'if5', label: '⑤ 日後要（　）以坦誠的態度', ans: '5' },
+      { id: 'if6', label: '⑥ 令人（　）', ans: '2' },
+      { id: 'if7', label: '⑦ 心中充滿了（　）', ans: '8' }
+    ];
+
+    const readingQs = [
+      { id: 'r1', q: '根據文中的敘述，可以推論作者的故鄉在', opts: ['臺北', '臺中', '臺南', '臺東。'], ans: 3 },
+      { id: 'r2', q: '從文章裡關於臺南小吃攤的敘述，何者錯誤？', opts: ['大市場休市時，店家也跟著休息', '營業時間為二十四小時營業', '許多賣虱目魚粥的攤子，賣到中午就收攤', '小吃攤的營業時間，跟食材供應鏈緊密結合。'], ans: 2 },
+      { id: 'r3', q: '根據文中的敘述，下列何者正確？', opts: ['作者家春天時吃文旦', '小吃店老闆換了人，口味變了，大家還是一樣接受新味道', '對臺南人來說，小吃只是果腹的點心', '作者好多的同鄉對飲食非常講究、有要求'], ans: 4 }
+    ];
+
+    function normalizeFuzzy(s) {
+      return s.replace(/[\sˊˇˋ˙]/g, '');
+    }
+
+    function setPhoneticMode(mode) {
+      phoneticMode = mode;
+      renderWordInputs();
+      document.querySelectorAll('.pm-btn').forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = active
+          ? 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600'
+          : 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:border-blue-400';
+      });
+    }
+
+    function renderWordInputs() {
+      const box = document.getElementById('word-inputs-grid');
+      if (!box) return;
+      box.innerHTML = wordItems.map(it => {
+        let ctrl = '';
+        if (it.type === 'char') {
+          ctrl = `<input type="text" id="${it.id}" maxlength="1" placeholder="國字" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">`;
+        } else if (phoneticMode === 'select') {
+          ctrl = `<select id="${it.id}" class="border border-slate-300 rounded-lg px-2 py-1.5 font-bold text-blue-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <option value="">請選注音</option>
+            ${it.choices.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>`;
+        } else {
+          ctrl = `<input type="text" id="${it.id}" placeholder="${phoneticMode === 'strict' ? '含聲調' : '免聲調'}" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold bg-white focus:outline-none focus:ring-2 focus:ring-blue-400">`;
+        }
+        return `<div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-1.5">
+          <div class="text-xs font-bold text-blue-700">${it.num}. ${it.type === 'char' ? '寫國字' : '寫注音'}</div>
+          <div class="text-sm text-slate-600">${it.hint}</div>
+          <div class="text-xs font-medium text-slate-500">題目：${it.prompt}</div>
+          ${ctrl}
+          <div id="fb-${it.id}" class="hidden text-xs font-bold text-center"></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderExam() {
+      const main = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、寫出國字或注音 + 改錯字
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          一、寫出國字或注音，並從文章中找出錯誤的字，再將正確的國字寫在空格中
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-base leading-loose space-y-3 mb-5">
+          <p>在冬日的午後，我來到了一家像「<span class="q-blank"><span class="q-num">1.</span>ㄐㄧㄤ</span>」餅屋般溫馨的咖啡館。門口的圓「<span class="q-blank"><span class="q-num">2.</span>弧</span>」設計和閃亮的坡璃窗，讓我忍不住停下腳步欣賞。走進店裡，地上鋪滿了青綠色的「<span class="q-blank"><span class="q-num">3.</span>磁</span>」磚，給人一種回到過去的感覺。店裡飄來濃濃的家鄉味，讓人感覺既熟悉又安心。</p>
+          <p>我點了一碗濃「<span class="q-blank"><span class="q-num">4.</span>稠</span>」的湯，帶著大「<span class="q-blank"><span class="q-num">5.</span>ㄙㄨㄢˋ</span>」的香氣，還有著淡淡的山「<span class="q-blank"><span class="q-num">6.</span>葵</span>」味道，讓我瞬間想起家的味道。旁邊的桌上擺著一本書，上面是相僕選手的照片。這本書是為了宣揚日本文化，並翻「<span class="q-blank"><span class="q-num">7.</span>ㄧˋ</span>」成不同語言，讓世界各地的人都能了解。這裡的老闆，留著「<span class="q-blank"><span class="q-num">8.</span>ㄏㄨˊ</span>」子，看起來像個親切的鄰家大叔。他忙裡忙外，處理著「<span class="q-blank"><span class="q-num">9.</span>ㄗㄚˊ</span>」務，一邊和熟客寒暄。</p>
+          <p>有一個小男孩因為打翻了飲料而被媽媽碼，老闆微笑地走過去，輕輕地「<span class="q-blank"><span class="q-num">10.</span>ㄍㄨㄟ</span>」「<span class="q-blank"><span class="q-num">11.</span>ㄑㄩㄢˋ</span>」那位媽媽，並安慰小男孩不要害怕。他說：「這樣的小事，大家都會遇到，不需要難過！」這種溫暖的情「<span class="q-blank"><span class="q-num">12.</span>誼</span>」在這家小店裡流動著，讓每一位客人都感到溫暖。</p>
+          <p>這間咖啡館有一個小型的捐「<span class="q-blank"><span class="q-num">13.</span>ㄎㄨㄢˇ</span>」箱，老闆說捐的錢都會用來幫助需要的人。他不喜歡「<span class="q-blank"><span class="q-num">14.</span>炫</span>」「<span class="q-blank"><span class="q-num">15.</span>ㄧㄠˋ</span>」，但卻默默地做著善事，讓人感到佩服。我把從百賀公司買東西找的零錢投入箱子裡，心中默默地「<span class="q-blank"><span class="q-num">16.</span>禱</span>」告，希望這份微薄的力量能幫助到別人。</p>
+          <p>在這樣一個小店裡，讓我感受到人與人之間的連結，原來籍由這樣的一間小店，也可以拉近人與人之間的距離。</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-800">(1) 寫字和注音 <span class="text-sm font-normal text-slate-500">（每題 1 分，共 16 分）</span></h3>
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              <span class="text-xs text-slate-500">注音模式：</span>
+              <button type="button" data-mode="strict" onclick="setPhoneticMode('strict')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">A 嚴格輸入</button>
+              <button type="button" data-mode="fuzzy" onclick="setPhoneticMode('fuzzy')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">B 容錯輸入</button>
+              <button type="button" data-mode="select" onclick="setPhoneticMode('select')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600">C 下拉選單</button>
+            </div>
+          </div>
+          <div id="word-inputs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <h3 class="font-bold text-slate-800">(2) 改錯字 <span class="text-sm font-normal text-slate-500">（每格 2 分，共 10 分；請從上文找出 5 個錯別字，填入正確國字，順序不限）</span></h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            ${[1,2,3,4,5].map(i => `<div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-1.5">
+              <span class="text-xs font-bold text-blue-700">第 ${i} 個正確字</span>
+              <input type="text" id="t${i}" maxlength="1" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-lg">
+              <span id="fb-t${i}" class="hidden text-xs font-bold text-center"></span>
+            </div>`).join('')}
+          </div>
+          <div id="fb-typo-summary" class="hidden text-sm font-medium"></div>
+        </div>
+      </section>`;
+
+      // 二、選出正確的答案
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          二、選出正確的答案 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 30 分）</span>
+        </h2>
+        <div class="space-y-4">`;
+      mcQuestions.forEach((q, idx) => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+          <p class="font-medium leading-relaxed mb-3 whitespace-pre-line"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, i) => `
+              <label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 transition">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、四字語詞選填
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          三、四字語詞選填 <span class="text-sm font-normal text-slate-500">（先填國字完成語詞，再填入適當的語詞數字代號；每格 1 分，共 15 分）</span>
+        </h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${idiomChars.map(it => `<div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center gap-1">
+              <div class="flex items-center font-bold text-base">
+                <span>${it.pre}</span>
+                ${it.ans ? `<input type="text" id="${it.id}" maxlength="1" class="w-10 mx-1 border border-slate-300 rounded px-1 py-0.5 text-center text-blue-700">` : ''}
+                <span>${it.post}</span>
+              </div>
+              ${it.ans ? `<span id="fb-${it.id}" class="hidden text-xs font-bold"></span>` : '<span class="text-xs text-slate-400">（完整）</span>'}
+            </div>`).join('')}
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-base leading-loose space-y-2">
+            <p>小明一直嚮往著去參觀（①）的萬里長城，這座被列為（②）的偉大建築。假期到了，他終於（③），與家人一起踏上這趟旅程。當他站在長城腳下，抬頭望著那蜿蜒起伏的城牆，彷彿看到昔日守衛者們（④）地抵抗敵人，捍衛家園。看著如此壯麗的美景，令人（⑤），心中充滿了敬畏。</p>
+            <p>爬上幾段陡峭的階梯後，小明發現有些磚石已（⑥），不再像以往那麼光彩奪目。這讓他（⑦）：即使是再偉大的建築，也會隨著時間的流逝而失去原本的色彩，正如人生一樣，需要用心呵護。於是小明當下決定，以往會因為小事斤斤計較的他，日後要（⑧）以坦誠的態度對待同學。這趟旅程，讓他收穫的不僅是美景，還有深刻的啟發。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[
+              { id: 'if1', label: '① 參觀（　）的萬里長城', ans: '3' },
+              { id: 'if2', label: '② 被列為（　）的偉大建築', ans: '4' },
+              { id: 'if3', label: '③ 終於（　），與家人一起踏上旅程', ans: '7' },
+              { id: 'if4', label: '④ 守衛者們（　）地抵抗敵人', ans: '1' },
+              { id: 'if5', label: '⑤ 壯麗的美景，令人（　）', ans: '2' },
+              { id: 'if6', label: '⑥ 有些磚石已（　）', ans: '6' },
+              { id: 'if7', label: '⑦ 這讓他（　）', ans: '5' },
+              { id: 'if8', label: '⑧ 日後要（　）以坦誠的態度', ans: '8' }
+            ].map(it => `<div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
+              <span class="text-sm">${it.label}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <select id="${it.id}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white font-bold text-blue-700">
+                  <option value="">代號</option>
+                  ${['1','2','3','4','5','6','7','8'].map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+                <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </section>`;
+
+      // 四、照樣寫短語
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          四、照樣寫短語 <span class="text-sm font-normal text-slate-500">（每格 2 分，共 14 分；開放作答區，請由老師或家長批改）</span>
+        </h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">1. 例：（看守）著（堆）滿（屋子）的（寶物）</p>
+            <div class="flex flex-wrap items-center gap-2">
+              （<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）著（<input type="text" class="w-16 border border-slate-300 rounded px-2 py-1">）滿（<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）的（<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">2. 例：（表達）了（強烈）的（情感）</p>
+            <div class="flex flex-wrap items-center gap-2">
+              （<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）了（<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）的（<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+      // 五、情境式造句
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          五、情境式造句 <span class="text-sm font-normal text-slate-500">（每題 3 分，共 6 分；採規則式句型檢核）</span>
+        </h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">1. 期末考到了，請用「……不但……於是……還……」的句型，說明你如何準備期末考。</p>
+            <textarea id="sen1" rows="2" placeholder="請依情境輸入完整句子..." class="w-full border border-slate-300 rounded-lg p-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+            <div id="fb-sen1" class="hidden text-sm font-medium"></div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">2. 午餐時間到了，請用「……不但……於是……還……」的句型，描述班上在學校吃午餐的情形。</p>
+            <textarea id="sen2" rows="2" placeholder="請依情境輸入完整句子..." class="w-full border border-slate-300 rounded-lg p-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+            <div id="fb-sen2" class="hidden text-sm font-medium"></div>
+          </div>
+        </div>
+      </section>`;
+
+      // 六、閱讀測驗
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          六、閱讀測驗 <span class="text-sm font-normal text-slate-500">（每題 3 分，共 9 分）</span>
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm sm:text-base leading-relaxed space-y-3 mb-5">
+          <p class="font-bold text-center text-slate-800">節錄自：故鄉的小吃，味蕾的啟蒙　作者：葉怡蘭　採訪整理：李翠卿</p>
+          <p>我之所以會走上飲食寫作這條路，必須從我的「臺南血統」講起。</p>
+          <p>臺南是臺灣最早發展、富庶的府城，有豐富的人文歷史資產；而且，很幸運的是，臺南並沒有搭上工業化、商業化的列車，它的城市氛圍彷彿凝結在一個過去的時空，緩慢、悠閒、歲月靜好，百姓有餘裕去發展生活情調。</p>
+          <p>所以，只要一談到飲食，溫文的臺南人馬上變得不可一世，覺得自己家鄉的美食獨步天下，誰與爭鋒；而且，對飲食很有看法，即使是一般老百姓，對「怎麼吃」、「吃什麼」，也有種近乎偏執的講究。</p>
+          <p>我好些臺南同鄉都對飲食非常「龜毛」。我有一個朋友，他吃蝦子，堅持一定要下鍋前還活跳跳才行，絕不吃死蝦，嚴格恪守食物的「最佳賞味期」。我們家也有很多「堅持」。就拿虱目魚湯來說吧，我們家絕對是過午不食的。從早市買回來以後，趁著新鮮，中午就會下鍋，一定不會拖到晚餐才煮湯，更不會把魚冰凍起來，擱幾天再退冰料理。</p>
+          <p>我家吃水果，也很強調一定要「當令」。春天是關廟鳳梨，從夏到秋則是七股洋香瓜、愛文芒果、麻豆老欉文旦……因為家裡是賣肥料的，有不少「消息管道」可以打聽到今年最棒的水果來源，而我外婆尤其是家族中最懂吃的人，她總是有「特殊門路」可以買到最美味的水果。討論這次節期要去哪兒買哪些時鮮，一直是我們家最熱門的話題。</p>
+          <p>談到我的美食啟蒙，不能不說我們臺南的小吃。臺南人很愛在正餐之外吃些點心，隨處可見口味純樸但極為美味的小吃攤。我是個很饞的孩子，以前念高中時騎自行車通勤，從臺南女中回到家這段短短十五分鐘的路程中，會經過許多小吃店，沿途都是「誘惑」，這樣一路吃回家，肚子也飽了，晚餐就吃不下了，經常讓我媽又好氣又好笑。</p>
+          <p>對臺南人來說，小吃不只是果腹的點心而已，也是一種充滿人情味的集體記憶。</p>
+          <p>臺南代代薪傳的老店特別多，最常去光顧這些老店的，並不是「一沾即走」的觀光客，而是像我們這種從小吃到大的街坊鄰居，大家早就熟悉那個味道，容不得一點馬虎。</p>
+          <p>我家附近有一個賣鱔魚意麵的小吃店，上一代退休以後，第二代接棒，炒出來的鱔魚麵明顯遜色。我們這些鄰居常客便扮演起監督的角色，不斷「動之以情」、「曉以大義」，直到他們改善口味為止。還有一家乾麵也是，店主退休後，把店頂給別人，大家一嘗味道變了，這怎麼得了？馬上又雞婆的去「熱心督導」一番：「你這樣不行啊，頂人家的店，要做得更好一點啊。」逼得新店主只好去找先前的店主學藝，這才安了眾鄉親們的心。</p>
+          <p>這些小吃攤的營業時間是有其「自然律」的，跟食材供應鏈緊密結合。因為魚市只有早上有開，許多賣虱目魚粥的攤子，都是清晨開市，賣到中午就收攤；而羊肉呢，則是早晚各賣一個時段，理由是殺牛宰羊的時間，正好是清晨、傍晚各一次。而大市場休市的時候，店家也跟著休息。</p>
+          <p>我曾跟朋友說過，我是離開臺南以後，才知道何謂「美味」。因為，身為府城女兒的我，味蕾早已習慣「最新鮮的味道」，把這種滋味視作理所當然，後來才知道，那是多麼可貴的恩賜。</p>
+          <p>人說「富過三代，才知吃穿」，許多做美食工作的人，都是家世不凡的貴胄後裔，才有「食不厭精，膾不厭細」的能耐；但我只是一個出身平凡的臺南子弟，我從事飲食寫作，只是基於一份對美好生活的嚮往，而這個根源，則是來自家鄉臺南的情與味。</p>
+        </div>
+        <div class="space-y-4">
+          ${readingQs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      main.innerHTML = html;
+      renderWordInputs();
+    }
+
+    function setFb(id, ok, msg) {
+      const el = document.getElementById(`fb-${id}`);
+      if (!el) return;
+      el.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+      el.classList.add(ok ? 'text-emerald-600' : 'text-rose-600');
+      el.innerHTML = msg;
+    }
+
+    function gradeExam() {
+      let s1w = 0, s1t = 0, s2 = 0, s3 = 0, s5 = 0, s6 = 0;
+
+      wordItems.forEach(it => {
+        const el = document.getElementById(it.id);
+        const val = el ? el.value.trim() : '';
+        let ok = false;
+        if (it.type === 'char' || phoneticMode === 'select' || phoneticMode === 'strict') {
+          ok = val === it.ans;
+        } else {
+          ok = val !== '' && normalizeFuzzy(val) === normalizeFuzzy(it.ans);
+        }
+        if (ok) s1w += 1;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      const validTypos = new Set(typoAnswers.map(t => t.ans));
+      const usedTypos = new Set();
+      for (let i = 1; i <= 5; i++) {
+        const v = document.getElementById(`t${i}`).value.trim();
+        const ok = v && validTypos.has(v) && !usedTypos.has(v);
+        if (ok) { s1t += 2; usedTypos.add(v); }
+        setFb(`t${i}`, ok, ok ? '✓ 正確' : (usedTypos.has(v) && validTypos.has(v) ? '✗ 重複' : '✗ 不在正解內'));
+      }
+      const ts = document.getElementById('fb-typo-summary');
+      ts.classList.remove('hidden');
+      ts.className = s1t === 10 ? 'text-sm font-medium text-emerald-600' : 'text-sm font-medium text-slate-600';
+      ts.innerHTML = `正解參考：坡→<strong>玻</strong>、僕→<strong>撲</strong>、碼→<strong>罵</strong>、賀→<strong>貨</strong>、籍→<strong>藉</strong>`;
+
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s2 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      idiomChars.forEach(it => {
+        if (!it.ans) return;
+        const v = document.getElementById(it.id).value.trim();
+        const ok = v === it.ans;
+        if (ok) s3 += 1;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      const ifAns = { if1: '3', if2: '4', if3: '7', if4: '1', if5: '2', if6: '6', if7: '5', if8: '8' };
+      Object.entries(ifAns).forEach(([id, ans]) => {
+        const v = document.getElementById(id).value;
+        const ok = v === ans;
+        if (ok) s3 += 1;
+        setFb(id, ok, ok ? '✓' : `✗ ${ans}`);
+      });
+
+      ['sen1', 'sen2'].forEach(id => {
+        const v = document.getElementById(id).value.trim();
+        const ok = v.length >= 10 && /不但.+於是.+還/.test(v);
+        if (ok) s5 += 3;
+        setFb(id, ok, ok ? '✓ 結構符合（不但…於是…還…）' : '✗ 須包含「不但…於是…還…」且語意完整');
+      });
+
+      readingQs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s6 += 3;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      const total = s1w + s1t + s2 + s3 + s5 + s6;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `一、國字注音 ${s1w}/16 ｜ 改錯字 ${s1t}/10 ｜ 二、選擇題 ${s2}/30 ｜ 三、語詞選填 ${s3}/15 ｜ 五、造句檢核 ${s5}/6 ｜ 六、閱讀測驗 ${s6}/9`;
+      const sb = document.getElementById('score-board');
+      sb.classList.remove('hidden');
+      sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"], textarea').forEach(t => t.value = '');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>

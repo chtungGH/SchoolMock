@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺北市大同區太平國民小學112學年度第一學期社會領域期末評量試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺北市大同區太平國民小學112學年度第一學期<br>五年級社會領域期末評量試卷
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：臺北市大同區太平國民小學考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目與內容取自「臺北市大同區太平國民小學112學年度第一學期社會領域期末評量試卷」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tfQuestions = [
+      { id: 'tf1', text: '清帝國時期住在新竹的商人，如果想要將商品送到最近的港口進行海外交易，應該要將商品送到艋舺。', ans: 'O' },
+      { id: 'tf2', text: '100 多年前，日本人將愛河打造成具有交通運輸及休憩功能的城市景觀。長久以來在地居民推動河川保育、守護溪流環境，讓愛河一直都是高雄市熱門景點之一。', ans: 'X' },
+      { id: 'tf3', text: '每年中元節祭典，在基隆都會看到貼有許多姓氏的水燈，這應該是源自漢人與原住民族因爭奪水源和解後，約定辦理的祭典。', ans: 'X' },
+      { id: 'tf4', text: '我們以有無文字紀錄，作為劃分臺灣史前時代和歷史時代依據。', ans: 'O' },
+      { id: 'tf5', text: '隨著移民的生活改善及村落形成，文教事業也逐漸興起。書院是民間最主要的學習場所，老師會教導學生做人處事的道理及基本讀寫。', ans: 'X' },
+      { id: 'tf6', text: '早期瑞芳地區的九份因開採金礦，聚集許多人口，居民在有限的空間中，依丘陵地形建造階梯式的房屋。', ans: 'O' },
+      { id: 'tf7', text: '臺灣史前時代的人類都會種植農作物，例如：長濱遺址的人們。', ans: 'X' },
+      { id: 'tf8', text: '新北市萬里區沿岸有曲折的海岸適合船舶停靠登陸，因此當地居民利用海岸地形製鹽、養殖牡蠣等工作。', ans: 'X' },
+      { id: 'tf9', text: '生活在臺灣深山的原住民，努力保存其傳統文化與祭典，例：雅美(達悟)族的飛魚祭，其習俗仍延續至今。', ans: 'X' },
+      { id: 'tf10', text: '新石器時代的人們，開始運用石器從事農耕，種植稻米、芋頭等作物，人們也飼養家畜並使用鐵器儲放物品。', ans: 'X' },
+      { id: 'tf11', text: '臺灣的河川大多源於高山，順著地勢往大海方向流動，因狹長的地形造成河川坡度大、長度短，使得水資源不易蓄存。', ans: 'O' },
+      { id: 'tf12', text: '在十三行遺址出土的文物中，有東南亞地區的琉璃珠，考古學家推測當時的人們與東南亞等外地進行交流。', ans: 'O' },
+      { id: 'tf13', text: '霧峰林家祖先從中國泉州渡海來臺灣中部開墾，不只協助平定地方動亂，更參與清法戰爭擊退法軍，因此清帝國不但封予官位，還賜予樟腦及茶葉的專賣權。', ans: 'X' },
+      { id: 'tf14', text: '清帝國鼓勵居住在深山的原住民族讀漢文、使用漢姓政策，所以當地原住民族的語言及社會文化均快速流失。', ans: 'X' },
+      { id: 'tf15', text: '玉矛、玉斧是卑南遺址中知名的文物。', ans: 'O' },
+      { id: 'tf16', text: '臺灣位於太平洋板塊與菲律賓海板塊的交界處，板塊不斷發生推擠作用，這是臺灣時常發生地震的原因之一。', ans: 'X' },
+      { id: 'tf17', text: '臺灣東南沿海因發展養殖漁業而過度抽取地下水，導致地層下陷。', ans: 'X' }
+    ];
+
+    const mcQuestions = [
+      { id: 'mc1', q: '清帝國時期，臺灣著名的三大水圳，分別為 A 曹公圳、B 瑠公圳、C 八堡圳，請由北至南排列：', opts: ['ABC', 'BCA', 'ACB', 'BAC'], ans: 2 },
+      { id: 'mc2', q: '十三行遺址在歷史上具有下列何種重要的意義？', opts: ['代表採集生活的發端', '象徵磨製石器的出現', '反映稻米農作的出現', '顯示鐵器時代的開始。'], ans: 4 },
+      { id: 'mc3', q: '端午節時，閔佑來到臺南運河觀看划龍舟比賽，爸爸說這邊早期主要是臺灣和中國外銷與進口貨物的重要港口之一，享有一府二鹿三艋舺的美名。請問當時臺南最繁榮的商港地區，應該是在目前的何處？', opts: ['剝皮寮老街', '中山路', '五福街', '五條港。'], ans: 4 },
+      { id: 'mc4', q: '十八世紀末，臺灣西部平原已開發為農地，先民開始往東北部開墾。當時，何人進入宜蘭平原開墾，後來被稱為「開蘭第一人」？', opts: ['吳沙', '曹瑾', '施世榜', '郭錫瑠。'], ans: 1 },
+      { id: 'mc5', q: '下列關於臺灣島形成的相關資料，何者正確？', opts: ['板塊的推擠造成海岸山脈逐漸往東移動', '臺灣島形成是先有西部平原，接著才出現山脈', '中央山脈受到板塊推擠而隆起，又因侵蝕作用強烈，因此沒有明顯的上升', '隨著河川泥沙不斷堆積，臺灣西部平原面積愈來愈小。'], ans: 3 },
+      { id: 'mc6', q: '臺灣的史前文化，分為舊石器、新石器和金屬器三個時代，是依甚麼標準來加以劃分？', opts: ['有無文字', '生產食物的方式', '生活的方式', '使用的器物。'], ans: 4 },
+      { id: 'mc7', q: '「根據《ETtoday 新聞雲》報導，氣象局前地震中心主任分析，臺灣今年地震特別活躍，1 至 10 月規模 6 以上地震就有 10 起，創下 1900 年至今第 3 多記錄。雖然地震頻繁，提醒民眾要留意，但不必過於擔心，因為地震無法預測。」請問，新聞中災害的成因跟臺灣哪項地理特色有關？', opts: ['有寒暖流交會', '在板塊接觸帶上', '北回歸線通過', '地質脆弱且破碎。'], ans: 2 },
+      { id: 'mc8', q: '考古學者在臺灣發現距今五萬年前的史前人類生活遺跡，推估當時的人們已知打製粗糙的石器，但還沒有磨製石器的技術，也不懂如何蓋房子，而是住在天然的洞穴裡。這些史前人類最可能以下列哪種方式維持生活？', opts: ['採集狩獵', '牧養牛羊', '種植芋頭', '飼養家畜。'], ans: 1 },
+      { id: 'mc9', q: '羽伶是一位在宜蘭工作的花蓮人，每週都會開車從宜蘭出發，經由蘇花公路回到花蓮陪伴家人，一路上會看到右側的山脈，緊鄰左側的太平洋，這是一條美麗但又非常危險的道路。請問：此一山脈及其海岸型態應該是下列何者？', opts: ['雪山山脈、峽灣海岸', '中央山脈、斷層海岸', '海岸山脈、斷層海岸', '玉山山脈、峽灣海岸。'], ans: 2 },
+      { id: 'mc10', q: '原住民族順應自然環境而生活，其中有共享互助文化是哪一族？', opts: ['雅美（達悟）族', '排灣族', '魯凱族', '泰雅族。'], ans: 4 },
+      { id: 'mc11', q: '若慈到新竹縣尖石鄉針對泰雅族部落作田野調查，在訪問泰雅族人時，得知當地人目前不是他們上山狩獵的月份，請問可能是哪一個月份？', opts: ['2 月', '4 月', '5 月', '11 月。'], ans: 3 },
+      { id: 'mc12', q: '臺灣有五大山脈，請選出最北邊的山脈？', opts: ['海岸山脈', '中央山脈', '雪山山脈', '玉山山脈。'], ans: 3 },
+      { id: 'mc13', q: '參三今年暑假跟著家人環島，從花蓮往南出發最後回到花蓮，沿途所看到海岸風光順序是？(甲)沙岸 (乙)珊瑚礁海岸 (丙)斷層海岸 (丁)岬灣。', opts: ['丙甲丁乙丙', '丙丁甲乙丙', '丙乙甲丁丙', '丙乙丁甲丙。'], ans: 3 },
+      { id: 'mc14', q: '臺南沿海有許多沙洲，不但是臺灣早期開發的重要地，也擁有二處國家級濕地，因而政府數年前提出「台江黑水溝國家公園」的規劃案。此國家公園的成立，不僅可保育生態環境、保存重要的歷史資產，同時更可以利用當地昔日的傳統產業來發展具地方特色的生態旅遊，是一座兼具自然、歷史、產業三大特色的國家公園。依據文中描述，下列何者是國家公園中最常見到的自然景觀？', opts: ['岬角', '潟湖', '珊瑚礁', '海灣。'], ans: 2 },
+      { id: 'mc15', q: '承上題，文中提及當地昔日傳統產業，最可能是指下列何者？', opts: ['曬鹽業', '製茶業', '採礦業', '水泥業。'], ans: 1 },
+      { id: 'mc16', q: '清帝國前期中國大陸與臺灣之間的貿易頻繁，當時臺灣商人輸往中國大陸的農產品主要為何？', opts: ['水果、藥材', '稻米、蔗糖', '鹿皮、建材', '布匹、芋頭。'], ans: 2 }
+    ];
+
+    const m3_1 = [
+      { id: 'm31_1', text: '1. 茂承的大哥在高樓林立的大都市工作，這裡的地形像個大盆，四周都被群山環繞。', ans: 'B' },
+      { id: 'm31_2', text: '2. 今年中秋節欣穎一家人去林口舅舅家烤肉，舅舅家因地勢略高，地面平坦，向外看去，視野極佳。', ans: 'C' },
+      { id: 'm31_3', text: '3. 羽伶的公司在宜蘭縣，當地因地勢平坦利於耕作。', ans: 'E' },
+      { id: 'm31_4', text: '4. 維德校外教學時參觀位在 737 公尺的嘉義梅山「1314 觀景台」，這裡最高點的觀日峰可以 360 度欣賞梅山的茶園風光，零死角飽覽茶園美景。', ans: 'A' },
+      { id: 'm31_5', text: '5. 沛綺今年暑假和好友相約去太平山國家森林遊樂區旅遊，沿途壯偉雄奇的景觀，讓沛綺難以忘懷。', ans: 'D' }
+    ];
+
+    const m3_3 = [
+      { id: 'm33_1', q: '1. 從文章中的敘述推論，柚子奶奶家最靠近哪一個海洋？', opts: ['大西洋', '臺灣海峽', '太平洋', '印度洋。'], ans: 'C' },
+      { id: 'm33_2', q: '2. 承上題，這裡的海岸地形形成原因可能與何者有關？', opts: ['西南氣流所造成', '豪大雨的侵蝕作用所形成', '由河川沖積而成', '地殼快速隆升而形成。'], ans: 'D' },
+      { id: 'm33_3', q: '3. 恆春半島南端多為何種地形？', opts: ['珊瑚礁海岸', '沙岸', '岩岸', '岬灣。'], ans: 'A' },
+      { id: 'm33_4', q: '4. 從文章中的敘述可知，美娟應該是去哪裡旅遊？', opts: ['野柳', '清水斷崖', '北門潟湖', '基隆港。'], ans: 'A' }
+    ];
+
+    const sets = [
+      {
+        title: '【題組一】',
+        passage: '上社會課時，老師和同學討論清帝國時期，先民移墾臺灣的情形。\nA. 博源提到自己的祖先從中國進口商品到現在府城一帶販賣；\nB. 語喬分享暑假參觀金廣福公館的故事；\nC. 思佑則說他外婆家附近有供奉神明老太祖的廟，裡面神明雕像刻出具體外貌，並在神像前雕有一隻臺灣土狗。',
+        qs: [
+          { id: 'g1_1', q: '1. 漢人與平埔族群通婚。（請選代號）', opts: ['A', 'B', 'C'], ans: 'C', letters: true },
+          { id: 'g1_2', q: '2. 漢人主導臺灣的經濟活動。（請選代號）', opts: ['A', 'B', 'C'], ans: 'A', letters: true }
+        ]
+      },
+      {
+        title: '【題組二】',
+        passage: '臺北市現存唯一書院建築的私有古蹟－萬華 184 年歷史的清帝國「學海書院」（現為高氏宗祠）。文化局希望「學海書院」修復完對外開放時，不只展示書院建物形式，也要呈現高氏宗族的歷史、艋舺的發展文化、文化資產的修復過程和所有參與者的努力，並表示萬華地區還有包括艋舺謝宅、洪氏祖厝及剝皮寮歷史街區等重要古蹟，期許這些文化資產都能將文化向下紮根，讓臺北成為一個光榮的城市。',
+        qs: [
+          { id: 'g2_1', q: '1. 依據文章內容，臺北市現存唯一的私有古蹟是哪種類型建築？', opts: ['書院', '宮殿', '寺廟', '祖厝。'], ans: 'A' },
+          { id: 'g2_2', q: '2. 文章中提到，未來「學海書院」將如何使用？', opts: ['維持不變作為高氏宗祠使用', '作為歷史博物館', '作為宗祠及歷史展示空間', '作為宗祠及教人基本讀寫的場所。'], ans: 'C' }
+        ]
+      },
+      {
+        title: '【題組三】',
+        passage: '2009 年 8 月 8 日「莫拉克」颱風登陸，原本苦於缺水危機的臺灣本想藉中度莫拉克颱風帶來的雨水解旱，沒想到卻迎來史上最慘的水災。莫拉克侵臺兩天內共降下 2500 至 2700 毫米，雨勢猛烈。高雄縣甲仙鄉小林村、那瑪夏鄉等地都遭到淹水、山崩、土石流肆虐，滿目瘡痍都是重災區。「小林村滅村」一事據調查指出，會造成大範圍土石流及山崩的主因是因為短時間內大量降雨，這也意味著小林部落是全球暖化與極端氣候之下的直接受害者。\n八八風災後政府為提升預警效能，致力研發預判土石流的監測系統，對於達到氣象局發布的風災警訊標準，落實高風險部落預防性撤離。各地政府也陸續推動滾動式修正，進行災害潛勢調查並持續探討如何規畫直升機起降點，研擬防災、救災對策等，期盼在面對氣候變遷帶來的天災巨變威脅時更能防範未然。',
+        qs: [
+          { id: 'g3_1', q: '1. 依據文章，小林村遭遇災難的主要自然原因是什麼？', opts: ['長時間的乾旱', '持續的大雨引發山崩', '連續的強震', '連續的閃電及雷聲。'], ans: 'B' },
+          { id: 'g3_2', q: '2. 文章提及的政府進行滾動式修正和災害潛勢調查的目的是什麼？', opts: ['提高旅遊吸引力', '增加稅收收入', '改善公共建設', '持續提高災害預防和應對能力。'], ans: 'D' }
+        ]
+      },
+      {
+        title: '【題組四】',
+        passage: '聯合國訂定「世界海洋日」是一個全球性的紀念日，提醒人們海洋對地球生態的重要及保護海洋的迫切性。海洋可調節氣候、提供食物。然而，今天的海洋正面臨著嚴重的污染、過度捕撈、氣候變化和海洋生態破壞等問題。世界各地都正在採取措施來保護海洋，包括提高廢棄物管理和回收效率、監控管理工業廢水排放、建立海洋保護區以及促進國際間的合作。此外，教育和公眾意識的提升也是關鍵，透過宣傳和教育活動，人們更了解如何透過日常行為來保護海洋。\n在「世界海洋日」這天，我們每個人都有責任和能力對海洋保護做出貢獻。無論是減少使用塑膠材質用品、參與社區清潔活動，每一個小小的行動都對保護海洋生態有著不可估量的影響。',
+        qs: [
+          { id: 'g4_1', q: '1. 「世界海洋日」的設立在提醒人們什麼？', opts: ['海洋的旅遊價值', '海洋對地球生態的重要性', '海洋生物的種類', '海洋的經濟利益。'], ans: 'B' },
+          { id: 'g4_2', q: '2. 聯合國訂定「世界海洋日」的目的是希望各國都能藉此機會向人類賴以生存的海洋致敬，請問「世界海洋日」是訂在每年幾月幾日？', opts: ['6 月 6 日', '6 月 7 日', '6 月 8 日', '6 月 9 日。'], ans: 'C' },
+          { id: 'g4_3', q: '3. 在生活中可透過很多行動來愛護海洋，下列哪一選項錯誤？', opts: ['參與淨灘活動', '落實減塑行動', '使用環保餐具', '隨處丟棄廢棄物。'], ans: 'D' }
+        ]
+      }
+    ];
+
+    const letters = ['A', 'B', 'C', 'D'];
+
+    function renderExam() {
+      const main = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、是非題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          一、是非題 <span class="text-sm font-normal text-slate-500">（17 題，每題 2 分，共 34 分）</span>
+        </h2>
+        <div class="space-y-3">`;
+      tfQuestions.forEach((q, idx) => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 leading-relaxed"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.text}</div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="option-card cursor-pointer px-4 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm hover:border-blue-400">
+              <input type="radio" name="${q.id}" value="O" class="hidden"> ○
+            </label>
+            <label class="option-card cursor-pointer px-4 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm hover:border-blue-400">
+              <input type="radio" name="${q.id}" value="X" class="hidden"> ✕
+            </label>
+          </div>
+          <div id="fb-${q.id}" class="hidden text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 二、選擇題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          二、選擇題 <span class="text-sm font-normal text-slate-500">（16 題，每題 2 分，共 32 分）</span>
+        </h2>
+        <div class="space-y-4">`;
+      mcQuestions.forEach((q, idx) => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+          <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map((opt, i) => `
+              <label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400 transition">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>(${i + 1}) ${opt}</span>
+              </label>`).join('')}
+          </div>
+          <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      // 三、配合題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          三、配合題 <span class="text-sm font-normal text-slate-500">（第 1、2 大題每個答案 1 分，共 8 分；第 3 大題每題 2 分，共 8 分）</span>
+        </h2>
+        <div class="space-y-6">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <p class="font-medium">1. 由下列句子的描述判斷，將相對應的地形代號填入（ ）中。</p>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-sm font-medium text-blue-900">
+              A. 丘陵　B. 盆地　C. 台地　D. 山地　E. 平原
+            </div>
+            <div class="space-y-2">
+              ${m3_1.map(it => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                <span class="flex-1 leading-relaxed">${it.text}</span>
+                <div class="flex items-center gap-2">
+                  <select id="${it.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white font-bold text-blue-700">
+                    <option value="">請選</option>
+                    ${['A','B','C','D','E'].map(o => `<option value="${o}">${o}</option>`).join('')}
+                  </select>
+                  <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+                </div>
+              </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <p class="font-medium">2. 關於傳統社會文化的敘述，哪些屬於原住民社會？哪些屬於漢人社會？請勾選正確代號。</p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-sm leading-relaxed space-y-2">
+              <p><strong>A.</strong> 清帝國時期移民來臺的人很多，逐漸發展成大家族。大家族的族長通常由威望較高的族人擔任，領導全族共同經營家族事業與祭祀活動。</p>
+              <p><strong>B.</strong> 有共勞團體相互幫忙建造房屋，這種互助的文化是穩定、凝聚族群的力量。</p>
+              <p><strong>C.</strong> 發生地方衝突事件時，家族成員除了出面調解外，也努力讓各族群相互合作，例如：新竹金廣福公館結合不同族群共同開墾荒地，共享開發結果。</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold mb-2">1. 漢人（2 分，複選）：</p>
+                <div class="flex gap-3">
+                  ${['A','B','C'].map(o => `<label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" name="m32_han" value="${o}" class="accent-blue-600"> ${o}</label>`).join('')}
+                </div>
+                <div id="fb-m32_han" class="hidden text-xs font-bold mt-1"></div>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-bold mb-2">2. 原住民（1 分，單選）：</p>
+                <div class="flex gap-3">
+                  ${['A','B','C'].map(o => `<label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="m32_ind" value="${o}" class="accent-blue-600"> ${o}</label>`).join('')}
+                </div>
+                <div id="fb-m32_ind" class="hidden text-xs font-bold mt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+            <p class="font-medium">3. 上社會課時，同學分享家鄉旅遊的經驗。請閱讀後回答問題。（4 題，每格 2 分，共 8 分）</p>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm leading-relaxed space-y-1.5">
+              <p><strong>柚子：</strong>「暑假時，我最喜歡去臺東奶奶家玩，奶奶家附近的斷層海岸岩石堅硬，坡度陡峭，形勢雄偉而壯闊。」</p>
+              <p><strong>美華：</strong>「我曾去過恆春半島南端，發現這裡有許多珍貴的海岸生態環境，多已列為保護區。」</p>
+              <p><strong>美娟：</strong>「我假日造訪的這個地方有許多的奇岩怪石，是風化與海浪侵蝕岩石所形成，其中又以女王頭最具盛名。」</p>
+            </div>
+            <div class="space-y-3">
+              ${m3_3.map(q => `<div class="bg-white border border-slate-200 rounded-lg p-3">
+                <p class="font-medium mb-2">${q.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${q.opts.map((o, i) => `<label class="option-card cursor-pointer flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:border-blue-400">
+                    <input type="radio" name="${q.id}" value="${letters[i]}" class="accent-blue-600">
+                    <span>${letters[i]} ${o}</span>
+                  </label>`).join('')}
+                </div>
+                <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </section>`;
+
+      // 四、題組
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          四、題組 <span class="text-sm font-normal text-slate-500">（9 題，每格 2 分，共 18 分）</span>
+        </h2>
+        <div class="space-y-6">`;
+      sets.forEach(s => {
+        html += `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <h3 class="font-bold text-blue-900">${s.title}</h3>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm sm:text-base leading-relaxed whitespace-pre-line">${s.passage}</div>
+          <div class="space-y-3">
+            ${s.qs.map(q => `<div class="bg-white border border-slate-200 rounded-lg p-3">
+              <p class="font-medium mb-2">${q.q}</p>
+              <div class="${q.letters ? 'flex flex-wrap gap-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-2'}">
+                ${q.opts.map((o, i) => `<label class="option-card cursor-pointer flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:border-blue-400 ${q.letters ? 'px-4' : ''}">
+                  <input type="radio" name="${q.id}" value="${q.letters ? o : letters[i]}" class="accent-blue-600">
+                  <span>${q.letters ? o : `(${letters[i]}) ${o}`}</span>
+                </label>`).join('')}
+              </div>
+              <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      });
+      html += `</div></section>`;
+
+      main.innerHTML = html;
+    }
+
+    function setFb(id, ok, msg) {
+      const el = document.getElementById(`fb-${id}`);
+      if (!el) return;
+      el.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+      el.classList.add(ok ? 'text-emerald-600' : 'text-rose-600');
+      el.innerHTML = msg;
+    }
+
+    function gradeExam() {
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+
+      tfQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) s1 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${q.ans === 'O' ? '○' : '✕'}`);
+      });
+
+      mcQuestions.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s2 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：(${q.ans})`);
+      });
+
+      m3_1.forEach(it => {
+        const v = document.getElementById(it.id).value;
+        const ok = v === it.ans;
+        if (ok) s3 += 1;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      const hanChecked = [...document.querySelectorAll('input[name="m32_han"]:checked')].map(x => x.value).sort().join('');
+      const hanOk = hanChecked === 'AC';
+      if (hanOk) s3 += 2;
+      else if (hanChecked === 'A' || hanChecked === 'C') s3 += 1;
+      setFb('m32_han', hanOk, hanOk ? '✓ 正確（A、C）' : `✗ 正解：A、C`);
+
+      const indSel = document.querySelector('input[name="m32_ind"]:checked');
+      const indOk = indSel && indSel.value === 'B';
+      if (indOk) s3 += 1;
+      setFb('m32_ind', indOk, indOk ? '✓ 正確（B）' : '✗ 正解：B');
+
+      m3_3.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) s3 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${q.ans}`);
+      });
+
+      sets.forEach(s => s.qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) s4 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${q.ans}`);
+      }));
+
+      const total = s1 + s2 + s3 + s4;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `一、是非題 ${s1}/34 ｜ 二、選擇題 ${s2}/32 ｜ 三、配合題 ${s3}/16 ｜ 四、題組 ${s4}/18`;
+      const sb = document.getElementById('score-board');
+      sb.classList.remove('hidden');
+      sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>

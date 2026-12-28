@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺北市松山區民權國民小學113學年度第1學期期末評量國語科試題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    .q-blank {
+      display: inline-flex; align-items: center; gap: 0.15rem;
+      padding: 0 0.35rem; margin: 0 0.1rem;
+      border: 1.5px solid #334155; border-radius: 0.35rem;
+      background-color: #ffffff; font-weight: 700; color: #0f172a; line-height: 1.5;
+    }
+    .q-num { font-size: 0.8em; color: #1d4ed8; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺北市松山區民權國民小學113學年度第1學期<br>五年級期末評量國語科試題
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：臺北市松山區民權國民小學考古題（原檔名標示 114，卷首實印為 113 學年度；版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium">
+        </div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果（自動評分部分）</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：貳、短語練習（10 分）為開放作答區，請由老師或家長批改；壹、回答問題第 4 題（4 分）採規則式檢核（須包含「縱使…卻…」）。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 90</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目與內容取自「臺北市松山區民權國民小學113學年度第1學期期末評量國語科試題」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    let phoneticMode = 'select';
+
+    const wordItems = [
+      { id: 'w1', num: '1', type: 'char', prompt: 'ㄓˊ', hint: '教「」工作', ans: '職' },
+      { id: 'w2', num: '2', type: 'phonetic', prompt: '嶇', hint: '崎「嶇」', ans: 'ㄑㄩ',
+        choices: ['ㄑㄩ', 'ㄑㄩˊ', 'ㄑㄩˇ', 'ㄑㄩˋ', 'ㄐㄩ', 'ㄒㄩ', 'ㄑㄧ', 'ㄑㄧˊ', 'ㄔㄨ', 'ㄑㄨ'] },
+      { id: 'w3', num: '3', type: 'char', prompt: 'ㄌㄧㄝˋ', hint: '打「」', ans: '獵' },
+      { id: 'w4', num: '4', type: 'char', prompt: 'ㄔㄡˇ', hint: '「」陋', ans: '醜' },
+      { id: 'w5', num: '5', type: 'char', prompt: 'ㄙㄤˋ', hint: '不想「」命', ans: '喪' },
+      { id: 'w6', num: '6', type: 'char', prompt: 'ㄕㄡˋ', hint: '捕「」夾', ans: '獸' },
+      { id: 'w7', num: '7', type: 'char', prompt: 'ㄈㄨˇ', hint: '敗壞「」爛', ans: '腐' },
+      { id: 'w8', num: '8', type: 'char', prompt: 'ㄎㄨㄥˇ', hint: '十分「」怖', ans: '恐' },
+      { id: 'w9', num: '9', type: 'char', prompt: 'ㄒㄧˋ', hint: '生態體「」', ans: '系' },
+      { id: 'w10', num: '10', type: 'phonetic', prompt: '播', hint: '傳「播」', ans: 'ㄅㄛˋ',
+        choices: ['ㄅㄛ', 'ㄅㄛˊ', 'ㄅㄛˇ', 'ㄅㄛˋ', 'ㄆㄛ', 'ㄆㄛˋ', 'ㄅㄠˋ', 'ㄅㄨˋ', 'ㄇㄛˋ', 'ㄈㄢ'] },
+      { id: 'w11', num: '11', type: 'phonetic', prompt: '痕', hint: '「痕」跡', ans: 'ㄏㄣˊ',
+        choices: ['ㄏㄣ', 'ㄏㄣˊ', 'ㄏㄣˇ', 'ㄏㄣˋ', 'ㄏㄥˊ', 'ㄍㄣˊ', 'ㄣˊ', 'ㄏㄨㄣˊ', 'ㄏㄢˊ', 'ㄎㄣˇ'] },
+      { id: 'w12', num: '12', type: 'char', prompt: 'ㄕㄚ', hint: '捕「」事件', ans: '殺' },
+      { id: 'w13', num: '13', type: 'phonetic', prompt: '挫', hint: '「挫」折', ans: 'ㄘㄨㄛˋ',
+        choices: ['ㄘㄨㄛ', 'ㄘㄨㄛˊ', 'ㄘㄨㄛˇ', 'ㄘㄨㄛˋ', 'ㄗㄨㄛˋ', 'ㄔㄨㄛˋ', 'ㄘㄠˋ', 'ㄘㄨˋ', 'ㄗㄨˇ', 'ㄘㄜˋ'] },
+      { id: 'w14', num: '14', type: 'phonetic', prompt: '折', hint: '挫「折」', ans: 'ㄓㄜˊ',
+        choices: ['ㄓㄜ', 'ㄓㄜˊ', 'ㄓㄜˇ', 'ㄓㄜˋ', 'ㄗㄜˊ', 'ㄔㄜˊ', 'ㄕㄜˊ', 'ㄓˋ', 'ㄓㄨㄛˊ', 'ㄐㄧㄝˊ'] },
+      { id: 'w15', num: '15', type: 'char', prompt: 'ㄧㄢˇ', hint: '正「」ㄧㄢˇ一息', ans: '奄' },
+      { id: 'w16', num: '16', type: 'char', prompt: 'ㄑㄧㄠˋ', hint: '懸崖「」', ans: '峭' },
+      { id: 'w17', num: '17', type: 'char', prompt: 'ㄅㄧˋ', hint: '「」邊', ans: '壁' },
+      { id: 'w18', num: '18', type: 'char', prompt: 'ㄧㄥˊ', hint: '「」救', ans: '營' },
+      { id: 'w19', num: '19', type: 'char', prompt: 'ㄖㄨㄛˋ', hint: '體虛「」', ans: '弱' },
+      { id: 'w20', num: '20', type: 'char', prompt: 'ㄅㄤˋ', hint: '「」晚', ans: '傍' }
+    ];
+
+    const s1Qs = [
+      { id: 's1q1', q: '為什麼黃美秀被稱為黑熊媽媽？', opts: ['她接生過一隻黑熊', '她養了很多黑熊', '她生了一隻黑熊', '她是保育黑熊的重要推手。'], ans: 4 },
+      { id: 's1q2', q: '「我沒有預期我的研究動物會那麼慘，都瀕臨絕種了，還一半領殘障手冊。」黃美秀說這句話的情緒為何？', opts: ['阿諛奉承', '驕傲自大', '難掩心痛', '漫不經心。'], ans: 3 },
+      { id: 's1q3', q: '下列哪一個選項是本文的組織方式？', opts: ['結果→起因→經過→結果', '總說→分說→總說→分說', '論點→論據一→論據二→論證', '提出問題→分析問題→解決問題→結論。'], ans: 2 }
+    ];
+
+    const idiomOpts = [
+      ['ㄅ', '無病呻吟'], ['ㄆ', '骨瘦如柴'], ['ㄇ', '通權達變'],
+      ['ㄈ', '蚍蜉撼樹'], ['ㄉ', '厚此薄彼'], ['ㄊ', '欲罷不能'],
+      ['ㄋ', '維妙維肖'], ['ㄌ', '不甘示弱'], ['ㄍ', '爐火純青']
+    ];
+    const s3Items = [
+      { id: 's3_1', text: '1. 他善於模仿名人，尤其是模仿政治人物的舉止，簡直（　）。', ans: 'ㄋ' },
+      { id: 's3_2', text: '2. 經過數十餘年的苦心鑽研，他的廚藝已到了（　）的地步。', ans: 'ㄍ' },
+      { id: 's3_3', text: '3. 政府查緝逃漏稅不宜（　），以免落人口實。', ans: 'ㄉ' },
+      { id: 's3_4', text: '4. 經歷了一場大病，使他變得（　）。', ans: 'ㄆ' },
+      { id: 's3_5', text: '5. 這事已勢不可遏，任何想阻擋它的人都如同螳臂當車、（　）。', ans: 'ㄈ' }
+    ];
+
+    const typoAns = ['穩', '制', '疤', '臼', '艱', '閒', '畢', '禱'];
+
+    const s5Qs = [
+      { id: 's5_1', q: '王維是唐朝著名的山水田園詩人，作品大多描繪「恬淡」的生活，展現悠閒自在、潔身自好的意境。句中的「恬淡」可以怎樣解釋？', opts: ['光明磊落、心胸開闊', '心境清靜、不求名利', '嚴以律己、任勞任怨', '隨波逐流、平凡自樂。'], ans: 2 },
+      { id: 's5_2', q: '下列哪個「肥」的意思和其他不同？', opts: ['「肥」沃', '「肥」胖', '「肥」肉', '「肥」豬。'], ans: 1 },
+      { id: 's5_3', q: '與達駭黑熊走入山林一文中提到，「我學到了許多課本沒有的知識，爺爺完全熟讀了山林這本大書。」句子中的「大書」是指什麼？', opts: ['部落族人共同製作的寶貴書籍', '從電腦列印出且裝訂成冊的百科全書', '山林變化與生態的知識', '部落傳說中關於建築的秘訣。'], ans: 3 },
+      { id: 's5_4', q: '荒島上的國王一文中，下列哪個句子顯示主角已經「越來越能樂觀接受命運的安排，也能在自給自足的生活中自得其樂」？', opts: ['我試了許多方法做出一艘獨木舟', '一場突如其來的地震，讓洞頂倒塌', '在沙灘上突然出現一個人的腳印……', '利用石塊堆成簡易的烤爐，烤出香氣十足的麵包。'], ans: 4 },
+      { id: 's5_5', q: '最勇敢的女孩一文中，強調什麼是「真正的勇敢」？', opts: ['勇於挑戰冒險的活動', '勉強自己遵循別人的想法', '心中從來沒有一絲恐懼', '縱使心中害怕，卻還是願意為信念前進。'], ans: 4 },
+      { id: 's5_6', q: '下列何者不是送別、秋夜寄丘員外這兩首詩的相似之處？', opts: ['皆點出時間', '皆敘述自己當時正在做的事', '內容描寫夫妻之間的感情', '透過景物引發思念的心情。'], ans: 3 },
+      { id: 's5_7', q: '我大喊□「難道這就是我生命的終點□不□我得努力救自己□」空格中應填入哪些標點符號？', opts: ['：？！！', '：？？！', '：，？。', '：？！。'], ans: 1 },
+      { id: 's5_8', q: '議論文是講道理的文章，下列敘述何者錯誤？', opts: ['通常會在最後一段才提出自己的論點，給讀者驚喜', '包含論點、論據、論證三個要素', '論據就是舉出論點的證據', '論據可以用故事的方法呈現。'], ans: 1 },
+      { id: 's5_9', q: '最勇敢的女孩一文中，下列何者不是馬拉拉爭取權利的做法？', opts: ['在網站上記錄被控制的生活', '鼓勵孩子與老師都拿起武器反抗暴政', '發表演講', '參加許多抗議活動。'], ans: 2 },
+      { id: 's5_10', q: '為生命找出口一文中，路易斯‧勃萊爾發明盲人專用點字法，造福盲人。下列哪個詞語適合用來形容他？', opts: ['團結力量大', '化悲憤為力量', '天生我才必有用', '好的開始是成功的一半。'], ans: 3 },
+      { id: 's5_11', q: '有關在挫折中成長一文，下列敘述何者錯誤？', opts: ['開頭以設問法引起讀者興趣', '以植物適應環境的例子作為論據', '舉出自己經歷挫折的例子讓讀者感同身受', '引用名人的話語佐證自己的觀點。'], ans: 2 },
+      { id: 's5_12', q: '有關與達駭黑熊走入山林一文，下列敘述何者錯誤？', opts: ['課文以第一人稱方式書寫，拉近與讀者的距離', '是乜寇‧索克魯曼的作品', '描述小男孩與爺爺上山打獵的經歷，帶出布農族的文化傳統', '「達駭黑熊」就是小男孩，主要描寫他變成黑熊的經過。'], ans: 4 }
+    ];
+
+    const s6aQs = [
+      { id: 's6a_1', q: '下列何者錯誤？', opts: ['用「綠螘新醅酒」招待朋友，表示不想要朋友來喝酒，隨便對待他', '此詩為五言絕句', '押「ㄨ」韻，韻腳是「爐」、「無」', '從詩中可以推測季節是冬季。'], ans: 1 },
+      { id: 's6a_2', q: '下列哪一首詩不是講朋友間的友情？', opts: ['桃花潭水深千尺，不及汪倫送我情。《贈汪倫》', '獨在異鄉為異客，每逢佳節倍思親。《九月九日憶山東兄弟》', '勸君更盡一杯酒，西出陽關無故人。《渭城曲》', '孤帆遠影碧空盡，唯見長江天際流。《黃鶴樓送孟浩然之廣陵》。'], ans: 2 }
+    ];
+
+    const s6bQs = [
+      { id: 's6b_1', q: '在永遠不會太晚一文中，作者想傳達的論點是什麼？', opts: ['不管想做什麼，都要請朋友協助', '不管想做什麼，都要經過家人的同意', '不管想做什麼，一定要趁早', '不管想做什麼，都不會太晚。'], ans: 4 },
+      { id: 's6b_2', q: '在永遠不會太晚一文中，作者如何安排論據，來支持他的論點？', opts: ['舉出自己親身經歷', '列舉國內、外名人成功的案例', '請成功人士現身說法', '引用經典名著的內文。'], ans: 2 },
+      { id: 's6b_3', q: '文章中，作者所舉的兩個例子，有什麼相同之處？', opts: ['都沒有因為自己的年紀大而放棄夢想', '都因為羨慕別人的成就才開始有夢想', '都得到親朋好友的支持才能實現夢想', '都在年輕的時候就確認了自己的夢想。'], ans: 1 }
+    ];
+
+    function normalizeFuzzy(s) {
+      return s.replace(/[\sˊˇˋ˙]/g, '');
+    }
+
+    function setPhoneticMode(mode) {
+      phoneticMode = mode;
+      renderWordInputs();
+      document.querySelectorAll('.pm-btn').forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = active
+          ? 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600'
+          : 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:border-blue-400';
+      });
+    }
+
+    function renderWordInputs() {
+      const box = document.getElementById('word-inputs-grid');
+      if (!box) return;
+      box.innerHTML = wordItems.map(it => {
+        let ctrl = '';
+        if (it.type === 'char') {
+          ctrl = `<input type="text" id="${it.id}" maxlength="1" placeholder="國字" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-lg bg-white">`;
+        } else if (phoneticMode === 'select') {
+          ctrl = `<select id="${it.id}" class="border border-slate-300 rounded-lg px-2 py-1.5 font-bold text-blue-700 bg-white">
+            <option value="">請選注音</option>
+            ${it.choices.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>`;
+        } else {
+          ctrl = `<input type="text" id="${it.id}" placeholder="${phoneticMode === 'strict' ? '含聲調' : '免聲調'}" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold bg-white">`;
+        }
+        return `<div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-1.5">
+          <div class="text-xs font-bold text-blue-700">${it.num}. ${it.type === 'char' ? '寫國字' : '寫注音'}</div>
+          <div class="text-sm text-slate-600">${it.hint}</div>
+          <div class="text-xs font-medium text-slate-500">題目：${it.prompt}</div>
+          ${ctrl}
+          <div id="fb-${it.id}" class="hidden text-xs font-bold text-center"></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderExam() {
+      const main = document.getElementById('exam-container');
+      let html = '';
+
+      // 壹
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          壹、國字注音、回答問題 <span class="text-sm font-normal text-slate-500">（共 30 分）</span>
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-base leading-loose space-y-3 mb-5">
+          <p>身為臺灣第一位入山研究臺灣黑熊的學者，將近三十年的研究保育路途，她就是「黑熊媽媽」黃美秀。為了去美國讀書，她放棄了安穩的教<span class="q-blank"><span class="q-num">1</span>ㄓˊ</span>工作，獨自赴美國明尼蘇達大學深造，也開啟了與黑熊的緣分。</p>
+          <p>初回臺為博士論文做研究時，黃美秀捕捉繫放了十五隻熊，當時的研究地點要在崎<span class="q-blank"><span class="q-num">2</span>嶇</span>的山路步行四天才能抵達的深山裡，「連嚮導都跟我說熊在這裡很安全，因為不會有人去那邊打<span class="q-blank"><span class="q-num">3</span>ㄌㄧㄝˋ</span>。」但<span class="q-blank"><span class="q-num">4</span>ㄔㄡˇ</span>陋的事實卻是捕捉到的十五隻熊中，竟有高達八隻斷手斷腳，那都是熊落入陷阱後不想<span class="q-blank"><span class="q-num">5</span>ㄙㄤˋ</span>命，掙脫捕<span class="q-blank"><span class="q-num">6</span>ㄕㄡˋ</span>夾逃跑後，接著四肢就敗壞<span class="q-blank"><span class="q-num">7</span>ㄈㄨˇ</span>爛，十分<span class="q-blank"><span class="q-num">8</span>ㄎㄨㄥˇ</span>怖。黃美秀的心臟激動跳著，「我沒有預期我的研究動物會那麼慘，都瀕臨絕種了，還一半領殘障手冊。」</p>
+          <p>「很多人問我保育黑熊要幹嘛？熊沒有就沒有了，殊不知熊在生態體<span class="q-blank"><span class="q-num">9</span>ㄒㄧˋ</span>裡扮演多重要的角色。」她以「生態平衡」概念為例，「大魚吃小魚、小魚吃蝦米，熊是大型頂層的食肉目動物，會吃山羌、野山羊，有時候還會捕捉水鹿，在生態調控上有一定重要性。」而臺灣黑熊愛吃山櫻花，讓牠們吃下種子，透過長距離跑動、排便，就達成種子傳<span class="q-blank"><span class="q-num">10</span>播</span>的目的，本來沒有山櫻花的地方，因黑熊移動<span class="q-blank"><span class="q-num">11</span>痕</span>跡就有了，這影響著森林的動態和演替。</p>
+          <p>從屏東霧台鄉捕<span class="q-blank"><span class="q-num">12</span>ㄕㄚ</span>事件、到南投武界部落的黑熊「16711」野放後不久即被陷阱套住，接著被槍打死，層出不窮的<span class="q-blank"><span class="q-num">13</span>挫</span><span class="q-blank"><span class="q-num">14</span>折</span>，考驗著黃美秀與研究團隊的心志。黃美秀從牆面取下前些日子沒能救回的黑熊照片，輕輕撫著，相比過往談及現況總是激動難息，眼前的黃美秀多了股平靜豁達。照片裡的母熊，當時被通報正<span class="q-blank"><span class="q-num">15</span>ㄧㄢˇ</span>ㄧㄢˇ一息躺在懸崖<span class="q-blank"><span class="q-num">16</span>ㄑㄧㄠˋ</span><span class="q-blank"><span class="q-num">17</span>ㄅㄧˋ</span>邊，黃美秀和救援團隊趕到山上<span class="q-blank"><span class="q-num">18</span>ㄧㄥˊ</span>救，卻因位置太險峻無法靠近，只能透過垂吊食物緊急救援，但熊仍一動也不動，幾天之後，成了一具屍體。</p>
+          <p>直至今日，黃美秀仍時常想著「牠生病身體虛<span class="q-blank"><span class="q-num">19</span>ㄖㄨㄛˋ</span>的時候，靜靜躺在懸崖邊上，每天看著日出、星辰、月亮，從早晨到<span class="q-blank"><span class="q-num">20</span>ㄅㄤˋ</span>晚，等待著自己的死亡，不知道為什麼我可以想像那個畫面，很震撼，也讓我思考，如果是我，能這樣優雅地死去好像也不錯。」黑熊淡然面對死亡的姿態，讓一向急迫想改變現狀的她開始放下執念。</p>
+          <p>與其設定時限逼迫自己，倒不如選定正確方向盡力而為、做多少是多少。黃美秀轉念之餘，也看見那些在身後默默支持的人們，「像年幼的南安小熊野放時，好多人幫忙，也很多人捐款，這讓我看到希望，有時候雖然感覺自己孤軍奮鬥、高處不勝寒，可是一回頭，其實好多人都挺你，這讓我覺得好像可以繼續走下去。」</p>
+          <p>山林偌大，黃美秀儘管累，仍沒停下腳步，瘦小的身軀隨著步伐再次沒入山中，映在遠處的黑熊眼底，卻是回家路上最耀眼的光。</p>
+          <p class="text-sm text-slate-600 text-right">◎改寫自【優人物】穿梭山林二十年 為臺灣黑熊點亮前路「黑熊媽媽」黃美秀</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-800">● 國字注音：依照題號寫出國字或注音 <span class="text-sm font-normal text-slate-500">（每答 1 分，共 20 分）</span></h3>
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              <span class="text-xs text-slate-500">注音模式：</span>
+              <button type="button" data-mode="strict" onclick="setPhoneticMode('strict')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">A 嚴格輸入</button>
+              <button type="button" data-mode="fuzzy" onclick="setPhoneticMode('fuzzy')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">B 容錯輸入</button>
+              <button type="button" data-mode="select" onclick="setPhoneticMode('select')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600">C 下拉選單</button>
+            </div>
+          </div>
+          <div id="word-inputs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-bold text-slate-800">● 回答問題：依照上文回答問題</h3>
+          ${s1Qs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}（2 分）</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">4. 看完此篇文章，你覺得黃美秀是一個有怎樣人格特質的人？請以<strong>縱使……卻……</strong>句型造句。（4 分；規則式檢核）</p>
+            <textarea id="s1q4" rows="2" placeholder="請依文章內容與「縱使…卻…」句型造句..." class="w-full border border-slate-300 rounded-lg p-3 bg-white"></textarea>
+            <div id="fb-s1q4" class="hidden text-sm font-medium"></div>
+          </div>
+        </div>
+      </section>`;
+
+      // 貳、短語練習
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          貳、短語練習 <span class="text-sm font-normal text-slate-500">（每格 2 分，共 10 分；開放作答區，請由老師或家長批改）</span>
+        </h2>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">1. 例：一輪火紅的夕陽。</p>
+            <div class="flex flex-wrap items-center gap-2">（一<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）的（<input type="text" class="w-24 border border-slate-300 rounded px-2 py-1">）。</div>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <p class="font-medium">2. 例：忍受無數的失敗。</p>
+            <div class="flex flex-wrap items-center gap-2">（<input type="text" class="w-20 border border-slate-300 rounded px-2 py-1">）（<input type="text" class="w-20 border border-slate-300 rounded px-2 py-1">）的（<input type="text" class="w-20 border border-slate-300 rounded px-2 py-1">）。</div>
+          </div>
+        </div>
+      </section>`;
+
+      // 參、成語
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          參、將最適合句子的成語代號填入（ ）中 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 10 分）</span>
+        </h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium text-blue-900">
+            ${idiomOpts.map(([k, v]) => `<span>${k}、${v}</span>`).join('')}
+          </div>
+          ${s3Items.map(it => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
+            <span class="flex-1">${it.text}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="${it.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white font-bold text-blue-700">
+                <option value="">請選</option>
+                ${idiomOpts.map(([k]) => `<option value="${k}">${k}</option>`).join('')}
+              </select>
+              <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 肆、改錯別字
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          肆、改錯別字 <span class="text-sm font-normal text-slate-500">（每字 2 分，共 16 分；請從短文找出 8 個錯別字，填入正確國字，順序不限）</span>
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-base leading-loose mb-4">
+          從小到現在，我印象最深刻的事情就是學騎腳踏車。一開始由爸媽兩人各扶一邊把手，慢慢教我腳要踩隱，身體盡量保持平衡，控製把手，朝前進方向騎。我在爸媽的鼓勵與教導下，慢慢學習。起初我經常摔倒，曾經手掌破皮、膝蓋擦傷，也留下巴痕，甚至還有一次是手臂脫舊，三個月才復原！受傷時，我對媽媽說：「我不要再騎腳踏車了！」媽媽安慰我：「學習過程中難免會遇上挫折，跌倒了再爬起來，總有一天你一定能克服堅難，體會騎腳踏車的悠間自在。」現在我會騎腳踏車了，我也和爸媽相約國小篳業前要騎車環島，我在心中祈擣這個約定可以早日實現。
+        </div>
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          ${[1,2,3,4,5,6,7,8].map(i => `<div class="bg-white border border-slate-200 rounded-lg p-2 flex flex-col items-center gap-1">
+            <span class="text-xs font-bold text-blue-700">${i}</span>
+            <input type="text" id="ty${i}" maxlength="1" class="w-10 border border-slate-300 rounded px-1 py-0.5 text-center font-bold text-lg">
+            <span id="fb-ty${i}" class="hidden text-xs font-bold"></span>
+          </div>`).join('')}
+        </div>
+        <div id="fb-typo-summary" class="hidden mt-2 text-sm font-medium"></div>
+      </section>`;
+
+      // 伍、選擇題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          伍、選出最適當的答案 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 24 分）</span>
+        </h2>
+        <div class="space-y-4">
+          ${s5Qs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 陸、閱讀測驗
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          陸、閱讀測驗 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 10 分）</span>
+        </h2>
+        <div class="space-y-6">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-4">
+            <h3 class="font-bold text-blue-900">(一) 問劉十九　唐 白居易</h3>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-2">
+              <p class="text-center font-bold text-lg">綠螘新醅酒，紅泥小火爐。晚來天欲雪，能飲一杯無？</p>
+              <p class="text-xs sm:text-sm text-slate-600"><strong>注釋：</strong>1. 劉十九：唐代詩人劉禹錫的堂兄劉禹銅，是洛陽一富商，與白居易常有往來。2. 綠螘：指浮在新釀的沒有過濾的米酒上的綠色泡沫。3. 醅：釀造。4. 綠螘新醅酒：「螘」同「蟻」，酒是新釀的酒。新釀酒未濾清時，酒面浮起酒渣，色微綠，細如蟻。5. 雪：下雪，這裡作動詞用。6. 無：表示疑問的語氣詞，相當於「嗎」。</p>
+              <p class="text-xs sm:text-sm text-slate-700"><strong>語譯：</strong>我家新釀的米酒還未過濾，酒面上泛起一層綠泡，香氣撲鼻。用紅泥燒制成的燙酒用的小火爐也已準備好了。天色陰沉，看樣子晚上即將要下雪，能否留下與我共飲一杯？</p>
+            </div>
+            ${s6aQs.map((q, idx) => `<div class="bg-white border border-slate-200 rounded-lg p-3">
+              <p class="font-medium mb-2"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+              <div class="grid grid-cols-1 gap-2">
+                ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2 rounded-lg border border-slate-200 hover:border-blue-400">
+                  <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                  <span>${circNums[i]} ${opt}</span>
+                </label>`).join('')}
+              </div>
+              <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+            </div>`).join('')}
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-4">
+            <h3 class="font-bold text-blue-900">(二) 永遠不會太晚　王溢嘉</h3>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-2.5">
+              <p>在這個講求效率的時代裡，很多人總是抱怨他們起步太晚，一切都已經太遲。</p>
+              <p>如果是短時間的競爭，譬如一百公尺短跑，那起步太晚，可能真的會太遲。但如果是馬拉松長跑，起步比別人晚一點，並非勝負的關鍵。人生的旅途比馬拉松更長上好幾萬倍，特別是對年輕人來說，不管想做什麼，應該都沒有「太晚」的問題。</p>
+              <p>想當一位優秀的醫生，要幾歲讀醫學院才不會太晚？史懷哲為了實現他到非洲從事醫療傳道的理想，而去讀醫學院時，已經三十歲。三十歲才去讀漫長而艱辛的醫學院，不只「太晚」，簡直就是「跟自己過不去」。但他卻義無反顧，並在三十八歲時，通過醫師資格考試時。</p>
+              <p>想當一位傑出的畫家，要幾歲開始學畫才不會太晚？臺糖工程師劉其偉在一次參觀畫展後，興起了繪畫的渴望。於是回家後就去買紙張和材料，正式提起畫筆，開始「學」作畫，當時他已三十八歲。有了興趣，再加上勤學，他的藝進神速，不僅作品連連得獎，更成為藝術系的教授。</p>
+              <p>抱怨自己想做什麼事已經「太晚」，通常只是不想努力的藉口。一個人只要有強烈的自我期許，對自己想做的事充滿熱情，就「永遠不會太晚」。</p>
+              <p class="text-xs text-slate-600 text-right">◎節錄自王溢嘉《永遠不會太晚》</p>
+            </div>
+            ${s6bQs.map((q, idx) => `<div class="bg-white border border-slate-200 rounded-lg p-3">
+              <p class="font-medium mb-2"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2 rounded-lg border border-slate-200 hover:border-blue-400">
+                  <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                  <span>${circNums[i]} ${opt}</span>
+                </label>`).join('')}
+              </div>
+              <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </section>`;
+
+      main.innerHTML = html;
+      renderWordInputs();
+    }
+
+    function setFb(id, ok, msg) {
+      const el = document.getElementById(`fb-${id}`);
+      if (!el) return;
+      el.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+      el.classList.add(ok ? 'text-emerald-600' : 'text-rose-600');
+      el.innerHTML = msg;
+    }
+
+    function gradeExam() {
+      let s1w = 0, s1q = 0, s3 = 0, s4 = 0, s5 = 0, s6 = 0;
+
+      wordItems.forEach(it => {
+        const val = document.getElementById(it.id).value.trim();
+        let ok = false;
+        if (it.type === 'char' || phoneticMode === 'select' || phoneticMode === 'strict') ok = val === it.ans;
+        else ok = val !== '' && normalizeFuzzy(val) === normalizeFuzzy(it.ans);
+        if (ok) s1w += 1;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      s1Qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s1q += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      const sen = document.getElementById('s1q4').value.trim();
+      const senOk = sen.length >= 10 && /縱使.+卻/.test(sen);
+      if (senOk) s1q += 4;
+      setFb('s1q4', senOk, senOk ? '✓ 結構符合（縱使…卻…）' : '✗ 須包含「縱使…卻…」且語意完整');
+
+      s3Items.forEach(it => {
+        const v = document.getElementById(it.id).value;
+        const ok = v === it.ans;
+        if (ok) s3 += 2;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      const validT = new Set(typoAns);
+      const usedT = new Set();
+      for (let i = 1; i <= 8; i++) {
+        const v = document.getElementById(`ty${i}`).value.trim();
+        const ok = v && validT.has(v) && !usedT.has(v);
+        if (ok) { s4 += 2; usedT.add(v); }
+        setFb(`ty${i}`, ok, ok ? '✓' : (usedT.has(v) ? '重複' : '✗'));
+      }
+      const ts = document.getElementById('fb-typo-summary');
+      ts.classList.remove('hidden');
+      ts.className = s4 === 16 ? 'mt-2 text-sm font-medium text-emerald-600' : 'mt-2 text-sm font-medium text-slate-600';
+      ts.innerHTML = '正解參考：隱→<strong>穩</strong>、製→<strong>制</strong>、巴→<strong>疤</strong>、舊→<strong>臼</strong>、堅→<strong>艱</strong>、間→<strong>閒</strong>、篳→<strong>畢</strong>、擣→<strong>禱</strong>';
+
+      s5Qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s5 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      [...s6aQs, ...s6bQs].forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s6 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      const total = s1w + s1q + s3 + s4 + s5 + s6;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `壹、國字注音 ${s1w}/20 ＋ 回答 ${s1q}/10 ｜ 參、成語 ${s3}/10 ｜ 肆、改錯 ${s4}/16 ｜ 伍、選擇 ${s5}/24 ｜ 陸、閱讀 ${s6}/10`;
+      const sb = document.getElementById('score-board');
+      sb.classList.remove('hidden');
+      sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"], textarea').forEach(t => t.value = '');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>

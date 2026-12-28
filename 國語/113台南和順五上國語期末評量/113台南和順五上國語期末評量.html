@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺南市和順國小113學年度第一學期第二次評量五年級國語科評量試卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+      .shadow-xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">
+        臺南市和順國小113學年度第一學期<br>第二次評量五年級國語科評量試卷
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">
+        原始試題來源：臺南市和順國小考古題（版權歸原出題教師與學校所有）
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>五年</span>
+          <input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+          <span>班</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>座號：</span>
+          <input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium">
+        </div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg">
+          <span>姓名：</span>
+          <input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium">
+        </div>
+      </div>
+    </header>
+
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">評量結果</h2>
+          <p id="score-detail" class="text-sm text-slate-600 mt-1"></p>
+          <p class="text-xs text-slate-500 mt-1">註：三、改錯字原卷印「共 6 分」，但實際共 8 格（每答 1 分），故總分以 100 分計。</p>
+        </div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm">
+          <span class="text-sm text-slate-500 font-medium">得分</span>
+          <span id="total-score" class="text-4xl font-bold text-blue-600">0</span>
+          <span class="text-sm text-slate-500">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" id="submit-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition transform active:scale-95 text-base sm:text-lg">
+        提交試卷並評分
+      </button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition active:scale-95 text-base sm:text-lg">
+        重新作答
+      </button>
+    </footer>
+
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>
+        本試卷之原始題目與內容取自「臺南市和順國小113學年度第一學期第二次評量五年級國語科評量試卷」考古題，
+        著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；
+        若原權利人認為有任何不妥或需撤除，請聯繫立即下架。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const circNums = ['①', '②', '③', '④'];
+    let phoneticMode = 'select';
+
+    const wordItems = [
+      { id: 'w1', num: '1', type: 'phonetic', prompt: '藉', hint: '狼「藉」', ans: 'ㄐㄧˊ',
+        choices: ['ㄐㄧ', 'ㄐㄧˊ', 'ㄐㄧˇ', 'ㄐㄧˋ', 'ㄐㄧㄝˋ', 'ㄐㄧㄝˊ', 'ㄒㄧˊ', 'ㄑㄧˊ', 'ㄓˊ', 'ㄔˊ'] },
+      { id: 'w2', num: '2', type: 'char', prompt: 'ㄒㄩㄢˊ', hint: '「」轉', ans: '旋' },
+      { id: 'w3', num: '3', type: 'char', prompt: 'ㄍㄡˋ', hint: '能「」', ans: '夠' },
+      { id: 'w4', num: '4', type: 'char', prompt: 'ㄐㄧㄡˋ', hint: '「」竟', ans: '究' },
+      { id: 'w5', num: '5', type: 'phonetic', prompt: '擔', hint: '重「擔」', ans: 'ㄉㄢˋ',
+        choices: ['ㄉㄢ', 'ㄉㄢˊ', 'ㄉㄢˇ', 'ㄉㄢˋ', 'ㄊㄢ', 'ㄊㄢˊ', 'ㄉㄤˋ', 'ㄓㄢˋ', 'ㄉㄚˋ', 'ㄉㄞˋ'] },
+      { id: 'w6', num: '6', type: 'char', prompt: 'ㄏㄨˊ', hint: '圓「」', ans: '弧' },
+      { id: 'w7', num: '7', type: 'phonetic', prompt: '垂', hint: '「垂」掛', ans: 'ㄔㄨㄟˊ',
+        choices: ['ㄔㄨㄟ', 'ㄔㄨㄟˊ', 'ㄔㄨㄟˇ', 'ㄔㄨㄟˋ', 'ㄘㄨㄟˊ', 'ㄓㄨㄟ', 'ㄓㄨㄟˋ', 'ㄕㄨㄟˊ', 'ㄔㄨˊ', 'ㄔㄨㄢˊ'] },
+      { id: 'w8', num: '8', type: 'phonetic', prompt: '赦', hint: '獲「赦」', ans: 'ㄕㄜˋ',
+        choices: ['ㄕㄜ', 'ㄕㄜˊ', 'ㄕㄜˇ', 'ㄕㄜˋ', 'ㄔㄜˋ', 'ㄓㄜˋ', 'ㄙㄜˋ', 'ㄕˋ', 'ㄕㄚˋ', 'ㄒㄧㄝˋ'] },
+      { id: 'w9', num: '9', type: 'char', prompt: 'ㄨㄟˋ', hint: '守「」', ans: '衛' },
+      { id: 'w10', num: '10', type: 'phonetic', prompt: '彆', hint: '「彆」扭', ans: 'ㄅㄧㄝ',
+        choices: ['ㄅㄧㄝ', 'ㄅㄧㄝˊ', 'ㄅㄧㄝˇ', 'ㄅㄧㄝˋ', 'ㄆㄧㄝ', 'ㄆㄧㄝˇ', 'ㄅㄧˋ', 'ㄇㄧㄝˋ', 'ㄉㄧㄝˊ', 'ㄅㄛˊ'] }
+    ];
+
+    const s2Qs = [
+      { id: 's2_1', q: '在鳥鳴澗一詩中，是什麼驚動了山林的鳥雀？', opts: ['嘈雜的人聲', '潔白的月光', '刺眼的陽光', '潺潺的水聲'], ans: 2 },
+      { id: 's2_2', q: '在小小力量將世界照亮一文中，小萊恩決定透過捐款來幫助非洲國家做什麼事情？', opts: ['提供食物', '打掃環境', '裝設電燈', '開挖水井'], ans: 4 },
+      { id: 's2_3', q: '在耶誕禮物一文中，從「上帝呀，求求您，讓他覺得我依然很美麗」從這句話可以知道黛拉的心情最有可能會是如何？', opts: ['疑惑', '不滿', '擔心', '期待'], ans: 3 },
+      { id: 's2_4', q: '在男生說，女生說一文中，彤彤的媽媽畢業後，和同學間的狀況是怎樣？', opts: ['因戰爭而失去了聯繫', '依舊常常聯絡、問候', '長大後就失去音訊了', '大吵一架後就彼此疏離了'], ans: 2 },
+      { id: 's2_5', q: '在嘗嘗我的家鄉味一文中，「眼底流出一池感動的鹹水」是下列何者所造成的影響？', opts: ['鮭魚子的晶亮', '海洋的美景', '米飯的美味', '山葵的嗆辣'], ans: 4 },
+      { id: 's2_6', q: '在小小力量將世界照亮一文中，彰化當地的移工遇到了什麼問題？', opts: ['飽受語言不通之苦，不容易購買火車票', '工資太低而無法溝買火車票', '生活習慣不同，導致購買東西時經常鬧笑話', '生活的時間不長，所以不熟悉車站的規範'], ans: 1 },
+      { id: 's2_7', q: '在嘗嘗我的家鄉味一文中，麵團是在哪裡「劈里啪啦的發火」？', opts: ['口中', '窯裡', '手上', '鍋裡'], ans: 2 },
+      { id: 's2_8', q: '根據高第的魔法建築課文的描述，下列何者是高第作品的特色？', opts: ['有許多神話人物的雕塑', '將對大自然的觀察融入建築物中', '雕刻技術粗糙、品質參差不齊', '造型單調、古板又樸素'], ans: 2 },
+      { id: 's2_9', q: '在男生說，女生說一文中，外公認為要用什麼態度和同學相處比較適當？', opts: ['彆扭', '憤怒', '坦承', '對立'], ans: 3 },
+      { id: 's2_10', q: '在嘗嘗我的家鄉味一文中，「請青菜和肉塊洗一場熱熱的濃濃稠稠的香料澡」指的是什麼食物？', opts: ['拉麵', '披薩', '咖哩', '壽司'], ans: 3 },
+      { id: 's2_11', q: '在耶誕禮物的最後，為什麼吉姆會覺得今年的耶誕節是「最快樂的」？', opts: ['非常喜歡黛拉的新髮型跟禮物', '兩人都得到了非常實用的禮物', '理解兩人為對方著想的那份關心', '知道黛拉非常了解自己的喜好'], ans: 3 },
+      { id: 's2_12', q: '在早發白帝城一詩中，詩人使用了誇張、對比的手法。請問這樣的寫法有什麼好處？', opts: ['強烈凸顯出詩人的想法', '讓詩句讀起來更艱深', '使讀者產生誤會', '拉遠與讀者的距離'], ans: 1 },
+      { id: 's2_13', q: '根據高第的魔法建築課文的敘述，下列何者最有可能是作者認為高第的建築獨樹一格的原因？', opts: ['與其他的建築差異不大', '沒有一棟建築是已經完工的', '外觀比想像中還要樸素', '充滿了想像與個人特色'], ans: 4 }
+    ];
+
+    const s3Items = [
+      { id: 's3_1', text: '1. 每年拜訪世界遣產聖家堂的遊客有數百萬人，可說是舉世聞名的韋大建築。', ans: ['遺', '偉'] },
+      { id: 's3_2', text: '2. 老鷹在天空中盤旅，尋找地面上的獵物，準備隨時飛樸而下。', ans: ['旋', '撲'] },
+      { id: 's3_3', text: '3. 弟弟和哥哥鬧了一早上的幣扭，原來是哥哥將弟弟的手裱弄丟了。', ans: ['彆', '錶'] },
+      { id: 's3_4', text: '4. 媽媽早上急急忙忙的出門，看到傳單我才光然大悟，原來是百貸公司今天有活動。', ans: ['恍', '貨'] }
+    ];
+
+    const s4Idioms = ['不落窠臼', '按圖索驥', '老嫗能解', '拋磚引玉', '迎刃而解', '拾人牙慧'];
+    const s4Sentences = [
+      { id: 's4_1', text: '做事若只是○○○○，不知視情況調整，將很難面臨充滿變化的環境。', ans: '按圖索驥' },
+      { id: 's4_2', text: '他的作品○○○○，充滿個人風格，在一眾樸實的作品中相當顯眼。', ans: '不落窠臼' },
+      { id: 's4_3', text: '水管塞住兩天的問題，在水電工的處理下○○○○，媽媽因此鬆了一口氣。', ans: '迎刃而解' },
+      { id: 's4_4', text: '這位作家喜歡用淺白的文字描述故事，內容○○○○，因此他的作品很受各年齡層讀者的歡迎。', ans: '老嫗能解' },
+      { id: 's4_5', text: '她一開始提出的建議產生○○○○的效果，討論聲漸漸熱烈了起來。', ans: '拋磚引玉' },
+      { id: 's4_6', text: '能夠吸引大家注意力的多是創新的想法，而不是○○○○的老套。', ans: '拾人牙慧' }
+    ];
+
+    const s5Items = [
+      { id: 's5_1', text: '① 情緒是魔鬼，衝動之下容易作出令人後悔的事，這位老者（　）年輕人改掉自己的壞脾氣以避免吃虧。', ans: 'C' },
+      { id: 's5_2', text: '② 黛拉的長髮美得令人（　），讓埃及豔后的珍奇珠寶都黯然失色。', ans: 'G' },
+      { id: 's5_3', text: '③ 天氣急遽轉冷，這時來一碗（　）玉米濃湯可真是太棒了！', ans: 'H' },
+      { id: 's5_4', text: '④ （　）的花東縱谷，總是吸引許多繁忙的現代人假日出遊，藉以放鬆。', ans: 'A' },
+      { id: 's5_5', text: '⑤ 入秋了，位在新北市泰安區的楓樹河濱公園，有名的紫色花瀑走道也跟著綻放，一整片艷紫色的花廊，十分吸睛，吸引許多路人實地（　）。', ans: 'E' },
+      { id: 's5_6', text: '⑥ 國華擁有一雙（　）的雙眼，生活中的點滴都成為他寫作的素材。', ans: 'B' }
+    ];
+
+    const s6Qs = [
+      { id: 's6_1', q: '「柔美」的「柔」是什麼意思？', opts: ['溫和而不強烈的', '輕巧而不厚重', '容易而不困難的', '輕鬆而不繁雜的'], ans: 1 },
+      { id: 's6_2', q: '下列哪一組語詞的意思兩兩相似？', opts: ['敵對／友好', '光明磊落／偷偷摸摸', '密切／疏離', '法子／方法'], ans: 4 },
+      { id: 's6_3', q: '「他認為□□的作息可以讓身體更加健康，所以他每天都會盡量維持著固定的生活模式。」□中最適合填入哪一個語詞？', opts: ['法律', '音律', '旋律', '規律'], ans: 4 },
+      { id: 's6_4', q: '(1) 灰白石柱如參天巨木。(2) 布滿甜甜的白糖霜。以上兩句運用的修辭依序為何？', opts: ['類疊、映襯', '感嘆、轉化', '譬喻、類疊', '轉化、譬喻'], ans: 3 },
+      { id: 's6_5', q: '下列語詞中何者讀音不為「ㄅㄛ」？', opts: ['音「波」', '山「坡」', '「玻」璃', '「菠」蘿麵包'], ans: 2 },
+      { id: 's6_6', q: '下列語詞中的「ㄒㄩㄣˋ」字形，何者與「訊」字不同？', opts: ['「ㄒㄩㄣˋ」息', '「ㄒㄩㄣˋ」速', '簡「ㄒㄩㄣˋ」', '音「ㄒㄩㄣˋ」'], ans: 2 },
+      { id: 's6_7', q: '「事實」指能被驗證的一件事或一段敘述，而「觀點」為人們針對事實所表達的感覺和看法，本身沒有絕對。請分辨下面句子當中，屬於「事實」或「觀點」的敘述何者正確？', opts: ['「只要多點付諸實行的勇氣，小小力量也能將世界照亮」屬於事實。', '「不要區分男生、女生，彼此以坦誠的態度相互對待，就是最好的法子」屬於觀點。', '「棒球比賽由兩個隊伍組成」屬於觀點。', '「從小喜愛觀察大自然的高第將作品風格融入樹木、花草、貝殼、海浪等元素」屬於觀點。'], ans: 2 }
+    ];
+
+    const s7Items = [
+      { id: 's7_1', text: '小真平時做事總是「仔細認真」，「斤斤計較」的處理每一個細節！本句中「」內的詞都是褒義詞。', ans: 'X' },
+      { id: 's7_2', text: '李白是唐代有名的浪漫派詩人，風格上常用誇張手法與淺白的語言進行創作，後人因此稱他為「詩仙」。', ans: 'O' },
+      { id: 's7_3', text: '絕句盛行於中國唐代，是一種篇幅短小的詩歌，特性是第二、四句都要押韻。', ans: 'O' },
+      { id: 's7_4', text: '林良，筆名子敏，擅長以生活經驗出發描寫，作品內容幽默，顯露出「生活即風格」的特色。', ans: 'O' },
+      { id: 's7_5', text: '「看到同學跌倒，小樂不但沒有嘲笑他，反而過去將同學扶起來」屬於連貫句型。', ans: 'X' },
+      { id: 's7_6', text: '小說是一種重要的文學體裁，它與童話、民間故事、寓言一樣，多以虛構故事為主。', ans: 'O' },
+      { id: 's7_7', text: '「那灰白的石柱如同參天巨木，伸展到滿是葉形浮雕的屋頂，讓人感覺來到森林中」使用了映襯修辭。', ans: 'X' }
+    ];
+
+    const s8Qs = [
+      { id: 's8_1', q: '請根據議論文的寫作手法判斷，文章內容的順序應該是？', opts: ['④→③→①→②→⑤', '②→①→⑤→③→④', '②→⑤→③→④→①', '④→①→②→③→⑤'], ans: 2 },
+      { id: 's8_2', q: '請根據標題，依您所學到的議論文三要素及寫作手法進行判斷，文章中的內容關於論點、論據和結論的敘述何者正確？', opts: ['③屬於論點', '②屬於結論', '⑤屬於論據', '①屬於論點'], ans: 3 }
+    ];
+
+    function normalizeFuzzy(s) {
+      return s.replace(/[\sˊˇˋ˙]/g, '');
+    }
+
+    function setPhoneticMode(mode) {
+      phoneticMode = mode;
+      renderWordInputs();
+      document.querySelectorAll('.pm-btn').forEach(b => {
+        const active = b.dataset.mode === mode;
+        b.className = active
+          ? 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600'
+          : 'pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:border-blue-400';
+      });
+    }
+
+    function renderWordInputs() {
+      const box = document.getElementById('word-inputs-grid');
+      if (!box) return;
+      box.innerHTML = wordItems.map(it => {
+        let ctrl = '';
+        if (it.type === 'char') {
+          ctrl = `<input type="text" id="${it.id}" maxlength="1" placeholder="國字" class="w-16 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold text-lg bg-white">`;
+        } else if (phoneticMode === 'select') {
+          ctrl = `<select id="${it.id}" class="border border-slate-300 rounded-lg px-2 py-1.5 font-bold text-blue-700 bg-white">
+            <option value="">請選注音</option>
+            ${it.choices.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>`;
+        } else {
+          ctrl = `<input type="text" id="${it.id}" placeholder="${phoneticMode === 'strict' ? '含聲調' : '免聲調'}" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold bg-white">`;
+        }
+        return `<div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-1.5">
+          <div class="text-xs font-bold text-blue-700">${it.num}. ${it.type === 'char' ? '寫國字' : '寫注音'}</div>
+          <div class="text-sm text-slate-600">${it.hint}</div>
+          <div class="text-xs font-medium text-slate-500">題目：${it.prompt}</div>
+          ${ctrl}
+          <div id="fb-${it.id}" class="hidden text-xs font-bold text-center"></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderExam() {
+      const main = document.getElementById('exam-container');
+      let html = '';
+
+      // 一、國字注音
+      html += `<section>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-blue-600 pb-2 mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800">
+            一、國字注音 <span class="text-sm font-normal text-slate-500">（每題 1 分，共 10 分）</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <span class="text-xs text-slate-500">注音模式：</span>
+            <button type="button" data-mode="strict" onclick="setPhoneticMode('strict')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">A 嚴格輸入</button>
+            <button type="button" data-mode="fuzzy" onclick="setPhoneticMode('fuzzy')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300">B 容錯輸入</button>
+            <button type="button" data-mode="select" onclick="setPhoneticMode('select')" class="pm-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white border border-blue-600">C 下拉選單</button>
+          </div>
+        </div>
+        <div id="word-inputs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+      </section>`;
+
+      // 二、課文文意測驗
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          二、課文文意測驗 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 26 分）</span>
+        </h2>
+        <div class="space-y-4">
+          ${s2Qs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 三、改錯字
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          三、改錯字 <span class="text-sm font-normal text-slate-500">（每答 1 分，實際共 8 分；原卷誤印共 6 分）</span>
+        </h2>
+        <div class="space-y-3">
+          ${s3Items.map(it => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="flex-1 leading-relaxed">${it.text}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <input type="text" id="${it.id}_a" maxlength="1" class="w-12 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold bg-white">
+              <input type="text" id="${it.id}_b" maxlength="1" class="w-12 border border-slate-300 rounded-lg px-2 py-1 text-center font-bold bg-white">
+              <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 四、連連看（改下拉配對）
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          四、連連看 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 12 分）</span>
+        </h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-sm font-bold text-blue-900">
+            詞語庫：${s4Idioms.join('　｜　')}
+          </div>
+          ${s4Sentences.map(it => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2.5">
+            <span class="flex-1 leading-relaxed">${it.text}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="${it.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white font-bold text-blue-700">
+                <option value="">請選成語</option>
+                ${s4Idioms.map(w => `<option value="${w}">${w}</option>`).join('')}
+              </select>
+              <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 五、選詞填入
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          五、選詞填入 <span class="text-sm font-normal text-slate-500">（每題 2 分，共 12 分；請選代號）</span>
+        </h2>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-2 text-sm font-medium text-blue-900 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <span>(A) 幽靜</span><span>(B) 敏銳</span><span>(C) 規勸</span><span>(D) 光明磊落</span>
+            <span>(E) 探訪</span><span>(F) 扁扁的</span><span>(G) 目瞪口呆</span><span>(H) 稠稠的</span>
+          </div>
+          ${s5Items.map(it => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2.5">
+            <span class="flex-1 leading-relaxed">${it.text}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="${it.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 bg-white font-bold text-blue-700">
+                <option value="">請選</option>
+                ${['A','B','C','D','E','F','G','H'].map(o => `<option value="${o}">${o}</option>`).join('')}
+              </select>
+              <span id="fb-${it.id}" class="hidden text-xs font-bold"></span>
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 六、選擇題
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          六、選擇題 <span class="text-sm font-normal text-slate-500">（每答 2 分，共 14 分）</span>
+        </h2>
+        <div class="space-y-4">
+          ${s6Qs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>${circNums[i]} ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 七、語文基本常識
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          七、語文基本常識 <span class="text-sm font-normal text-slate-500">（敘述正確打 ✓，錯誤打 ✕；每題 2 分，共 14 分）</span>
+        </h2>
+        <div class="space-y-3">
+          ${s7Items.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1 leading-relaxed"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.text}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="option-card cursor-pointer px-4 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="O" class="hidden"> ✓
+              </label>
+              <label class="option-card cursor-pointer px-4 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-sm hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="X" class="hidden"> ✕
+              </label>
+            </div>
+            <div id="fb-${q.id}" class="hidden text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      // 八、篇章結構能力測驗
+      html += `<section>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 mb-4">
+          八、篇章結構能力測驗 <span class="text-sm font-normal text-slate-500">（每格 2 分，共 4 分）</span>
+        </h2>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm sm:text-base leading-relaxed space-y-2.5 mb-4">
+          <p class="font-bold text-center text-slate-800">成功與機遇</p>
+          <p>① 首先，華特‧迪士尼(Walt Disney)創建了第一部動畫長片《白雪公主》。在 20 世紀初，電影產業正處於成長階段，動畫片被視為一種低成本、娛樂性的藝術形式，尤其是長篇動畫更被認為技術成本過高且風險極大，因此當時並沒有人願意製作。然而，迪士尼看到了動畫的潛在價值，結合了當時最先進的動畫技術與精心設計的音樂、劇情，徹底改變了人們對動畫的看法。最終，《白雪公主》成為全球第一部票房超過 800 萬美元的動畫電影，為日後著名的迪士尼公司奠定了未來發展的基石。</p>
+          <p>② 成功，他與機遇有關，但是，一個不會抓住機遇的人是不會成功的。</p>
+          <p>③ 最後談談賈伯斯(Steven Jobs)，他真的是一位天才設計者，他是美國工程院唯一一個沒有在大學讀完一年書的院士，他大學讀了半年就退學，但沒有離開學校，還是作為一名旁聽生，同時在自己的車庫裡開始創辦自己的公司。由於他抓住了每一次技術革命的機遇，將蘋果商品及時更新換代，帶領團隊將蘋果公司從一個輝煌邁向另一個輝煌，從而造就了今天的蘋果帝國，也成為了手機行業的領頭羊。</p>
+          <p>④ 莎士比亞曾說：「好花盛開，就該儘先摘，慎莫待美景難再，否則一瞬間，它就要凋零萎謝，落在塵埃。」縱觀三位成功人士，他們都善於抓住每一次機遇，並果斷作出決定，經過奮力拼搏，成為世人所仰望的強者。所以成功與機遇息息相關，一個不會抓住機遇的人是不會成功的。</p>
+          <p>⑤ 除此之外，比爾‧蓋茲(Bill Gates)，他的名字可以說是家喻戶曉，他大學沒有畢業就離開了校園，離開校園後沒有就此停下來，還是用自己的聰明才智和滿腔熱血創立了一個小公司，後經過他的艱苦創業，努力拼搏，成為現在全世界首富。如果當初他的知識不豐富、意志不堅強，他的公司絕不會發展成為現在的微軟帝國，他本人也成不了世界首富；要是他當初他不抓住機會建立微軟公司，而是和常人一樣讀完大學再去找工作，那麼這個世界也就沒有微軟帝國，他自己本人也就失去了成為世界首富的機會。</p>
+        </div>
+        <div class="space-y-4">
+          ${s8Qs.map((q, idx) => `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="font-medium leading-relaxed mb-3"><span class="font-bold text-blue-700 mr-1">${idx + 1}.</span>${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.opts.map((opt, i) => `<label class="option-card cursor-pointer flex items-start gap-2 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-blue-400">
+                <input type="radio" name="${q.id}" value="${i + 1}" class="mt-1 accent-blue-600">
+                <span>(${['A','B','C','D'][i]}) ${opt}</span>
+              </label>`).join('')}
+            </div>
+            <div id="fb-${q.id}" class="hidden mt-2 text-sm font-medium"></div>
+          </div>`).join('')}
+        </div>
+      </section>`;
+
+      main.innerHTML = html;
+      renderWordInputs();
+    }
+
+    function setFb(id, ok, msg) {
+      const el = document.getElementById(`fb-${id}`);
+      if (!el) return;
+      el.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+      el.classList.add(ok ? 'text-emerald-600' : 'text-rose-600');
+      el.innerHTML = msg;
+    }
+
+    function gradeExam() {
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0, s5 = 0, s6 = 0, s7 = 0, s8 = 0;
+
+      wordItems.forEach(it => {
+        const val = document.getElementById(it.id).value.trim();
+        let ok = false;
+        if (it.type === 'char' || phoneticMode === 'select' || phoneticMode === 'strict') ok = val === it.ans;
+        else ok = val !== '' && normalizeFuzzy(val) === normalizeFuzzy(it.ans);
+        if (ok) s1 += 1;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      s2Qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s2 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      s3Items.forEach(it => {
+        const a = document.getElementById(`${it.id}_a`).value.trim();
+        const b = document.getElementById(`${it.id}_b`).value.trim();
+        let got = 0;
+        const set = new Set(it.ans);
+        if (set.has(a)) { got += 1; set.delete(a); }
+        if (set.has(b)) { got += 1; set.delete(b); }
+        s3 += got;
+        setFb(it.id, got === 2, got === 2 ? '✓ 全對' : `✗ 正解：${it.ans.join('、')}`);
+      });
+
+      s4Sentences.forEach(it => {
+        const v = document.getElementById(it.id).value;
+        const ok = v === it.ans;
+        if (ok) s4 += 2;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      s5Items.forEach(it => {
+        const v = document.getElementById(it.id).value;
+        const ok = v === it.ans;
+        if (ok) s5 += 2;
+        setFb(it.id, ok, ok ? '✓' : `✗ ${it.ans}`);
+      });
+
+      s6Qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s6 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${circNums[q.ans - 1]}`);
+      });
+
+      s7Items.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && sel.value === q.ans;
+        if (ok) s7 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：${q.ans === 'O' ? '✓' : '✕'}`);
+      });
+
+      s8Qs.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        const ok = sel && Number(sel.value) === q.ans;
+        if (ok) s8 += 2;
+        setFb(q.id, ok, ok ? '✓ 正確' : `✗ 正解：(${['A','B','C','D'][q.ans - 1]})`);
+      });
+
+      const total = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8;
+      document.getElementById('total-score').textContent = total;
+      document.getElementById('score-detail').textContent =
+        `一、國字注音 ${s1}/10 ｜ 二、課文 ${s2}/26 ｜ 三、改錯 ${s3}/8 ｜ 四、連連看 ${s4}/12 ｜ 五、選詞 ${s5}/12 ｜ 六、選擇 ${s6}/14 ｜ 七、常識 ${s7}/14 ｜ 八、篇章 ${s8}/4`;
+      const sb = document.getElementById('score-board');
+      sb.classList.remove('hidden');
+      sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetExam() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('input[type="text"]').forEach(t => t.value = '');
+      document.querySelectorAll('select').forEach(s => s.value = '');
+      document.querySelectorAll('[id^="fb-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById('score-board').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>
