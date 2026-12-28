@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺中市北屯區四維國民小學112學年度第一學期五年級社會領域第二次定期評量</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; }
+    .option-card:has(input:checked) { border-color: #2563eb; background-color: #eff6ff; }
+    @media print { .no-print { display: none !important; } body { background: white !important; padding: 0 !important; } .shadow-xl { box-shadow: none !important; } }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+    <header class="bg-slate-800 text-white p-6 sm:p-8 text-center">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-snug">臺中市北屯區四維國民小學112學年度第一學期<br>五年級社會領域第二次定期評量試卷</h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-300">原始試題來源：臺中市北屯區四維國民小學考古題（版權歸原出題教師與學校所有）</p>
+      <div class="mt-5 flex flex-wrap justify-center items-center gap-4 text-sm sm:text-base">
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>五年</span><input type="text" id="student-class" class="w-12 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"><span>班</span></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>座號：</span><input type="text" id="student-no" class="w-14 px-2 py-0.5 rounded text-slate-900 bg-white text-center font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>姓名：</span><input type="text" id="student-name" class="w-28 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+        <div class="flex items-center gap-2 bg-slate-700/80 px-3 py-1.5 rounded-lg"><span>家長簽章：</span><input type="text" id="parent-sign" class="w-24 px-2 py-0.5 rounded text-slate-900 bg-white font-medium"></div>
+      </div>
+    </header>
+    <div id="score-board" class="hidden mx-4 sm:mx-8 mt-6 p-5 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><h2 class="text-lg font-bold text-slate-800">評量結果</h2><p id="score-detail" class="text-sm text-slate-600 mt-1"></p></div>
+        <div class="flex items-baseline gap-2 bg-white px-6 py-3 rounded-xl border border-blue-100 shadow-sm"><span class="text-sm text-slate-500 font-medium">總分</span><span id="total-score" class="text-4xl font-bold text-blue-600">0</span><span class="text-sm text-slate-500">/ 100</span></div>
+      </div>
+    </div>
+    <main id="exam-container" class="p-5 sm:p-8 space-y-10"></main>
+    <footer class="bg-slate-50 border-t border-slate-200 p-6 flex flex-wrap justify-center gap-4 no-print">
+      <button onclick="gradeExam()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg">提交試卷並評分</button>
+      <button onclick="resetExam()" class="px-6 py-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl shadow-sm transition text-base sm:text-lg">重新作答</button>
+    </footer>
+    <div class="bg-slate-100 border-t border-slate-200 px-6 py-4 text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+      <p class="font-bold text-slate-700 mb-1">版權聲明</p>
+      <p>本試卷之原始題目、圖表與內容取自「臺中市北屯區四維國民小學112學年度第一學期五年級社會領域第二次定期評量」考古題，著作權與版權歸<strong>原出題教師及原學校</strong>所有。本互動式網頁僅供教學交流與學生自我練習使用，嚴禁商業用途；若原權利人認為有任何不妥或需撤除，請聯繫立即下架。</p>
+    </div>
+  </div>
+  <script>
+    const circNums=['①','②','③','④'];
+    function imgTag(src,alt,maxW='max-w-md'){
+      return `<div class="my-3 flex flex-col items-center"><img src="${src}" alt="${alt}" class="${maxW} w-full h-auto rounded-lg border border-slate-300 shadow-sm" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full ${maxW} p-3 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg text-sm text-center">未找到圖檔：<code>${src}</code></div></div>`;
+    }
+    const tfQs=[
+      {id:'tf1',num:1,text:'臺灣北部適合興建港口、從事漁業或貨物航運是因海灣內水深、風浪小。',ans:'O',exp:'敘述正確。'},
+      {id:'tf2',num:2,text:'地球表面是由數個巨大板塊組成，而臺灣島位於歐亞板塊與太平洋板塊交界處，板塊東西兩側互相推擠後，使臺灣島隆起。',ans:'X',exp:'是歐亞板塊與「菲律賓海板塊」。'},
+      {id:'tf3',num:3,text:'我們可從史前時代遺留下來的居住痕跡或器物，推測當時先民的生活情形，故這些遺址與遺物是我們認識史前文化的重要依據，需要妥善地維護。',ans:'O',exp:'敘述正確。'},
+      {id:'tf4',num:4,text:'十三行人已經掌握煉鐵技術，因此不再使用石器和陶器。',ans:'X',exp:'十三行遺址仍出土大量陶器與部分石器。'},
+      {id:'tf5',num:5,text:'十六世紀以來，歐洲人不斷尋找能到達東方的新航路。傳說當時歐洲人行經臺灣時，讚嘆臺灣為「美麗之島」，後來就常用「福爾摩沙」來稱呼臺灣。',ans:'O',exp:'敘述正確。'},
+      {id:'tf6',num:6,text:'西班牙人在雞籠（基隆）、淡水等地建立城堡，作為貿易據點，後來被日本人派兵驅逐。',ans:'X',exp:'西班牙是被「荷蘭人」驅逐。'},
+      {id:'tf7',num:7,text:'荷蘭人統治臺灣時期徵收各種稅金，壓迫漢人，曾於西元 1652 年引發郭懷一事件。',ans:'O',exp:'敘述正確。'},
+      {id:'tf8',num:8,text:'曾經在臺灣經營、統治的荷蘭人、西班牙人和鄭氏政權，都有在臺進行貿易經濟活動。',ans:'O',exp:'敘述正確。'}
+    ];
+    const g1Qs=[
+      {id:'g1_1',num:1,text:'下列哪一個地方因氣候溫暖、海水清澈，適合珊瑚生長，有珊瑚礁岩海岸的分布？',opts:['屏東','基隆','花蓮','彰化'],ans:1,exp:'屏東恆春墾丁地區為珊瑚礁海岸。'},
+      {id:'g1_2',num:2,text:'下列關於竹東丘陵的敘述，何者<strong>錯誤</strong>？',opts:['在此上空進行空拍，可見埤塘遍布','許多居民從事採茶、種茶及製茶的農業活動','新竹科學園區、清華大學等位於其中','過去許多居民以砍伐樟樹，製作樟腦為生'],ans:1,exp:'埤塘遍布是「桃園台地」的特色。'},
+      {id:'g1_3',num:3,text:'隨著都市與工商業發展，現今桃園台地的埤塘，較<strong>不可能</strong>轉變為何者？',opts:['改為工廠與住宅用地','被棄置或填平','規畫成生態公園','擴建成民生水庫'],ans:4,exp:'埤塘不會擴建成民生水庫。'},
+      {id:'g1_4',num:4,text:'下列關於臺灣原住民族的敘述，哪些是正確的？（甲、西部較早接觸漢人與外國人；乙、史前時代尚未有原住民族居住痕跡；丙、目前認定共十六族；丁、都分布在臺灣本島各地）',opts:['甲乙','甲丙','丙丁','乙丁'],ans:2,exp:'甲、丙正確（達悟族在蘭嶼）。'},
+      {id:'g1_5',num:5,text:'家鄉是臺北市的同學，繪畫作品最可能是畫下列何種地形？',opts:['平原','台地','盆地','丘陵'],ans:3,exp:'臺北盆地。'},
+      {id:'g1_6',num:6,text:'下列何者<strong>不是</strong>許多全球知名貨櫃航運公司選擇高雄港作為貨櫃轉運港的原因？',opts:['優越的地理位置','天然的遼闊港灣','穩定的氣候','完善的都市發展'],ans:3,exp:'高雄港常受颱風影響，主要靠位置與天然港灣條件。'},
+      {id:'g1_7',num:7,text:'下列何者<strong>不是</strong>臺灣吸引眾多候鳥來此休憩覓食、度冬繁殖的原因？',opts:['位於遷徙路線中間','適宜的氣候','多樣化的地形','人們表現得很友善'],ans:4,exp:'自然環境與地理位置是主因。'},
+      {id:'g1_8',num:8,text:'關於臺灣地理位置，哪一位同學的說法是<strong>錯誤</strong>的？（小淳：亞洲東部通往太平洋必經之地；小勇：東北亞和東南亞間中點；小綺：大西洋和太平洋間的中間；小瑋：亞洲東部和太平洋交界）',opts:['小淳','小勇','小綺','小瑋'],ans:3,exp:'臺灣不位於大西洋旁。'},
+      {id:'g1_9',num:9,text:'小維說：「阿嬤家附近搭了許多蚵架，每次回去都會幫阿嬤剝蚵。」家鄉可能位於哪裡？',opts:['東部海岸','西部海岸','南部海岸','北部海岸'],ans:2,exp:'西部沿海沙洲與潟湖適合養蚵。'}
+    ];
+    const g2Qs=[
+      {id:'g2_1',num:1,text:'學者專家們將歷史分為「史前時代」和「歷史時期」兩大段落的依據為何？',opts:['是否留下文字紀錄','是否畜養家畜','是否開始貿易','是否種植農作物'],ans:1,exp:'是否留下文字紀錄。'},
+      {id:'g2_2',num:2,text:'下列關於十三行遺址的敘述，何者有誤？',opts:['頂罟里別名為「十三行庄」','十三行遺址鄰近淡水河口','多年前，政府在頂罟里興建圖書館時，挖掘出許多史前時代的器物。','臺灣已發現約兩千多處遺址，十三行遺址就是其中之一'],ans:3,exp:'是興建「八里汙水處理廠」時發現並搶救挖掘，非圖書館。'},
+      {id:'g2_3',num:3,text:'根據考古學家推論，十三行人是透過何種方式擁有煉鐵技術？',opts:['不斷努力自行研發出來','把製作陶器的技術應用於煉鐵','和臺灣島外的人交流而學會','在製作玉飾時不小心發現'],ans:3,exp:'透過與島外族群交流習得。'},
+      {id:'g2_4',num:4,text:'十三行文化遺址出土文物中，何者可推論當時人們與島外族群有交易行為？',opts:['貝塚','玻璃製品和瑪瑙','人面陶罐','精美的玉器'],ans:2,exp:'玻璃製品、瑪瑙、中國銅錢等皆為島外貿易品。'},
+      {id:'g2_5',num:5,text:'下列哪種飾品較<strong>不會</strong>在十三行人身上看到？',opts:['玉質耳飾','鑽石戒指','玻璃環','瑪瑙珠飾'],ans:2,exp:'當時並無現代鑽石戒指。'},
+      {id:'g2_6',num:6,text:'十三行人的生活圖中較<strong>不會</strong>有何內容？',opts:['種植農作物','用火烹煮食物','畜養動物','以現成山洞當住屋'],ans:4,exp:'住現成山洞是舊石器時代長濱文化特色；十三行人已搭蓋干欄式房屋。'},
+      {id:'g2_7',num:7,text:'關於十三行遺址幾何紋飾陶器碎片，哪個描述是<strong>錯誤</strong>的？',opts:['這些陶器是和島外的人交流來的','可以展現當時人們的美學觀念','已有精湛的製陶工藝技術','可以用來烹煮食物或存放物品'],ans:1,exp:'這些陶器多為十三行人自行燒製。'}
+    ];
+    const g3Qs=[
+      {id:'g3_1',num:'1',text:'觀察航線圖，十六世紀歐洲人來到東方會先經過 A、B 海域，請問 A 對應的海洋為何？',img:'112台中四維五上社會期末評量01.PNG',imgW:'max-w-sm',opts:['大西洋','太平洋','印度洋','地中海'],ans:1,exp:'A為大西洋，B為印度洋。'},
+      {id:'g3_2',num:'2',text:'歐洲人前來東方的中途會繞過甲地，甲地指的是下列何處？',opts:['富貴角','三貂角','好望角','鵝鑾鼻'],ans:3,exp:'非洲南端的好望角。'},
+      {id:'g3_3',num:'3',text:'歐洲人為什麼能來到臺灣發展貿易呢？最主要的原因是什麼？',opts:['地理位置接近','航運技術的進步','有很強大的武力','喜歡冒險的生活'],ans:2,exp:'造船與航海技術進步開啟大航海時代。'},
+      {id:'g3_4',num:'4',text:'十七世紀臺灣原住民族最早接觸的文字應是何者？',opts:['漢文','荷蘭文','西班牙文','以羅馬字母拼寫的原住民族語言'],ans:4,exp:'荷蘭傳教士以羅馬拼音拼寫新港語（新港文書）。'},
+      {id:'g3_5_1',num:'5(1)',text:'荷蘭人於西元1624年來到臺灣，主要為了和哪些國家進行貿易？',opts:['中國和英國','中國和日本','日本和南韓','中國和新加坡'],ans:2,exp:'以臺灣作為中國與日本間的轉口貿易基地。'},
+      {id:'g3_5_2',num:'5(2)',text:'荷蘭人引進哪種動物到臺灣？',opts:['黃牛','大象','梅花鹿','山羊'],ans:1,exp:'引進黃牛協助耕作。'},
+      {id:'g3_5_3',num:'5(3)',text:'郭懷一事件後，荷蘭人為加強防衛建立哪座城？',opts:['紅毛城','普羅民遮城','熱蘭遮城','聖薩爾瓦多城'],ans:2,exp:'普羅民遮城（今赤崁樓）。'},
+      {id:'g3_5_4',num:'5(4)',text:'荷西時期商人將鹿的哪項成品外銷世界各地？',opts:['鹿皮','鹿角','鹿茸','鹿肉'],ans:1,exp:'大量出口鹿皮（尤以日本市場為主）。'}
+    ];
+    const g4Qs=[
+      {id:'g4_1',num:'1',text:'「他生於中國福建，是延平郡王的父親，曾經是海盜，也是商人……」指的是下列哪一位歷史人物？',opts:['鄭芝龍','郭懷一','顏思齊','陳永華'],ans:1,exp:'鄭芝龍。'},
+      {id:'g4_2',num:'2',text:'率軍渡海來臺，驅逐荷蘭人離開臺灣，建立第一個漢人政權的是哪個人？',opts:['鄭芝龍','陳永華','鄭經','鄭成功'],ans:4,exp:'鄭成功。'},
+      {id:'g4_3',num:'3',text:'有關鄭氏政權的敘述，下列何者正確？',opts:['由鄭芝龍所建立','從三貂角登陸','為了解決軍隊糧食問題，實行屯墾制度','劍潭也是軍隊屯田的地點之一'],ans:3,exp:'實行軍隊屯墾。'},
+      {id:'g4_4',num:'4',text:'觀察右圖，何地最有可能找到因軍隊屯墾而留下的地名？',img:'112台中四維五上社會期末評量02.PNG',imgW:'max-w-[200px]',opts:['甲','乙','丙','丁'],ans:2,exp:'乙位於臺南、高雄一帶（如新營、左營、林鳳營、前鎮）。'},
+      {id:'g4_5',num:'5',text:'明朝君主曾賜給鄭成功哪個姓氏，使得鄭成功也有國姓爺之稱？',opts:['「張」姓','「陳」姓','「朱」姓','「劉」姓'],ans:3,exp:'明朝國姓「朱」。'},
+      {id:'g4_6',num:'6',text:'鄭氏時期用來進行國際貿易的輸出品是哪些？（A鹿皮、B茶葉、C樟腦、D蔗糖）',opts:['AB','CD','AD','BC'],ans:3,exp:'鹿皮與蔗糖。'},
+      {id:'g4_7_1',num:'7(1)',text:'觀察十七世紀地圖，繪製的地方當時是由哪群人所統治？',img:'112台中四維五上社會期末評量03.PNG',imgW:'max-w-sm',opts:['漢人','荷蘭人','西班牙人','葡萄牙人'],ans:2,exp:'當時由荷蘭人統治。'},
+      {id:'g4_7_2',num:'7(2)',text:'右圖中「甲」是什麼海域？',opts:['南海','太平洋','臺灣海峽','台江內海'],ans:4,exp:'台江內海。'},
+      {id:'g4_7_3',num:'7(3)',text:'鄭氏來臺後，在今日的臺南市設立下列何者？',opts:['天興縣','萬年縣','承天府','承天縣'],ans:3,exp:'承天府。'},
+      {id:'g4_7_4',num:'7(4)',text:'下列稱呼中哪一個<strong>不是</strong>鄭成功的稱呼？',opts:['開漳聖王','國姓爺','延平郡王','開山王'],ans:1,exp:'開漳聖王是漳州移民信仰的陳元光。'}
+    ];
+
+    function renderQs(arr){
+      return arr.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p>${q.img?imgTag(q.img,`第${q.num}題附圖`,q.imgW||'max-w-sm'):''}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer text-sm sm:text-base"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('');
+    }
+    function renderExam(){
+      const c=document.getElementById('exam-container');
+      let h=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">一、是非題（每答1分，共8分）</h2><div class="space-y-3">`;
+      tfQs.forEach(q=>{h+=`<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p class="text-base font-medium"><span class="font-bold mr-1">${q.num}.</span>${q.text}</p><div class="flex gap-3 shrink-0"><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="O" class="hidden"> ○</label><label class="option-card flex items-center justify-center w-14 h-10 rounded-lg border-2 border-slate-300 bg-white cursor-pointer font-bold text-lg"><input type="radio" name="${q.id}" value="X" class="hidden"> X</label></div></div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`;});
+      h+=`</div></section>`;
+
+      h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">二、題組（共92分）</h2><div class="space-y-8">`;
+      // (一)
+      h+=`<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><h3 class="text-lg font-bold">（一）臺灣山海環境及地理位置（共23分）</h3>${renderQs(g1Qs)}
+        <div class="p-3 bg-white rounded-lg border border-blue-200 space-y-2"><p class="font-medium">10. 地形特徵配對（每題1分，共5分）：</p>
+          ${[['lm1','①海拔低、地勢平坦且開闊'],['lm2','②地勢高聳，海拔高於1000m的地形'],['lm3','③低矮山丘、地勢起伏不平'],['lm4','④地勢四周高、中間低，狀似臉盆'],['lm5','⑤地勢稍高，頂部平坦的地形']].map(([id,l])=>`<div class="flex items-center justify-between gap-2 p-2 border rounded border-slate-200"><span class="text-sm sm:text-base">${l}</span><select id="${id}" class="border rounded px-2 py-1 bg-white"><option value="">請選擇</option><option>丘陵</option><option>盆地</option><option>平原</option><option>台地</option><option>山地</option></select></div>`).join('')}
+          <div id="fb-lm" class="hidden p-2 rounded-lg text-sm font-medium"></div></div></div>`;
+      // (二)
+      h+=`<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><h3 class="text-lg font-bold">（二）史前生活大探索（共17分）</h3>${renderQs(g2Qs)}
+        <div class="p-3 bg-white rounded-lg border border-blue-200 space-y-2"><p class="font-medium">8. 史前時代器具演變先後順序（每格1分，共3分；A磨製石器、B敲打石器、C製作鐵器）：</p>
+          <div class="flex flex-wrap items-center gap-2 font-bold">${[1,2,3].map(i=>`<select id="ord${i}" class="border rounded px-2 py-1"><option value="">選</option><option>A</option><option>B</option><option>C</option></select>`).join(' → ')}</div>
+          <div id="fb-ord" class="hidden p-2 rounded-lg text-sm font-medium"></div></div></div>`;
+      // (三)
+      const inp=(id,ph)=>`<input type="text" id="${id}" placeholder="${ph}" class="w-24 border-b-2 border-slate-400 text-center bg-white px-1">`;
+      h+=`<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><h3 class="text-lg font-bold">（三）穿越時空看荷西（共24分）</h3>${renderQs(g3Qs)}
+        <div class="p-3 bg-white rounded-lg border border-blue-200 space-y-3"><p class="font-medium">5. 完成荷蘭與西班牙對照表缺空處（每格2分，共8分；填範圍與今地名）：</p>
+          <div class="overflow-x-auto"><table class="w-full text-center text-sm border-collapse border border-slate-300">
+            <thead class="bg-slate-200"><tr><th class="p-2 border border-slate-300">項目</th><th class="p-2 border border-slate-300">荷蘭</th><th class="p-2 border border-slate-300">西班牙</th></tr></thead>
+            <tbody>
+              <tr><td class="p-2 border border-slate-300 font-bold">範圍</td><td class="p-2 border border-slate-300">臺灣 ${inp('hs_1','南')} 部</td><td class="p-2 border border-slate-300">臺灣 ${inp('hs_2','北')} 部</td></tr>
+              <tr><td class="p-2 border border-slate-300 font-bold">遺跡</td><td class="p-2 border border-slate-300 space-y-1"><div>熱蘭遮城：今 ${inp('hs_3','古蹟名')}</div><div>普羅民遮城：今 ${inp('hs_4','古蹟名')}</div></td><td class="p-2 border border-slate-300 space-y-1"><div>聖薩爾瓦多城</div><div>聖多明哥城：今 ${inp('hs_5','古蹟名')}</div></td></tr>
+            </tbody></table></div>
+          <p class="text-xs text-slate-500">提示：共 5 格（範圍 2 格各 1 分＋古蹟 3 格各 2 分 = 8 分）。</p>
+          <div id="fb-hs" class="hidden p-2 rounded-lg text-sm font-medium"></div></div></div>`;
+      // (四)
+      const p4Opts=['A.臺南市孔廟','B.永華宮','C.普羅民遮城','D.明倫堂','E.屯墾制度','F.臺中市孔廟','G.慈聖宮','H.延平郡王祠','I.諸聖教堂','J.考試制度'];
+      h+=`<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3"><h3 class="text-lg font-bold">（四）鄭氏政權治臺灣（共28分）</h3>${renderQs(g4Qs)}
+        <div class="p-3 bg-white rounded-lg border border-blue-200 space-y-2"><p class="font-medium">8. 配對正確選項（每格2分，共8分）：</p>
+          ${[['p4_1','① 祭祀陳永華的地方'],['p4_2','② 臺灣最早的孔子廟'],['p4_3','③ 位於孔廟內，是學生學習的地方'],['p4_4','④ 選拔優秀人才方式']].map(([id,l])=>`<div class="flex items-center justify-between gap-2 p-2 border rounded border-slate-200"><span>${l}</span><select id="${id}" class="border rounded px-2 py-1 bg-white text-sm"><option value="">請選擇</option>${p4Opts.map(x=>`<option value="${x.split('.')[0]}">${x}</option>`).join('')}</select></div>`).join('')}
+          <div id="fb-p4" class="hidden p-2 rounded-lg text-sm font-medium"></div></div></div>`;
+      h+=`</div></section>`;
+      c.innerHTML=h;
+    }
+
+    function setFb(id,ok,t){const fb=document.getElementById(`fb-${id}`);fb.classList.remove('hidden','bg-emerald-50','text-emerald-800','border-emerald-200','bg-rose-50','text-rose-800','border-rose-200');fb.classList.add('border',ok?'bg-emerald-50':'bg-rose-50',ok?'text-emerald-800':'text-rose-800',ok?'border-emerald-200':'border-rose-200');fb.innerHTML=(ok?'✓ 答對了！ ':'✗ 再檢查一下。 ')+t;}
+    const rv=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:'';};
+    const gv=id=>document.getElementById(id).value.trim();
+    function gradeExam(){
+      let sTF=0,s1=0,s2=0,s3=0,s4=0;
+      tfQs.forEach(q=>{const ok=rv(q.id)===q.ans;if(ok)sTF+=1;setFb(q.id,ok,`正確答案：<strong>${q.ans==='O'?'○':'X'}</strong>。${q.exp}`);});
+      g1Qs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)s1+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      let slm=0; Object.entries({lm1:'平原',lm2:'山地',lm3:'丘陵',lm4:'盆地',lm5:'台地'}).forEach(([k,v])=>{if(gv(k)===v)slm++;}); s1+=slm; setFb('lm',slm===5,`得 ${slm}/5 分。答案：①平原 ②山地 ③丘陵 ④盆地 ⑤台地。`);
+      g2Qs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)s2+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      let sord=0; if(gv('ord1')==='B')sord++; if(gv('ord2')==='A')sord++; if(gv('ord3')==='C')sord++; s2+=sord; setFb('ord',sord===3,`得 ${sord}/3 分。順序：B敲打石器→A磨製石器→C製作鐵器。`);
+      g3Qs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)s3+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      let shs=0; if(gv('hs_1').includes('南'))shs+=1; if(gv('hs_2').includes('北'))shs+=1; if(gv('hs_3').includes('安平'))shs+=2; if(gv('hs_4').includes('赤崁')||gv('hs_4').includes('赤嵌'))shs+=2; if(gv('hs_5').includes('紅毛'))shs+=2; s3+=shs; setFb('hs',shs===8,`得 ${shs}/8 分。答案：南部、北部、安平古堡、赤崁樓、紅毛城。`);
+      g4Qs.forEach(q=>{const ok=parseInt(rv(q.id))===q.ans;if(ok)s4+=2;setFb(q.id,ok,`正確答案：<strong>${circNums[q.ans-1]} ${q.opts[q.ans-1]}</strong>。${q.exp}`);});
+      let sp4=0; Object.entries({p4_1:'B',p4_2:'A',p4_3:'D',p4_4:'J'}).forEach(([k,v])=>{if(gv(k)===v)sp4+=2;}); s4+=sp4; setFb('p4',sp4===8,`得 ${sp4}/8 分。答案：①B ②A ③D ④J。`);
+      const total=sTF+s1+s2+s3+s4;
+      document.getElementById('total-score').textContent=total;
+      document.getElementById('score-detail').textContent=`是非：${sTF}/8 ｜ (一)：${s1}/23 ｜ (二)：${s2}/17 ｜ (三)：${s3}/24 ｜ (四)：${s4}/28`;
+      document.getElementById('score-board').classList.remove('hidden');
+      document.getElementById('score-board').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function resetExam(){if(!confirm('確定要清除所有作答內容並重新開始嗎？'))return;document.querySelectorAll('input[type="radio"]').forEach(e=>e.checked=false);document.querySelectorAll('select,input[id^="hs_"]').forEach(e=>e.value='');document.querySelectorAll('[id^="fb-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('score-board').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+    renderExam();
+  </script>
+</body>
+</html>
