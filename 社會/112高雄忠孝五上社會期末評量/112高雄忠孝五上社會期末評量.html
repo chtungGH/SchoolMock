@@ -112,9 +112,18 @@
       </div></section>`;
 
       h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、閱讀素養題（每格2分，共20分）</h2><div class="space-y-4">
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed"><strong>短文 1：</strong>地球百分之七十是海洋，提供半數氧氣，但面臨過度捕撈、酸化、廢水與塑膠微粒汙染。西元2009年聯合國指定6月8日為世界海洋日。</div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-3">
+          <p class="font-bold text-slate-900">短文 1</p>
+          <p class="indent-8">從外太空遠望地球，這一顆蔚藍的星球有百分之七十面積是海洋。海洋不僅孕育地球上的生命，也提供地球半數的氧氣含量，海洋如此重要，但人類卻沒有善待它。</p>
+          <p class="indent-8">首先是過度捕撈漁業資源，人類捕撈的速度遠遠超過海洋生物生長的周期，導致捕撈的魚越來越少、越來越小，再持續下去未來可能面臨無魚可吃的狀況。而工業革命後二氧化碳排放增加，隨著大氣及水循環進入海洋造成汙染與酸化；家用廢水以及農業肥料持續進入海洋造成藻類大爆發，消耗水中氧的含量，造成海洋生物難以生存。另外海洋已經成為地球上最大型的垃圾場，海洋垃圾隨著洋流漂流，大多是難以分解的塑膠以及化石原料產品，部分被海洋生物誤認為食物吞下肚，有的經過長時間曝晒分解成塑膠微粒，經由循環回到生物體內，包含人類。</p>
+          <p class="indent-8">西元 2009 年聯合國指定 6 月 8 日為世界海洋日，而且每年都會制定一個主題，希望全球人們從日常生活就能尊重與愛護海洋，除了延緩海洋環境惡化、魚類資源過度消耗以外，更希望回復海洋生生不息的樣貌。</p>
+        </div>
         ${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed"><strong>短文 2《八煙聚落》：</strong>位於陽明山北側海拔320公尺，因八個硫磺氣孔如白煙得名。曾因偏鄉人口流失沒落，復育水梯田「水中央」爆紅後，遊客破壞環境與垃圾噪音造成困擾而封村，後成立協會以預約制兼顧觀光與生態。</div>
+        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-loose space-y-3">
+          <p class="font-bold text-slate-900">短文 2（八煙聚落）</p>
+          <p class="indent-8">位於陽明山北側約海拔 320 公尺處有一個老聚落，聚落時常煙霧繚繞，這裡位處溫泉源頭，且附近有八個硫磺氣孔常有白煙噴出，遠望有如八道白煙，「八煙聚落」因而得名，居民依循傳統種植水稻，但因位處偏鄉人口流失，聚落水天一色的農田美景逐漸沒落。後來政府推動溼地保育計畫並與當地居民合作，重現過去水梯田的景象，以當地因過去火山爆發後形成的火成岩手工砌石，保留浮圳、三層圳的傳統做法引入山泉灌溉，讓原本老聚落重現生機，而水梯田中一處名為「水中央」的田園美景經網路宣傳後爆紅，成為遊客爭相探訪的祕境，搭配著聚落裡砌石而成的傳統建築樣貌，頗有世外桃源之感。</p>
+          <p class="indent-8">然而，聚落美景在媒體推波助瀾之下湧入大量遊客，除了不斷的人潮以及產生的大量垃圾，加上素質不佳的遊客踩垮石頭田埂與農作物、大聲喧鬧甚至私闖民宅。聚落裡的風貌正被遊客改變，最讓人意外的反而是原本要維持的水田、水圳以及溼地生態卻逐漸崩解，聚落居民做觀光生意比農作收入更直接快速與豐碩。最後不堪其擾的聚落居民決定封村，私人美景「水中央」也因家族糾紛而決定將水田的水放流。後來聚落重新成立八煙三生發展協會，以預約參觀的方式兼顧觀光發展與生態維護，同時也能確保居民的生活品質，做到生活、生產與生態的「三生一體」都能均衡發展。</p>
+        </div>
         ${r2Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
       </div></section>`;
       c.innerHTML=h;

@@ -100,9 +100,19 @@
 
       // 四、閱讀測驗 (15分)
       h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、閱讀測驗（每格3分，共15分）</h2><div class="space-y-6">
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-relaxed"><strong>短文 1：</strong>地球百分之七十是海洋，但面臨過度捕撈、二氧化碳酸化、廢水與塑膠微粒汙染。西元 2009 年聯合國指定 6 月 8 日為世界海洋日，希望大眾從日常生活中愛護海洋。</div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-3">
+          <p class="font-bold text-slate-900">短文 1</p>
+          <p class="indent-8">從外太空遠望地球，這一顆蔚藍的星球有百分之七十面積是海洋。海洋不僅孕育地球上的生命，也提供地球半數的氧氣含量，海洋如此重要，但人類卻沒有善待它。</p>
+          <p class="indent-8">首先是過度捕撈漁業資源，人類捕撈的速度遠遠超過海洋生物生長的周期，導致捕撈的魚愈來愈少、愈來愈小，再持續下去未來可能面臨無魚可吃的狀況。而工業革命後二氧化碳排放增加，隨著大氣及水循環進入海洋造成汙染與酸化；家用廢水以及農業肥料持續進入海洋造成藻類大爆發，消耗水中氧的含量，造成海洋生物難以生存。另外海洋已經成為地球上最大型的垃圾場，海洋垃圾隨著洋流漂流，大多是難以分解的塑膠以及化石原料產品，部分被海洋生物誤認為食物吞下肚，有的經過長時間曝晒分解成塑膠微粒，經由循環回到生物體內，包含人類。</p>
+          <p class="indent-8">西元 2009 年聯合國指定 6 月 8 日為世界海洋日，而且每年都會制定一個主題，希望全球人們從日常生活就能尊重與愛護海洋，除了延緩海洋環境惡化、魚類資源過度消耗以外，更希望回復海洋生生不息的樣貌。</p>
+        </div>
         <div class="space-y-3">${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-relaxed"><strong>短文 2：</strong>荷蘭青年史萊特提出「海洋吸塵器」構想，臺灣則於 2017 年由臺灣湛藍海洋聯盟研發電力驅動的清潔船「湛鬥機」，目前已是改良版。</div>
+        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-loose space-y-3">
+          <p class="font-bold text-slate-900">短文 2</p>
+          <p class="indent-8">海洋廢棄物一直是令各國科學家頭痛的問題，西元 1950 年代起大量的塑膠製品被人們所利用，但這些短時間製造出來且難以分解的用品廢棄後並沒有被妥善處理，反而流入廣大海洋中，嚴重威脅海中生物與海洋生態。早期這些汙染物除了靠人力與船隻清除外別無他法。</p>
+          <p class="indent-8">西元 2013 年時一位荷蘭青年史萊特（Boyan Slat）成立海洋潔淨基金會並提出「海洋吸塵器」的構想，希望架設一套利用洋流力量的攔截系統，蒐集、清除海洋垃圾，並將垃圾分類回收成為營運基金。在此之後，各國對於清運海洋廢棄物的設計與研究都不曾中斷。</p>
+          <p class="indent-8">臺灣則有一群海洋科學家、工程師團隊於西元 2017 年組成臺灣湛藍海洋聯盟，設計出臺灣版的海洋吸塵器「湛鬥機」，這是一艘海洋垃圾清潔船，每月可清除約 2 公噸的海洋廢棄物。由於這艘船由電力驅動，相較於以柴油為動力的清潔船能夠節省五倍的碳排放量。目前的「湛鬥機」已經是改良版，相較於第一代更能夠靈活操作以及清理載運更多海洋廢棄物。臺灣研發團隊並未停下腳步，未來不僅要結合網路與無人駕駛技術，更要研發全自動駕駛系統主動巡航，降低人力負擔與風險。</p>
+        </div>
         <div class="space-y-3">${r2Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
       </div></section>`;
 

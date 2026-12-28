@@ -107,9 +107,26 @@
         <div id="fb-p3" class="hidden p-2 rounded-lg text-sm font-medium"></div></div></section>`;
 
       h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">第四部分：閱讀測驗（每題2分，共22分）</h2><div class="space-y-6">
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed"><strong>文本一《拉阿魯哇族與聖貝祭》：</strong>拉阿魯哇族因追尋新食物來源離開日昇之地，小矮人贈送聖貝保佑平安豐收。祭典須穿完整傳統禮服，爐火不滅，禁打噴嚏、放屁、喧嘩與吃魚或辛味食物；第三天核心活動是請出聖貝，圍繞跳舞、吟唱祈求貝神庇佑。</div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">文本一</h3>
+          <p class="indent-8">傳說中，拉阿魯哇族的人住在一個叫「日昇之地」的地方，那裡還住著一群神秘的小矮人。小矮人擁有一種神奇的寶物—聖貝，這些聖貝各有神力，比如保護健康的健康神、帶來豐收的食物神、趕走懶惰的驅懶神等等。</p>
+          <p class="indent-8">有一天，拉阿魯哇族的人因需追尋新的食物來源而要離開日昇之地，小矮人便將珍貴的聖貝交給最後離開的一群人，叮囑他們：「到新地點後一定要虔誠祭拜聖貝，可以保佑族人平安豐收。」從此，聖貝祭就成為了族人最重要的儀式之一。</p>
+          <p class="indent-8">聖貝祭是一個非常隆重的祭典，每一天都有不同的儀式。族人必須穿上完整的傳統禮服，男子會所的爐火也不能熄滅，象徵著族群的生命延續。祭儀過程中，還有很多禁忌，比如不能打噴嚏、放屁、喧嘩，不能吃魚或辛味食物。這些禁忌讓儀式充滿莊重和神聖的氣氛。</p>
+          <p class="indent-8">聖貝祭的第一天，族人會準備乾淨的場地，點燃聖火，迎接神靈的到來。他們會唱祭歌，用最虔誠的方式展開這場盛大的儀式。第二天，族人會進行刺豬祭。豬被視為最尊貴的祭品，代表感謝神靈和祖靈的恩賜。族人用傳統方式宰殺豬隻，並將其肉作為祭品供奉給聖貝。第三天是祭典的核心，族人會請出聖貝，將聖貝放在精心準備的祭台上，大家圍繞著它，跳舞、吟唱，祈求貝神的庇佑。這是一個全族人齊心協力的時刻，氣氛莊嚴又充滿敬意。</p>
+          <p class="indent-8">聖貝祭不只是感謝神靈的活動，也是族人團結的重要時刻。即使拉阿魯哇族的人數很少，但他們依然努力守護自己的傳統文化，就像聖貝一樣，代代相傳，帶給族人希望與祝福。（改寫自 http://iknowledge.tw/thao/node/964）</p>
+        </div>
         <div class="space-y-3">${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed"><strong>文本二《臺北盆地與水圳》：</strong>臺北盆地六萬年前陷落形成低矮地形。18世紀「陳賴章墾號」合資開墾萬華、中和一帶。霧裡薛圳（1724）最早，瑠公圳則由郭錫瑠父子引青潭溪水並與蕭妙興合作完成導水隧道，因青潭為泰雅族生活範圍而歷經波折。</div>
+        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">文本二</h3>
+          <p class="indent-8">臺北，一座高樓林立、車水馬龍的城市，很難想像在數萬年前是個湖澤之地，在百年前有著阡陌稻田。</p>
+          <p class="indent-8">在六萬年前，臺北因地形陷落而形成「低矮地形」，使得原本流往桃園方向的大漢溪、流往基隆的基隆河，都流向此地形內。直到五千年後，海水慢慢退去，山上的沉積物被河川沖蝕到下游，慢慢地，臺北不再是汪洋一片了，陸續形成沼澤、小丘、平原。與此同時，人類開始進入臺北活動，以採集與漁獵方式維生，發展出史前文化等。</p>
+          <p class="indent-8">相對史前文化住民來說，漢人較晚才來到臺北一帶。約從 18 世紀起，中國來臺的百姓以合資形式成立「墾號」，並爭取官方同意，集體往臺北開墾。其中，最有名也相對早成立的「陳賴章墾號」，由陳天章、陳逢春、賴永和、陳憲伯、戴天樞等人組成，他們招募許多佃農，在今日的萬華、中和、關渡、新莊一帶開墾。</p>
+          <p class="indent-8">雖然成立墾號與招募佃農不易，但最困難的在於臺灣年降雨量差異大、河流短促，再加上地形限制，灌溉的水源有限，若想要開墾的田地收穫量穩定成長，那勢必要有穩定的供水源。因此，18 世紀後，臺北大戶人家或有志之士紛紛設法造出能灌溉農地的水圳。</p>
+          <p class="indent-8">霧裡薛圳與瑠公圳都是由不同家族合作完成。霧裡薛圳的水源來自景美溪，是臺北盆地最早有開闢紀錄的水圳，約在 1724 年興建。瑠公圳是由郭錫瑠與其子郭元芬完工，郭家開墾的土地集中在今信義區一帶。勘查之後，他發現新店溪上游的青潭溪附近相當適合，於是在 1739 年創立金順興號，希望將水岸邊的岩壁打通，做出引水隧道，但青潭為泰雅族人的生活範圍，因此工程並不順利。</p>
+          <p class="indent-8">直到 1753 年，郭錫瑠與大坪林墾首蕭妙興合作，才順利完成導水隧道。南半段渠道，稱為大坪林圳，由大坪林庄負責，往北延伸到景美、公館、信義區等地的渠道，則由郭家負責，嚴格來講，只有這段才是「瑠公圳」。也因為有此工程，今日大安、信義與松山等地居民，才有穩定的水流開墾田地，世代在此定居，開枝散葉。</p>
+          <p class="indent-8">時至今日，大部分的水圳都被地下化或掩蓋，而不見蹤跡了，只能從巷弄路基去猜測當年的水圳流向。水圳還有很多值得思考的層面，雖然建水圳過程相當辛苦，但水圳的效率與穩定性遠超過人工陂塘，還能穩定地跟農人收取水租，農人再引水入田獲取豐收，以求來年的平安與庄頭的興盛。</p>
+          <p class="indent-8">可以說，有了水圳，活水不斷的庄頭，才能真正讓人們開拓、定居下來，水，正是臺北漢人文化開端的功臣之一。（改寫自 https://www.visionunion.com.tw/post/hydroponic）</p>
+        </div>
         <div class="space-y-3">${r2Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
       </div></section>`;
       c.innerHTML=h;

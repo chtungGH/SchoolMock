@@ -125,9 +125,23 @@
       </div></section>`;
 
       h+=`<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">四、素養題（每題3分，共15分）</h2><div class="space-y-6">
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed space-y-1"><strong>短文一《南北有差，東西有別－都是海流在搞鬼》：</strong>黑潮源自赤道，水溫多在25℃以上，冬季支流經巴士海峽北上讓西南部溫暖；大陸沿岸低溫海水則使北部水溫驟降。冬季當東北季風呼嘯時，南北氣溫與水溫差異更明顯。</div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">南北有差，東西有別－都是海流在搞鬼</h3>
+          <p class="indent-8">在夏季，臺灣各地沒有明顯的差異，溫度差異的範圍，大多都在攝氏 1～2℃ 之內，因此不會有被老天耍了的受騙感覺。但臺灣南北氣溫在冬季卻有鮮明的差異，原因除了與氣候、地形有關之外，與臺灣海域附近錯綜複雜的海流不無關係，這些海流流經臺灣附近海域，在氣候上扮演著關鍵性的角色。</p>
+          <p class="indent-8">臺灣附近海域有三個主要的海流，其中以東部的黑潮最為知名，它是源自於赤道的一條暖流，沿著北太平洋邊緣流動，終年川流不息，臺灣是它流經亞洲地區的其中一站，黑潮水溫多在攝氏 25℃ 以上，許多海洋生物都隨著它洄游至各地。冬季時黑潮部份支流會穿過巴士海峽迴轉北上，流經臺灣西南部海域，讓臺灣西南部浸泡在溫暖的海水中，接著與南下的低溫海水，在臺灣海峽中部（雲彰地區附近海域）對峙交鋒，相互較勁。此時流經臺灣東部的黑潮，可說是東部海岸的暖暖包。</p>
+          <p class="indent-8">當□□□風呼嘯而過時，臺灣西南部與東部，無論是氣溫還是水溫都不冷不熱，相當宜人；反觀首當其衝的臺灣北部地區，當大陸冷氣團發威南下時，除了氣溫急劇下降之外，臺灣北部沿海的水溫，也因大陸沿岸的低溫海水大舉入侵而隨之驟降。這股源自於長江的低溫海水，最低溫度可以低至攝氏 15℃，在這兩個因素影響之下，好比一個人身體浸泡在冰水裏，頭上還有冷風呼呼地吹，怎麼能不冷呢？簡直是「酷」斃了。</p>
+          <p class="indent-8">影響氣候的因素錯綜複雜，並不單單只有緯度、地形、季風等，其中海流也扮演著重要的角色。</p>
+          <p class="text-xs text-slate-500 text-right">改寫泛科學：南北有差 東西有別－都是海流搞得鬼</p>
+        </div>
         <div class="space-y-3">${r1Qs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>(${letters[i]})</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div>
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed space-y-1"><strong>短文二《海漂垃圾從哪來》：</strong>海洋垃圾分解成塑膠微粒，經由食物鏈累積在魚類體內，最後可能被人類吃下；中途島信天翁誤食塑膠死亡；塑膠中的塑化劑屬環境荷爾蒙，長期會影響生物生殖與健康。</div>
+        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">海漂垃圾從哪來</h3>
+          <p class="indent-8">海洋垃圾種類很多，有 20% 會漂浮、80% 會沉沒，如漁網……。估計每年全球有 480 萬～1270 萬噸漂浮垃圾流入大海，其中有 50% 可能被風浪打上岸，其他則繼續漂浮，經過日曬、風化，分解成塑膠微粒，被浮游生物吃下去後，再被小魚、小蝦和大魚吃掉，透過食物鏈的傳遞，塑膠微粒累積在生物內臟和肌肉組織，最後可能就被人類吃下。</p>
+          <p class="indent-8">許多科學家在研究塑膠垃圾與微粒對海洋生物的影響，著名的例子是夏威夷群島的「中途島」，當地棲息的信天翁誤以為塑膠是食物而吞食，親鳥甚至用塑膠餵食幼鳥。科學家解剖死亡信天翁後，發現肚子裡都塞滿垃圾。其他如鯨魚、海獅和海豹等生物的屍體，肚子裡也有許多垃圾。</p>
+          <p class="indent-8">此外，塑膠含有塑化劑，同時也是環境荷爾蒙，會讓動物的雄性特徵變得不明顯、動物出現雌性化等問題，但因為塑化劑不是急性毒，且塑膠微粒不會馬上致死，導致許多人對於海洋垃圾無感，不知影響如此巨大。聰明的你們，該如何解決海漂垃圾呢？</p>
+          <p class="text-xs text-slate-600">親鳥：鳥類在孵化和養育期間，雙親被稱為親鳥。</p>
+          <p class="text-xs text-slate-500 text-right">改寫泛科學：進擊的巨大污染！解析海漂垃圾的全球分布──鄭明修專訪</p>
+        </div>
         <div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">1. 下列敘述何者正確？</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${['塑膠微粒只會留在動物體內，完全不會影響人類健康','動物具有分辨食物與垃圾的能力','塑化劑對於身體的影響是急性的','以上皆非'].map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="r2_1" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>(${letters[i]})</strong> ${o}</span></label>`).join('')}</div><div id="fb-r2_1" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2"><p class="font-medium">2. 聰明的你們，該如何解決海漂垃圾呢？請舉出三個例子（3分，作答區不自動評分）</p><textarea id="r2_2" rows="3" placeholder="請寫出三個具體做法..." class="w-full p-3 rounded-lg border border-slate-300 bg-white"></textarea></div>
       </div></section>`;

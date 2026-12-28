@@ -160,7 +160,13 @@
 
       // 五、閱讀 (10分)
       h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">五、請閱讀文章並回答問題（每題2分，共10分）</h2>
-        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-relaxed mb-4"><strong>阿爸阿母平安（約西元1785年）：</strong>我目前在鹿港討生活，這裡很熱鬧，有很多臺灣的物產和中國來的貨品在港口邊買賣，我和同鄉在碼頭邊找到搬貨的工作……</div>
+        <div class="p-4 sm:p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-2 mb-4">
+          <p class="font-medium text-slate-800">志宏是清帝國時期渡海來臺的漢人，他在來臺生活一段時間後，請人幫忙寫信帶回給家鄉的父母（時間約在西元 1785 年左右）：</p>
+          <div class="bg-white/80 p-4 rounded-lg border border-amber-300 space-y-1">
+            <p class="font-bold">阿爸阿母平安：</p>
+            <p class="indent-8">離開家鄉已過了一年多，在臺生活總算稍微安定，便趕緊向家裡報平安。我目前在鹿港討生活，這裡很熱鬧，有很多臺灣的物產和中國來的貨品在港口邊買賣，我和同鄉在碼頭邊找到搬貨的工作，能養活自己，生活還過得去。老闆說我表現不錯，打算派我去協助貨物管理……</p>
+          </div>
+        </div>
         <div class="space-y-3">${readQs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}</div></section>`;
 
       c.innerHTML = h;

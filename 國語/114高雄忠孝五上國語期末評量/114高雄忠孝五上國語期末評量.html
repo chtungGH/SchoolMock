@@ -107,8 +107,19 @@
         </div></section>`;
 
       h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">七、閱讀測驗（每格2分，共10分）</h2><div class="space-y-4">
-        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm leading-relaxed"><strong>短文一《一切都是最好的安排》：</strong>國王打獵追捕獅子時弄傷小指留疤，宰相說「一切都是最好的安排」被關進牢。後來國王與大臣被土人抓去當祭品，國王因手指有疤免於一死，回宮釋放宰相。宰相笑稱被關進牢才沒一起被抓走，也是一切最好的安排。</div>
-        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm leading-relaxed"><strong>短文二《綠建築》：</strong>臺北市立圖書館北投分館為臺灣首座綠建築圖書館，採太陽能板、木格柵節能、雨水回收、回收建材與生態塗料，因外觀神似木船而被譽為「□□□□」，獲評全球最美25座公立圖書館之一。</div>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">➤ 一切都是最好的安排</h3>
+          <p class="indent-8">從前有個國王很喜歡打獵，有一天，他帶領衛兵去森林裡打獵，為了追捕獅子，不小心弄傷了小指，留下難看的疤痕。宰相說：「國王，您別太介意，這一切都是最好的安排。」國王本來在氣頭上，又聽到宰相說的話，更是火冒三丈，就命人將宰相關進監牢。宰相卻笑了笑說：「沒關係，一切都是最好的安排。」</p>
+          <p class="indent-8">不久，國王又帶了另一名大臣和幾個衛兵出門。突然間，土人將他們團團圍住，將他們五花大綁，旁邊還點燃了熊熊大火。酋長對大家說：「這是上天的旨意，我們要選出最好的祭品，保佑大家未來一年的平安。」於是一一檢查人質，最後只剩國王和大臣。負責檢查的土人向酋長回報：「這兩個人看起來都不錯，但是其中一個人的小指頭受過傷，有難看的疤痕，那要挑選誰呢？」酋長說：「那就挑另外一個吧！」就這樣，大臣被硬生生抓走了。後來，得知消息的士兵趕緊救走了國王。</p>
+          <p class="indent-8">回宮後，國王立即下令釋放宰相。國王說完這次的遭遇後，對宰相說：「你說得對，要不是我的小指受傷，遭遇不測的就是我了。一切都是最好的安排，我錯怪你了！」宰相說：「要不是國王把我關起來，和您一起外出還被抓走的人就會是我了。對我來說，把我關進牢裡也是最好的安排呢！」</p>
+        </div>
+        <div class="p-5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-sm sm:text-base leading-loose space-y-3">
+          <h3 class="font-bold text-slate-900">➤ 綠建築</h3>
+          <p class="indent-8">臺北市立圖書館北投分館是臺灣首座綠建築圖書館，它座落於生態環境豐饒的北投公園內，總面積共六百五十坪。</p>
+          <p class="indent-8">北投分館的屋頂除了以植栽綠化以外，還設有太陽能光電板，而垂直的木格柵設計，可大幅降低進入室內的熱輻射，並降低耗能以達到節能效果。另外，屋頂和草坡的設計可以涵養水分，並將水排到雨水回收槽中，將回收的雨水用於澆灌植栽及沖水馬桶，減少水資源的浪費。</p>
+          <p class="indent-8">北投分館使用的木材與鋼材都是可以回收再利用的建材，能減少廢棄物對環境的破壞。而在室內環境方面，在考量建材時，除了白蟻防治以外，也使用生態塗料，並免除不必要的裝修工程，減少汙染及有毒物質的釋放，以免影響人體健康。</p>
+          <p class="indent-8">北投分館在九十四年二月榮獲內政部綠建築九大指標候選證書，也因外觀神似一艘木船，而被譽為「□」，並於二○一二年獲「Flavorwire.com」評選為「全球最美二十五座公立圖書館」之一，二○一五年時，更被「WHEN ON EARTH」列為世界最酷十大綠建築。</p>
+        </div>
         ${rQs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
       </div></section>`;
 

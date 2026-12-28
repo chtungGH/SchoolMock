@@ -119,9 +119,14 @@
       </div></section>`;
 
       h += `<section><h2 class="text-lg sm:text-xl font-bold border-b-2 border-slate-800 pb-2 mb-4">九、閱讀理解測驗（選擇每題2分共12分；第7題3分作答區）</h2>
-        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-base leading-relaxed space-y-2 mb-4">
-          <h3 class="font-bold text-lg">沙崙農場發展與保護之間的選擇</h3>
-          <p>台南歸仁沙崙農場的大片連續草地孕育了豐富生態與保育類鳥類「草鴞」，卻因南科第四期開發計畫引發關注。支持開發者認為可促進經濟發展並發揮更大公共價值；市府承諾進行生態調查、保留綠地與生態廊道；反對者則指出連續草地一旦被切割，即使留有零散綠地也難以維持原有生態功能，且柏油路與建築會降低土壤吸水能力、提高淹水風險並干擾野生動物作息。</p>
+        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-base leading-loose space-y-3 mb-4">
+          <h3 class="font-bold text-lg text-slate-900">沙崙農場發展與保護之間的選擇</h3>
+          <p class="indent-8">台南歸仁的沙崙農場，長期作為農業研究與耕作使用，大片連續的草地孕育了豐富的生態，也成為多種鳥類的重要棲息地，其中包括仰賴草地覓食的保育類鳥類─草鴞。這片土地原本平靜，卻因南部科學園區第四期開發計畫（南科第四期）而成為社會關注的焦點。</p>
+          <p class="indent-8">支持開發的一方認為，南科第四期能吸引高科技產業進駐，創造就業機會，促進地方經濟發展，讓年輕人能在家鄉工作。他們認為，城市要進步，就必須為產業提供合適的發展空間，而沙崙農場若能妥善規劃，將可發揮更大的公共價值。</p>
+          <p class="indent-8">台南市政府也表示，開發並非忽視環境。為降低衝擊，政府在規劃初期進行生態調查，將結果納入設計，並調整配置，保留開放綠地、設置生態廊道，讓野生動物仍能移動與生活。同時也承諾持續監測環境狀況，必要時進行修正，希望在發展與保護之間取得平衡。</p>
+          <p class="indent-8">然而，反對開發的團體與學者指出，問題不只在於「是否留綠地」，而在於完整生態是否被破壞。沙崙農場是一整片連續草地，若被道路與建築切割，即使留下零散綠地，也難以維持原有的生態功能。草鴞與其他草地生物，可能因此失去適合的棲息環境。</p>
+          <p class="indent-8">此外，開發帶來的影響往往是長期的。柏油道路鋪面與水泥建築增加，會降低土壤吸水能力，改變自然水循環，提高淹水風險；燈光與噪音，也會干擾野生動物的作息與繁殖。這些改變不一定立刻出現，卻可能在多年後造成難以回復的後果。</p>
+          <p class="indent-8">沙崙農場的爭議提醒我們，每一次土地的選擇，都不只是眼前的決定，而是影響未來生活環境的重要關鍵。</p>
           ${imgTag('114高雄崇德五上國語期末評量01.PNG','沙崙農場與南科四期預定地航照圖','max-w-lg')}
         </div>
         <div class="space-y-3">${readQs.map(q=>`<div class="p-3 bg-white rounded-lg border border-slate-200"><p class="font-medium mb-2">${q.num}. ${q.text}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.opts.map((o,i)=>`<label class="option-card flex items-start gap-2 p-2 rounded border border-slate-200 cursor-pointer"><input type="radio" name="${q.id}" value="${i+1}" class="mt-1 accent-blue-600"><span><strong>${circNums[i]}</strong> ${o}</span></label>`).join('')}</div><div id="fb-${q.id}" class="hidden mt-2 p-2 rounded-lg text-sm font-medium"></div></div>`).join('')}
