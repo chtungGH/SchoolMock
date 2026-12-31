@@ -377,7 +377,7 @@
                                 <div class="mt-4 flex flex-wrap items-center gap-3 text-base">
                                     <label class="flex items-center gap-1.5">共喝 <input type="text" id="p2q5-a" class="ans-input w-20 px-2 py-1.5 border-2 border-slate-300 rounded-lg text-center font-bold"> 天</label>
                                     <span class="text-slate-400">，</span>
-                                    <label class="flex items-center gap-1.5">占全部的 <input type="text" id="p2q5-b" class="ans-input w-24 px-2 py-1.5 border-2 border-slate-300 rounded-lg text-center font-bold" placeholder="如 2/3"></label>
+                                    <span class="flex items-center gap-1.5">占全部的 <input type="text" id="p2q5-b" class="ans-input w-14 px-2 py-1.5 border-2 border-slate-300 rounded-lg text-center font-bold" aria-label="分子"> <span class="text-xl font-bold text-slate-600">/</span> <input type="text" id="p2q5-c" class="ans-input w-14 px-2 py-1.5 border-2 border-slate-300 rounded-lg text-center font-bold" aria-label="分母"></span>
                                 </div>
                             </div>
                         </div>
@@ -686,7 +686,8 @@
                 score: 7,
                 fields: [
                     { id: 'p2q5-a', ans: '8' },
-                    { id: 'p2q5-b', ans: '2/3' }
+                    { id: 'p2q5-b', ans: '2' },
+                    { id: 'p2q5-c', ans: '3' }
                 ],
                 ansText: '共喝 8 天，占全部的 2/3',
                 exp: '兩人合喝 3 天喝掉 3×(1/12 + 1/9) = 7/12，剩下 5/12 由小英喝需 (5/12)÷(1/12) = 5 天。小英共喝 3 + 5 = 8 天，占全部果汁的 8×(1/12) = 8/12 = 2/3。'
